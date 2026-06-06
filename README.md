@@ -1,4 +1,5 @@
-# Meitantei Conan: Kako Kara no Zensou Kyoku — English Fan Translation
+# 名探偵コナン 過去からの前奏曲 — English Fan Translation
+### Meitantei Conan: Kako Kara no Zensou Kyoku
 
 > [!WARNING]
 > **This translation is a work in progress and is NOT ready for a full playthrough.**
@@ -19,18 +20,17 @@ respective owners. **You must own a legitimate copy of the original game to use 
 
 ## Screenshots
 
-| | |
+| Kogoro Mouri introduction | Ran Mouri in conversation |
 |:---:|:---:|
 | ![Kogoro Mouri dialogue](docs/screenshots/0.png) | ![Ran Mouri dialogue](docs/screenshots/1.png) |
-| *Kogoro Mouri introduction* | *Ran Mouri in conversation* |
+| **Dr. Agasa reacting** | **Conan Edogawa narrating** |
 | ![Dr. Agasa dialogue](docs/screenshots/2.png) | ![Conan Edogawa dialogue](docs/screenshots/3.png) |
-| *Dr. Agasa reacting* | *Conan Edogawa narrating* |
 
 ### Gameplay Recording
 
-<video src="docs/screenshots/recorder.mp4" controls width="100%"></video>
+![Gameplay preview](docs/screenshots/preview.gif)
 
-> If the video does not play in your browser, [download it here](docs/screenshots/recorder.mp4).
+[▶ Watch full recording (1:53)](docs/screenshots/recorder.mp4)
 
 ---
 
