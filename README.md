@@ -28,7 +28,7 @@ respective owners. **You must own a legitimate copy of the original game to use 
 
 ### Gameplay Recording
 
-![Gameplay preview](docs/screenshots/preview.gif)
+![Gameplay preview](docs/screenshots/preview2.gif)
 
 [▶ Watch full recording (1:53)](docs/screenshots/recorder.mp4)
 
