@@ -1,7 +1,10 @@
 # Meitantei Conan: Kako Kara no Zensou Kyoku — English Fan Translation
 
-> **Status: Work in Progress** — Translation is incomplete. Dialogue is machine-translated
-> (Google Translate) with manual review ongoing. Expect rough edges.
+> [!WARNING]
+> **This translation is a work in progress and is NOT ready for a full playthrough.**
+> Dialogue is machine-translated (Google Translate) with manual review still ongoing.
+> Known issues include mistranslations, text overflow on some lines, and occasional
+> crashes. Use at your own risk and expect rough edges throughout.
 
 ---
 
@@ -16,13 +19,18 @@ respective owners. **You must own a legitimate copy of the original game to use 
 
 ## Screenshots
 
-*(Screenshots coming soon — emulator captures will be added here as the translation matures.)*
+| | |
+|:---:|:---:|
+| ![Kogoro Mouri dialogue](docs/screenshots/0.png) | ![Ran Mouri dialogue](docs/screenshots/1.png) |
+| *Kogoro Mouri introduction* | *Ran Mouri in conversation* |
+| ![Dr. Agasa dialogue](docs/screenshots/2.png) | ![Conan Edogawa dialogue](docs/screenshots/3.png) |
+| *Dr. Agasa reacting* | *Conan Edogawa narrating* |
 
-<!-- Once you have screenshots, add them like this:
-![Main menu](docs/screenshots/main_menu.png)
-![Dialogue example](docs/screenshots/dialogue_example.png)
-![Character profile](docs/screenshots/character_profile.png)
--->
+### Gameplay Recording
+
+<video src="docs/screenshots/recorder.mkv" controls width="100%"></video>
+
+> If the video does not play in your browser, [download it here](docs/screenshots/recorder.mkv).
 
 ---
 
