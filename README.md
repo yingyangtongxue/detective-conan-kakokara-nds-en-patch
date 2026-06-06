@@ -28,9 +28,9 @@ respective owners. **You must own a legitimate copy of the original game to use 
 
 ### Gameplay Recording
 
-<video src="docs/screenshots/recorder.mkv" controls width="100%"></video>
+<video src="docs/screenshots/recorder.mp4" controls width="100%"></video>
 
-> If the video does not play in your browser, [download it here](docs/screenshots/recorder.mkv).
+> If the video does not play in your browser, [download it here](docs/screenshots/recorder.mp4).
 
 ---
 
