@@ -1,0 +1,20 @@
+# Game ROMs — never commit
+*.nds
+*.sav
+
+# Extracted original game assets (copyrighted)
+project/original/
+project/build/
+
+# Build outputs (derived from game data)
+project/output/
+project/sprites/ospr/
+project/sprites/ospr_en/
+project/sprites/nm_probe/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Claude Code local settings
+.claude/settings.local.json

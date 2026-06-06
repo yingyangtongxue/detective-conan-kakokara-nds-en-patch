@@ -1,0 +1,6228 @@
+﻿filename,index,char_count,byte_offset,japanese,english,notes
+kwPerson000.dat,0,42,36,"未取得／人物情報
+
+『　　　』の中で、
+まだゲットしていない
+キーワードがあります。","Not obtained /
+Person info
+
+In 『 』, you
+haven't gotten
+all keywords
+yet.",
+kwPerson000.dat,1,44,122,"未取得／人物情報
+
+『　　　　　』の中で、
+まだゲットしていない
+キーワードがあります。","Not obtained /
+Person info
+
+In 『 』, you
+haven't gotten
+all keywords
+yet.",
+kwPerson001.dat,0,61,36,"毛利家になぜか居候している
+生意気な小学１年生。
+「あれれ～？」と言いながら
+事件に首をつっこみたがる、
+悪いくせがある。","A cheeky
+first-grader
+living at the
+Mouri house for
+some reason. He
+has a bad habit
+of sticking his
+nose into cases
+while saying
+""Hmm?""",
+kwPerson001.dat,1,94,160,"帝丹小学校に通う、
+小学１年生。しかし、
+その正体は高校生探偵の
+『工藤新一』。黒の組織が
+開発した毒薬で子供の姿に
+されたが、元の姿の時と
+変わらない推理力で様々な
+事件を解決してきた。","A first-grader
+at Teitan
+Elementary. But
+his true
+identity is
+high school
+detective
+Shinichi Kudo.
+Shrunk into a
+child's body by
+a poison
+developed by
+the Black
+Organization,
+his deduction
+skills remain
+unchanged as he
+continues to
+solve countless
+cases.",
+kwPerson002.dat,0,52,36,"優しくて、家事も万能な
+よくできた毛利小五郎の娘。
+幼馴染の『工藤新一』との仲
+が気になるところだが…？","Kogoro Mouri's
+kind, capable
+daughter who
+handles all the
+housework. Her
+relationship
+with childhood
+friend Shinichi
+Kudo is
+something to
+watch...",
+kwPerson002.dat,1,65,142,"帝丹高校に通う女子高生。
+工藤新一の幼なじみで
+同級生。空手を得意とし、
+都大会で優勝するほど。
+父は、探偵の毛利小五郎で
+ある。","A high school
+girl at Teitan
+High. Shinichi
+Kudo's
+childhood
+friend and
+classmate. A
+skilled karate
+practitioner
+who won the
+metropolitan
+tournament. Her
+father is
+detective
+Kogoro Mouri.",
+kwPerson003.dat,0,42,36,"『眠りの小五郎』の二つ名で
+知られる名探偵。
+手がけた事件が迷宮入りした
+事はない。","A famous
+detective known
+by the nickname
+""Sleeping
+Kogoro."" No
+case he's taken
+on has ever
+gone unsolved.",
+kwPerson003.dat,1,103,122,"『毛利探偵事務所』を経営
+する私立探偵で、蘭の父親。
+世間では、名探偵『眠りの
+小五郎』と称されているが、
+実はコナンに眠らされている
+間に事件を解決されている。
+本人はそんな事にはまるで
+気付いていない。","A private
+detective
+running the
+Mouri Detective
+Agency and
+Ran's father.
+The public
+knows him as
+the great
+detective
+""Sleeping
+Kogoro,"" but in
+reality Conan
+puts him to
+sleep to solve
+the cases.
+Kogoro is
+completely
+unaware of
+this.",
+kwPerson004.dat,0,67,36,"工藤家の隣人で、
+江戸川コナンと仲が良い、
+アマチュア発明家。
+ヘアスタイルと髪の色から、
+老けて見られるが、実はまだ
+５２歳である。","A neighbor of
+the Kudos and
+an amateur
+inventor who
+gets along well
+with Edogawa
+Conan. His
+hairstyle and
+hair color make
+him look older,
+but he's
+actually only
+52.",
+kwPerson004.dat,1,89,172,"工藤家の隣人で、
+自称天才発明家。
+コナンの正体を知る人物で
+頼りになる存在。
+コナンが使っている
+探偵グッズの数々は、博士の
+発明品で、難事件に挑む
+コナンの助けとなっている。","A neighbor of
+the Kudos who
+calls himself a
+genius
+inventor. He
+knows Conan's
+true identity
+and is a
+reliable ally.
+The detective
+gadgets Conan
+uses are all
+Dr. Agasa's
+inventions,
+helping him
+tackle tough
+cases.",
+kwPerson005.dat,0,78,36,"帝丹小学校に通う１年生で
+コナンのクラスメイト…
+小嶋元太、吉田歩美、
+円谷光彦の３人がコナンと
+ともに結成した
+『少年探偵団』。
+後に、灰原哀が加わった。","First-graders
+at Teitan
+Elementary and
+Conan's
+classmates:
+Genta Kojima,
+Ayumi Yoshida,
+and Mitsuhiko
+Tsuburaya
+formed the
+""Detective
+Boys"" with
+Conan. Ai
+Haibara later
+joined.",
+kwPerson006.dat,0,25,36,"少年探偵団のひとり。
+うな重が大好きな
+ガキ大将。","One of the
+Detective Boys.
+A bossy kid who
+loves eel over
+rice.",
+kwPerson007.dat,0,35,36,"少年探偵団のひとり。
+ていねいな言葉遣いをする、
+頭のいい小学１年生。","One of the
+Detective Boys.
+A smart
+first-grader
+who always
+speaks very
+politely.",
+kwPerson008.dat,0,34,36,"少年探偵団のひとり。
+好奇心が旺盛で、負けず嫌い
+な性格をしている。","One of the
+Detective Boys.
+Very curious
+and has a
+competitive
+streak.",
+kwPerson009.dat,0,100,36,"『シェリー』のコードネーム
+で、黒の組織の一員だった
+宮野志保が、組織から逃げる
+ため薬を飲んで、コナン同様
+に小さくなった姿。現在は
+コナンと同じ帝丹小学校に
+通い、『少年探偵団』の
+一員でもある。","Miyano Shiho,
+codenamed
+""Sherry"" as a
+Black
+Organization
+member, took a
+drug to escape
+and shrank just
+like Conan. She
+now attends the
+same Teitan
+Elementary and
+is a member of
+the Detective
+Boys.",
+kwPerson010.dat,0,1,36,　,　,
+kwPerson011.dat,0,82,36,"生粋の関西人。私立改方学園
+高等部２年に所属。
+工藤新一に引けを取らない
+推理力で、「西の服部、
+東の工藤」と並び称される
+ほど。遠山和葉とは幼馴染で
+初恋の相手。","A true Osakan.
+Second-year at
+Koumei Private
+Academy High
+School. His
+deduction
+skills rival
+Shinichi
+Kudo's, earning
+him the title
+""Hattori of the
+West, Kudo of
+the East.""
+Kazuha Toyama
+is his
+childhood
+friend and
+first love.",
+kwPerson012.dat,0,82,36,"服部平次の幼馴染で、
+初恋の人。服部平次と同じ、
+改方学園高等部２年に所属。
+大きなリボンで結んだポニー
+テールの髪型がトレード
+マーク。
+合気道２段の特技がある。","Heiji Hattori's
+childhood
+friend and
+first love,
+also in the
+same class at
+Koumei Academy.
+Her trademark
+is a ponytail
+tied with a big
+ribbon. She
+holds a 2nd dan
+in aikido.",
+kwPerson013.dat,0,110,36,"帝丹高校に通う女子高生。
+鈴木財閥の令嬢にして毛利蘭
+の親友。コナンに眠らされ、
+幾度となく事件を解決したこ
+とから『推理クイーン』また
+は『眠りの園子』と呼ばれて
+いる。京極真という恋人がい
+るが、イケメンに目がない。","A high school
+girl at Teitan
+High. Heiress
+to the Suzuki
+financial group
+and Ran's best
+friend. Having
+solved
+countless cases
+while put to
+sleep by Conan,
+she's called
+the ""Mystery
+Queen"" or
+""Sleeping
+Sonoko."" She
+has a boyfriend
+named Makoto
+Kyogoku, but
+she's a sucker
+for
+good-looking
+guys.",
+kwPerson014.dat,0,1,36,　,　,
+kwPerson015.dat,0,59,36,"警視庁刑事部捜査第一課
+強行犯捜査三係の警部。
+毛利小五郎の刑事時代の
+上司で、茶色のコートと
+帽子がトレードマーク。","Inspector of
+the First
+Investigative
+Division,
+Violent Crimes
+Unit 3 at the
+Metropolitan
+Police. Kogoro
+Mouri's old
+superior. His
+trademark is a
+brown coat and
+hat.",
+kwPerson016.dat,0,90,36,"警視庁刑事部捜査第一課
+強行犯捜査三係の巡査部長。
+佐藤刑事に想いを
+寄せており、松田刑事が
+殉職した爆弾犯事件を
+解決してから、両者の仲は
+急接近。現在では相思相愛の
+仲である。","Sergeant of the
+First
+Investigative
+Division,
+Violent Crimes
+Unit 3 at the
+Metropolitan
+Police. He has
+feelings for
+Detective Sato.
+After solving
+the bombing
+case where
+Detective
+Matsuda was
+killed, the two
+grew much
+closer and are
+now a couple.",
+kwPerson017.dat,0,89,36,"警視庁刑事部捜査第一課
+強行犯捜査三係の警部補で、
+一課のマドンナ的存在。
+松田刑事が殉職した爆弾犯
+事件を解決してから、同僚の
+高木刑事と急接近。現在では
+相思相愛の仲である。","Inspector of
+the First
+Investigative
+Division,
+Violent Crimes
+Unit 3 at the
+Metropolitan
+Police, and the
+team's most
+popular figure.
+After solving
+the bombing
+case where
+Detective
+Matsuda was
+killed, she and
+Detective
+Takagi grew
+much closer and
+are now a
+couple.",
+kwPerson018.dat,0,97,36,"警視庁刑事部捜査第一課
+強行犯捜査三係の警部で、
+キャリア組。少年時代は
+法律家を目指していたが、
+ある時、万引きを目撃した
+少女を助け、その出会いを
+きっかけに刑事への道を
+歩むことになった。","Inspector of
+the First
+Investigative
+Division,
+Violent Crimes
+Unit 3 at the
+Metropolitan
+Police. On the
+elite track. He
+once aspired to
+be a lawyer,
+but after
+helping a girl
+caught
+shoplifting,
+that encounter
+set him on the
+path to
+becoming a
+detective.",
+kwPerson019.dat,0,82,36,"犯行予告状を送りつけ、
+狙った獲物はあざやかな
+手口で盗み出す大怪盗。
+主に宝石を専門に狙う。
+マスコミからは「平成の
+ルパン」や「月下の奇術師」
+と呼ばれている。","A phantom thief
+who sends
+advance notice
+letters and
+steals his
+targets with
+flair. He
+primarily
+targets jewels.
+The media calls
+him ""the Lupin
+of the Heisei
+era"" and ""the
+Magician of the
+Moonlight.""",
+kwPerson020.dat,0,79,36,"子供達の間で大人気の
+特撮ヒーロー。
+少年探偵団の元太、光彦、
+歩美も大ファン。
+様々なキャラクターグッズが
+販売されていて、幅広い
+分野で活躍を見せている。","A live-action
+hero who's
+hugely popular
+with kids.
+Genta,
+Mitsuhiko, and
+Ayumi of the
+Detective Boys
+are big fans. A
+wide range of
+merchandise is
+sold, and he's
+active in all
+kinds of media.",
+kwPerson021.dat,0,10,36,ダミー２１。黒い影。,"Dummy 21. A
+shadowy figure.",
+kwPerson022.dat,0,45,36,"娘の蘭の幼馴染にして、
+今回の被害者。
+高校生探偵として、少しは
+名が知られていたらしい。","Ran's childhood
+friend and this
+case's victim.
+It seems he was
+somewhat known
+as a high
+school
+detective.",
+kwPerson022.dat,1,67,128,"帝丹高校に通う高校生。
+卓越した推理力の持ち主で、
+高校生探偵として数々の難事
+件を解決してきた。同じ高校
+に通う毛利蘭とは幼なじみ。","A high school
+student at
+Teitan High. A
+gifted
+deductive mind
+who has solved
+countless
+difficult cases
+as a high
+school
+detective. He
+and Ran Mouri,
+who attends the
+same school,
+are childhood
+friends.",
+kwPerson023.dat,0,60,36,"綿谷和成が役員を務める
+大手流通企業・カネクロ
+ホールディングスの
+顧問弁護士。
+小五郎や蘭とは
+顔見知りのようだが…？","Legal counsel
+for Kanekuro
+Holdings, a
+major
+distributor
+where Wataya
+Kazunari serves
+as an
+executive. She
+seems to be
+acquainted with
+Kogoro and
+Ran...",
+kwPerson023.dat,1,109,158,"小五郎の妻。小五郎と学生結
+婚した後、蘭を出産したもの
+の、夫のだらしなさにあきれ
+果て、別居。敏腕弁護士とし
+て妃法律事務所を経営。新一
+は幼いころに叱られた経験か
+ら無意識のうちに彼女の存在
+を記憶から消していた。","Kogoro's wife.
+After their
+student
+marriage, she
+gave birth to
+Ran, but fed up
+with her
+husband's
+slovenly ways,
+they separated.
+She runs Kisaki
+Law Firm as a
+sharp attorney.
+Shinichi had
+unconsciously
+erased her from
+his memory
+after being
+scolded by her
+as a child.",
+kwPerson024.dat,0,70,36,"警視庁刑事部捜査第二課
+知能犯捜査係の警部。
+１８年前から、執念を抱いて
+怪盗キッドを追っている。
+捜査一課の目暮警部とは
+同い年の腐れ縁。","Inspector of
+the Second
+Investigative
+Division,
+Intellectual
+Crimes Unit at
+the
+Metropolitan
+Police. He's
+been doggedly
+pursuing Kaito
+Kid for 18
+years. He and
+First Division
+Inspector
+Megure are the
+same age and
+have a
+long-standing
+rivalry.",
+kwPerson100.dat,0,36,36,"イチロウ・オオワダの創始者
+大和田一郎の妻。
+美しくひかえめな大和撫子。","Wife of Ichiro
+Owada, founder
+of ICHIRO
+OWADA. A
+beautiful and
+modest
+traditional
+Japanese woman.",
+kwPerson100.dat,1,61,110,"イチロウ・オオワダの創始者
+大和田一郎の妻。
+大和田一郎亡き後、ブランド
+の後継者となった。
+商才には恵まれている様子。
+","Wife of Ichiro
+Owada, founder
+of ICHIRO
+OWADA. After
+Ichiro's death,
+she became the
+brand's
+successor. She
+appears to have
+a knack for
+business.",
+kwPerson100.dat,2,73,234,"イチロウ・オオワダの創始者
+大和田一郎の妻。
+大和田一郎亡き後、ブランド
+の後継者となった。
+今や時の人となった彼女だが
+その影には死体の山が…
+","Wife of Ichiro
+Owada, founder
+of ICHIRO
+OWADA. After
+Ichiro's death,
+she became the
+brand's
+successor.
+She's become
+quite the
+public
+figure—but
+beneath that
+image lie piles
+of bodies...",
+kwPerson101.dat,0,51,36,"イチロウ・オオワダブランド
+を率いる創始者にして社長。
+特徴的なヘアスタイルと、
+派手な和服が印象的。","The founder and
+president who
+leads the
+ICHIRO OWADA
+brand. His
+distinctive
+hairstyle and
+flamboyant
+kimono leave a
+strong
+impression.",
+kwPerson101.dat,1,82,140,"イチロウ・オオワダブランド
+を率いる創始者にして社長。
+特徴的なヘアスタイルと、
+派手な和服が印象的。
+社長室のベランダから、首を
+吊った遺体となって
+発見された。","The founder and
+president who
+leads the
+ICHIRO OWADA
+brand. His
+distinctive
+hairstyle and
+flamboyant
+kimono leave a
+strong
+impression. He
+was found
+dead—hanged
+from the
+president's
+office balcony.",
+kwPerson101.dat,2,79,306,"イチロウ・オオワダブランド
+の創始者にして社長だが、殺
+害された。
+実行犯は彼の秘書、杉崎哲
+であったが、杉崎は何者かの
+ワナにはめられた可能性が
+ある。
+
+","The founder and
+president of
+the ICHIRO
+OWADA brand,
+who was
+murdered. His
+secretary Tetsu
+Sugizaki was
+the killer, but
+Sugizaki may
+have been set
+up by someone.",
+kwPerson102.dat,0,39,36,"イチロウ・オオワダの創始者
+大和田一郎の一人息子。
+さわやかで気取らない性格。","Ichiro Owada's
+only son.
+Easygoing and
+unpretentious
+by nature.",
+kwPerson102.dat,1,96,116,"大和田一郎の一人息子。
+会社を継ぐ事に興味はないが
+レセプションのオブジェを
+制作する等、芸術的なセンス
+は父親譲り。
+血のつながらない義理の母で
+ある三冬に、複雑な想いを
+抱いているらしい。","Ichiro Owada's
+only son. He
+has no interest
+in inheriting
+the company,
+but his
+artistic
+sense—like
+creating the
+reception
+installation—is
+inherited from
+his father. He
+harbors
+complicated
+feelings for
+his stepmother
+Mifuyu, who is
+not his blood
+relative.",
+kwPerson103.dat,0,34,36,"イチロウ・オオワダの創始者
+大和田一郎の秘書。
+きちょうめんな性格。","Secretary to
+Ichiro Owada,
+founder of
+ICHIRO OWADA.
+Very meticulous
+by nature.",
+kwPerson103.dat,1,47,106,"イチロウ・オオワダの創始者
+大和田一郎の秘書。
+ドケチで横暴な社長に、
+手をやいていたらしい。","Secretary to
+Ichiro Owada,
+founder of
+ICHIRO OWADA.
+He seemed fed
+up with his
+cheapskate and
+tyrannical
+boss.",
+kwPerson104.dat,0,31,36,"イチロウ・オオワダの創始者
+大和田一郎の屋敷に勤める
+家政婦。","Housekeeper at
+the residence
+of Ichiro
+Owada, founder
+of ICHIRO
+OWADA.",
+kwPerson104.dat,1,71,100,"イチロウ・オオワダの創始者
+大和田一郎の屋敷に勤める家
+政婦。
+大和田一郎とは、かつて恋愛
+関係にあり、一郎と三冬に複
+雑な思いを抱いている。","Housekeeper at
+the Owada
+residence. She
+was once in a
+romantic
+relationship
+with Ichiro,
+and now harbors
+complicated
+feelings about
+Ichiro and
+Mifuyu.",
+kwPerson105.dat,0,87,36,"財界の汚職事件を中心にいく
+つもの事件を解決に導いた名
+探偵。探偵業の傍ら、探偵志
+望者のために探偵教室も開講
+している。また、ワイドショ
+ーのコメンテーターとしても
+有名。","A famous
+detective who
+cracked
+numerous cases,
+mostly
+involving
+corporate
+corruption. He
+also runs a
+detective class
+for aspiring
+detectives, and
+is well-known
+as a TV talk
+show
+commentator.",
+kwPerson105.dat,1,103,212,"財界の汚職事件を中心にいく
+つもの事件を解決に導いた名
+探偵。探偵業の傍ら、探偵志
+望者のために探偵教室も開講
+していた。
+自室でくつろいでいたところ
+を何者かに鈍器のようなもの
+で殴られ、死亡したようだ。","A famous
+detective who
+cracked
+numerous cases,
+mostly
+involving
+corporate
+corruption. He
+also ran a
+detective
+class. He was
+bludgeoned with
+a blunt object
+while relaxing
+in his room and
+died.",
+kwPerson105.dat,2,95,420,"有名な探偵のひとり。
+自室でくつろいでいたところ
+を何者かに鈍器のようなもの
+で殴られ、死亡した。
+麻雀は好きだが、負けそうに
+なるとすぐに途中で放り出
+し、自室に引っ込んでしまう
+らしい。","A well-known
+detective. He
+was beaten to
+death with a
+blunt object by
+an unknown
+assailant in
+his own room.
+He enjoyed
+mahjong, but
+would quit and
+retreat to his
+room whenever
+it looked like
+he was going to
+lose.",
+kwPerson106.dat,0,75,36,"成沢探偵事務所で事務員のバ
+イトをしている大学生。成沢
+三平のアシスタントとして
+活動しており、大学卒業後は
+正社員として成沢探偵事務所
+に就職予定。","A college
+student working
+part-time at
+Naruzawa
+Detective
+Agency. He
+assists Sannpei
+Naruzawa and
+plans to join
+the agency
+full-time after
+graduation.",
+kwPerson106.dat,1,68,188,"成沢三平が殺害された事で
+動揺しているようだ。
+犯行推定時刻は１人で
+事務室にいたと証言してい
+るため、彼に明確な
+アリバイはないが……","He seems shaken
+by Sannpei
+Naruzawa's
+murder. He
+claims he was
+alone in the
+office at the
+estimated time
+of the crime,
+so he has no
+clear alibi...",
+kwPerson106.dat,2,54,326,"成沢探偵事務所でアルバイト
+していた大学生。
+成沢の跡を継ぐべく、
+独力で探偵修行を
+続けているようだが…？","A college
+student who
+worked
+part-time at
+Naruzawa
+Detective
+Agency. It
+seems he's been
+continuing his
+detective
+training on his
+own in order to
+carry on in
+Naruzawa's
+footsteps...",
+kwPerson106.dat,3,84,436,"成沢探偵事務所でアルバイト
+していた大学生。
+大学では、法学部国松研究室
+に所属していた。
+小五郎に助けを求めていたが
+自分の属する研究室で、遺体
+となって発見された。","A college
+student who
+worked
+part-time at
+Naruzawa
+Detective
+Agency. He was
+enrolled in the
+Kunimatsu Lab
+at his
+university's
+law department.
+He had been
+asking Kogoro
+for help, but
+was found dead
+in his own lab.",
+kwPerson107.dat,0,71,36,"成沢探偵教室の受講生。犯行
+推定時刻に事務所内にいたと
+いうことで、容疑者に。
+事件に巻き込まれたためか、
+かなり動揺しているように
+見える。","A student at
+Naruzawa's
+detective
+class. He
+became a
+suspect because
+he was in the
+office at the
+estimated time
+of the crime.
+He appears
+quite shaken by
+getting caught
+up in the
+incident.",
+kwPerson107.dat,1,81,180,"成沢探偵教室の受講生。
+自分で麻雀は打たないが、他
+人が麻雀をしているのを見る
+のは好きとのこと。
+麻雀を見るのも好きだが、
+お酒はもっと好きとも証言
+している。","A student at
+Naruzawa's
+detective
+class. He says
+he doesn't play
+mahjong himself
+but enjoys
+watching others
+play. He also
+testifies that
+while he likes
+watching
+mahjong, he
+likes alcohol
+even more.",
+kwPerson108.dat,0,71,36,"成沢探偵教室の受講生。
+犯行推定時刻に事務所内に
+いたということで、
+容疑者に。
+翌日に大事な商談が
+あるらしく、
+かなりイラだっている様子。","A student at
+Naruzawa's
+detective
+class. He
+became a
+suspect because
+he was in the
+office at the
+estimated time
+of the crime.
+He apparently
+has an
+important
+business
+meeting the
+next day and
+seems quite
+irritated.",
+kwPerson108.dat,1,60,180,"容疑者の中でただ１人の喫煙
+者。
+犯行推定時刻は応接間で
+タバコを吸いながら、野球を
+観戦していたと証言している
+が……","The only smoker
+among the
+suspects. He
+claims that at
+the estimated
+time of the
+crime, he was
+in the lounge
+smoking while
+watching
+baseball...",
+kwPerson108.dat,2,102,302,"マントの人物がカラオケ店に
+飛び込んだ時より前に、客と
+して入室していた人物。
+階段ホールで、女の子を抱え
+たマントの人物に出会い、足
+を刺されたらしい。
+犯人は４階の非常扉の方へ逃
+げたと証言している。","Someone who
+checked into
+the karaoke bar
+before the
+cloaked figure
+burst in. They
+encountered the
+cloaked figure
+carrying a girl
+in the stairway
+hall and got
+stabbed in the
+leg. They say
+the culprit
+fled toward the
+4th floor
+emergency exit.",
+kwPerson108.dat,3,102,508,"調査資料ファイルを強奪する
+ため、灰原を誘拐した犯人。
+狙っていたファイルは水野孝
+と名乗る謎の男に横取りされ
+てしまった。
+綿谷の狙っていたものと
+同じファイルに、山西典子の
+調査資料がとじられていた。","The culprit who
+kidnapped
+Haibara to
+steal the
+investigation
+file. The file
+he was after
+was snatched by
+a mysterious
+man calling
+himself Mizuno
+Takashi. That
+same file
+contained
+Yamanishi
+Noriko's
+investigation
+materials.",
+kwPerson109.dat,0,53,36,"灰原がマントの人物にさらわ
+れるのを目撃し、犯人をカラ
+オケ店まで追うのに協力して
+くれた、ＯＬ風の女性。","A young
+office-worker-type
+woman who
+witnessed
+Haibara being
+taken by the
+cloaked figure
+and helped
+Conan chase the
+culprit to the
+karaoke bar.",
+kwPerson110.dat,0,98,36,"灰原をさらった人物が飛び込
+んだ、カラオケ店の店員。
+元太が犯人を追って屋上に行
+った時に、屋上にいた。
+屋上から、灰原がさらわれる
+のを目撃したと証言する。
+屋上にはタバコを吸いに来た
+ようだ。","An employee at
+the karaoke bar
+the kidnapper
+ducked into. He
+was on the
+rooftop when
+Genta chased
+the culprit up
+there. He
+claims he
+witnessed
+Haibara being
+kidnapped from
+the roof. He
+had gone up
+there to smoke.",
+kwPerson110.dat,1,105,234,"灰原をさらった人物が飛び込
+んだ、カラオケ店の店員。
+元太が犯人を追って屋上に行
+った時に、屋上にいた。
+屋上から、灰原がさらわれる
+のを目撃したと証言する。
+屋上にはタバコを吸いに来た
+ようだ。年齢は２０歳。","An employee at
+the karaoke bar
+the kidnapper
+ducked into. He
+was on the
+rooftop when
+Genta chased
+the culprit up
+there. He
+claims he
+witnessed
+Haibara being
+kidnapped from
+the roof. He
+had gone up
+there to smoke.
+He is 20 years
+old.",
+kwPerson111.dat,0,40,36,"マントの人物がカラオケ店に
+飛び込んだ時より前に、客と
+して入室していた人物。
+","Someone who had
+checked into
+the karaoke bar
+before the
+cloaked figure
+burst in.",
+kwPerson111.dat,1,103,118,"マントの人物がカラオケ店に
+飛び込んだ時より前に、客と
+して２階に入室していた、ど
+こか影のある女性。
+紅茶を注文したときに持って
+きてくれた店員、江崎沙織が
+部屋の前をウロウロしている
+のを目撃している。","A somewhat
+shadowy woman
+who had checked
+into a 2nd
+floor room
+before the
+cloaked figure
+burst in. She
+witnessed the
+waitress Saori
+Ezaki loitering
+in front of her
+room when tea
+was brought.",
+kwPerson112.dat,0,48,36,"成沢探偵事務所の事件の際、
+現場付近にいた老女。
+彼女が落とした手帳を、
+新一たちがひろった。
+","An old woman
+near the scene
+of the Naruzawa
+Detective
+Agency
+incident.
+Shinichi and
+the others
+picked up a
+notebook she
+dropped.",
+kwPerson112.dat,1,61,134,"成沢探偵事務所の事件の際、
+現場付近にいた老女。
+占いの館での仕事の予定が
+びっしりと書かれた手帳を
+落としていった。
+
+","An old woman
+near the scene
+of the Naruzawa
+Detective
+Agency
+incident. She
+dropped a
+notebook packed
+with scheduled
+appointments at
+a
+fortune-telling
+parlor.",
+kwPerson112.dat,2,85,258,"被害者。自分の部屋で
+刺されて死んでいるのを
+発見された。
+人気占い師だったが、複数の
+人間からうらみを買っていた
+可能性がある。
+遺体発見時、部屋は密室状態
+だった。
+","The victim.
+Found stabbed
+to death in her
+own room. A
+popular fortune
+teller who may
+have made
+enemies of
+multiple
+people. The
+room was locked
+when the body
+was discovered.",
+kwPerson112.dat,3,67,430,"山西壮子、典子姉妹の母親。
+何者かにたきつけられた娘、
+山西壮子の手によって
+殺された。
+娘の事を『金のなる木』と
+呼んでいたらしい。","Mother of the
+Yamanishi
+sisters, Souko
+and Noriko. She
+was murdered by
+her own
+daughter Souko,
+who had been
+manipulated by
+someone. She
+apparently
+referred to her
+own daughter as
+her ""cash cow.""",
+kwPerson113.dat,0,38,36,"「占いの館」の占い師の
+ひとり。
+中国の占い「易」を使って
+占いを行う。
+
+","One of the
+fortune tellers
+at ""The Fortune
+Parlor."" Uses
+the Chinese
+divination
+method I Ching
+to tell
+fortunes.",
+kwPerson114.dat,0,40,36,"「占いの館」の占い師の
+ひとり。
+人形やウィジャボード等
+を使った占いを行う。
+","One of the
+fortune tellers
+at ""The Fortune
+Parlor."" Uses
+dolls, Ouija
+boards, and
+other tools for
+divination.",
+kwPerson115.dat,0,34,36,"荒井貴美子の夫。
+６５歳、男性。
+貴美子のマネージャー
+でもある。
+","Kimiko Arai's
+husband. 65
+years old,
+male. Also
+serves as
+Kimiko's
+manager.",
+kwPerson116.dat,0,84,36,"荒井貴美子を殺した犯人。
+アズライール・ソウと
+名乗って占い師をしていた。
+貴美子は母親であり、自分を
+捨てた彼女をうらんでの
+犯行だった。
+典子という名の妹がいる。
+","The culprit who
+killed Kimiko
+Arai. He had
+been posing as
+a fortune
+teller under
+the name Azrael
+Sou. Kimiko was
+his mother, and
+he killed her
+out of
+resentment for
+being
+abandoned. He
+has a younger
+sister named
+Noriko.",
+kwPerson117.dat,0,47,36,"山西壮子の妹にして、
+荒井貴美子の娘。
+母親に捨てられ、恵まれない
+境遇のうちに一生を終えた。","Souko
+Yamanishi's
+younger sister
+and Kimiko
+Arai's
+daughter. She
+was abandoned
+by her mother
+and lived out
+her life in
+unfortunate
+circumstances.",
+kwPerson117.dat,1,77,132,"荒井貴美子
+（旧姓山西貴美子）の娘で、
+峰岸三冬の親友。
+貧乏に苦しんでいた。
+十二年前、三冬の家族旅行に
+招待された際に事故にあい、
+死亡してしまった。","Daughter of
+Kimiko Arai
+(nee Yamanishi
+Kimiko) and
+best friend of
+Minegishi
+Mifuyu. She
+lived in
+poverty. Twelve
+years ago, she
+was invited on
+a family trip
+with Mifuyu's
+family, got
+into an
+accident, and
+died.",
+kwPerson118.dat,0,83,36,"所優斗と同じ大学のゼミに
+所属している女子学生。
+所と交際していたが、
+最近は言い争いする事があり
+関係はギクシャクしていた。
+所の死に動揺と悲嘆を
+隠しきれていない","A female
+student in the
+same university
+seminar as
+Tokoro Yuto.
+She had been in
+a relationship
+with Tokoro,
+but they'd been
+arguing lately
+and things were
+strained. She
+can't hide her
+shock and grief
+at Tokoro's
+death.",
+kwPerson119.dat,0,101,36,"所優斗が所属していたゼミ
+の担任をしている准教授。
+若くして法学部准教授という
+地位を手に入れており、
+将来を嘱望されている。
+ゼミ生と一緒に昼食を取る
+気さくさがあり、生徒を
+かわいがっているようだ。","An associate
+professor who
+teaches the
+seminar Tokoro
+Yuto belonged
+to. He made
+associate
+professor at a
+young age and
+has a bright
+future ahead.
+He's
+approachable,
+having lunch
+with his
+seminar
+students and
+taking good
+care of them.",
+kwPerson120.dat,0,73,36,"所優斗と同じ国松ゼミに
+在籍する学生。
+チャラい感じのする
+今時の男子で、
+所と友人関係だった。
+自分が犯人だと思われる事に
+過敏に反応している。","A student in
+the same
+Kunimatsu
+seminar as
+Tokoro Yuto. A
+flashy,
+modern-type guy
+who was friends
+with Tokoro. He
+reacts very
+sensitively to
+being suspected
+as the culprit.",
+kwPerson121.dat,0,57,36,"所優斗の通う大学で、
+清掃員を勤める男性。
+所の遺体を発見して騒ぐ
+鈴村凛の声を聞きつけ、
+警察と消防へ通報した。","A male janitor
+at Tokoro
+Yuto's
+university. He
+heard Suzumura
+Rin's commotion
+after
+discovering
+Tokoro's body
+and called the
+police and fire
+department.",
+kwPerson121.dat,1,102,152,"所優斗の通う大学で、
+清掃員を勤めながら、所の
+持つ山西典子の調査ファイル
+を狙っていた男。
+盗聴器を使い、研究室が無人
+になった時を見計らって所を
+殺害した。その後コナンに追
+いつめられるが、逃走する。","A man working
+as a janitor at
+Tokoro's
+university who
+was targeting
+the Yamanishi
+Noriko
+investigation
+file in
+Tokoro's
+possession. He
+used a
+listening
+device and
+killed Tokoro
+after
+confirming the
+lab was empty.
+He fled after
+being cornered
+by Conan.",
+kwPerson121.dat,2,76,358,"数々の事件を裏で操り、
+山西典子に関する情報を
+抹消しようとしていた
+謎の男の正体。
+どうやら彼は何者かの為に
+動いているだけの
+実行犯であるようだが…","The true
+identity of the
+mysterious man
+who manipulated
+multiple
+incidents
+behind the
+scenes, trying
+to erase all
+information
+about Yamanishi
+Noriko. He
+appears to be
+just an
+operative
+acting on
+behalf of
+someone else...",
+kwPerson122.dat,0,35,36,"大臣を務めた事もある、与党
+の大物政治家。
+政財界のうわさにくわしい。","A powerful
+ruling party
+politician who
+has served as a
+cabinet
+minister.
+Well-versed in
+political and
+business circle
+gossip.",
+kwPerson122.dat,1,49,108,"大臣を務めた事もある、与党
+の大物政治家。
+一郎の前妻の遠縁であるため
+大和田家の内情にくわしい。","A powerful
+ruling party
+politician who
+has served as a
+cabinet
+minister. As a
+distant
+relative of
+Ichiro's
+ex-wife, he is
+well-informed
+about the Owada
+family's
+internal
+affairs.",
+kwPerson123.dat,0,62,36,"パーティーコンパニオンのア
+ルバイトをしている大学生。
+ミステリーマニアでもあり、
+女子大生探偵を目指している
+ようだが…？","A college
+student working
+part-time as a
+party
+companion.
+She's also a
+mystery fan and
+seems to aspire
+to become an
+amateur female
+detective...",
+kwPerson123.dat,1,83,162,"新一が小さな姿になる前は
+成沢三平の探偵教室に通って
+いたらしい。どうやら探偵に
+なろうと考えていたようだ
+が……
+高校生探偵・工藤新一の
+熱烈なファンだったようだ。","Before Shinichi
+became small,
+she apparently
+attended
+Naruzawa
+Sannpei's
+detective
+class. It seems
+she was
+considering
+becoming a
+detective...
+She was also an
+avid fan of the
+high school
+detective
+Shinichi Kudo.",
+kwPerson123.dat,2,71,330,"行く先々で巡り会う、
+ミステリーマニアの
+大学生。
+所優斗と同じ大学に通う
+法学部生。花粉症。
+エアコンの掃除がされて
+いないと嘆いていた。
+","A
+mystery-loving
+college student
+who keeps
+showing up
+wherever they
+go. She attends
+the same
+university as
+Tokoro Yuto and
+is a law
+student. She
+has hay fever
+and was
+complaining
+about the dirty
+air
+conditioner.",
+kwPerson124.dat,0,62,36,"小五郎と親しげに話していた
+女性。
+牧原希美という名前の他は、
+何もわからないが…
+はたして彼女は小五郎の
+浮気相手なのか？","A woman who was
+chatting
+familiarly with
+Kogoro. Her
+name is Maki
+Makihara, but
+nothing else is
+known... Could
+she be Kogoro's
+mistress?",
+kwPerson124.dat,1,102,162,"浮気のもみ消しを成沢三平に
+依頼し、弱みを握られて脅さ
+れていた美女。小五郎に成沢
+が持つ浮気の証拠を取り戻す
+依頼をしていた。
+小五郎の無実を証明するため
+家族に浮気がばれる覚悟で
+警察に証言を行った。","A beauty who
+asked Naruzawa
+to cover up an
+affair, only to
+be blackmailed
+by him. She
+asked Kogoro to
+retrieve the
+evidence. She
+eventually
+testified to
+the
+police—prepared
+to have the
+affair exposed
+to her
+family—to prove
+Kogoro's
+innocence.",
+kwPerson125.dat,0,74,36,"灰原をさらった人物が飛び込
+んだ、カラオケ店の女性アル
+バイト店員。
+ドリンクをこぼしたり、フー
+ドをぶちまけたりと、かなり
+そそっかしいようだ。
+","A female
+part-time
+worker at the
+karaoke bar the
+kidnapper
+ducked into.
+She's quite
+clumsy—spilling
+drinks,
+dropping food
+orders, and so
+on.",
+kwPerson126.dat,0,52,36,"「カラオケ泉」の店長を
+勤める女性。
+落ちついた物腰で、証言には
+一定の信頼性があるように
+感じられる。","The female
+manager of
+""Karaoke
+Izumi."" She
+carries herself
+calmly, and her
+testimony feels
+reliable.",
+kwPerson127.dat,0,42,36,"「占いの館」で働く見習い
+占い師。
+雑用が主な仕事だが、
+占い師たちを尊敬している。","A trainee
+fortune teller
+at ""The Fortune
+Parlor."" Mostly
+handles odd
+jobs, but she
+respects the
+fortune
+tellers.",
+kwPerson128.dat,0,41,36,"占いの館のイベントに
+来場していた女子高生。
+割とミーハーなところが
+あるようだ。","A high school
+girl who came
+to an event at
+the
+fortune-telling
+parlor. She
+seems to be a
+bit of a
+trend-chaser.",
+kwPerson129.dat,0,57,36,"警視庁の鑑識捜査官。
+今回の事件では、
+鑑識班の責任者でもある。
+ちょっとおっかないけど
+頼りになる人物のようだ。","A forensic
+investigator
+from the
+Metropolitan
+Police. In this
+case, he's also
+the head of the
+forensics team.
+A bit scary but
+reliable.",
+kwPerson130.dat,0,67,36,"大学生協で働いている女性。
+学食から中座した目黒護と、
+所優斗への差し入れを買いに
+来た鈴村凛を目撃していて、
+二人について証言した。","A woman working
+at the
+university
+co-op. She
+witnessed
+Meguro Mamoru
+leaving the
+cafeteria and
+Suzumura Rin
+buying lunch,
+and testified
+about both of
+them.",
+kwPerson150.dat,0,62,36,"「占いの館」の占い師の
+ひとり。
+タロット占いが得意な、
+神秘的な美女。
+スタイルがよく、服装も
+おしゃれな印象を与える。
+","One of the
+fortune tellers
+at ""The Fortune
+Parlor."" A
+mysterious
+beauty who
+specializes in
+tarot. Stylish
+and
+well-dressed.",
+kwPerson150.dat,1,65,162,"「占いの館」の占い師の
+ひとり。
+タロット占いが得意な、
+神秘的な美女。
+全身を、
+『イチロウ・オオワダ』
+の新作で決めている。
+","One of the
+fortune tellers
+at ""The Fortune
+Parlor."" A
+mysterious
+beauty who
+specializes in
+tarot. She's
+dressed
+head-to-toe in
+ICHIRO OWADA's
+latest
+collection.",
+kwPerson151.dat,0,64,36,"資産家・峰岸家の一人娘。
+十二年前の家族旅行中、
+車が崖から転落、炎上する
+事故に遭遇し、形成手術が
+必要なほどの重傷を負った。","The only
+daughter of the
+wealthy
+Minegishi
+family. During
+a family trip
+twelve years
+ago, the car
+fell off a
+cliff and
+caught fire.
+She suffered
+severe injuries
+requiring
+reconstructive
+surgery.",
+kwPerson151.dat,1,78,166,"事故遭遇時に身元確認用の
+資料がうまく集まらず、
+後部座席に一緒に乗っていた
+山西典子との見分けが
+大変難航した。
+取り違えられた可能性も
+十分にありうる。","When her
+identity needed
+to be confirmed
+after the
+accident,
+documentation
+was hard to
+gather.
+Distinguishing
+her from
+Yamanishi
+Noriko, who had
+been in the
+same back seat,
+proved
+extremely
+difficult. The
+possibility of
+a mix-up is
+quite real.",
+kwPerson152.dat,0,82,36,"マントの人物がカラオケ店に
+飛び込んだ時より前に、
+客として４階に入室していた
+人物。
+平次達がマントの人物を追っ
+てカラオケ店に来た時に、す
+れ違うように帰った。","Someone who had
+checked into
+the 4th floor
+of the karaoke
+bar before the
+cloaked figure
+burst in. They
+left just as
+Heiji and the
+others arrived
+chasing the
+cloaked figure.",
+kwPerson152.dat,1,93,202,"４階に入室していた客。マン
+トの人物が飛び込んでくる５
+分ほど前に、矢野君枝とイン
+ターホンで会話している。
+平次達がマントの人物を追っ
+てカラオケ店に来た時に、す
+れ違うように帰った。","A customer on
+the 4th floor.
+About 5 minutes
+before the
+cloaked figure
+burst in, they
+had an intercom
+conversation
+with Yano
+Kazue. They
+left just as
+Heiji and the
+others arrived.",
+kwPerson152.dat,2,106,390,"団体で使う予定と言い、４階
+の部屋に入った客。マントの
+人物が飛び込んでくる５分ほ
+ど前に矢野とインターホンで
+会話している。平次達が来る
+のとすれ違うように帰った。
+入店時に記入した電話番号で
+連絡が取れない。","A customer who
+entered a 4th
+floor room
+claiming to be
+there for a
+group. About 5
+minutes before
+the cloaked
+figure burst
+in, they spoke
+with Yano by
+intercom. They
+left just as
+Heiji arrived.
+The phone
+number they
+wrote at
+check-in can't
+be reached.",
+kwPerson200.dat,0,95,36,"志村刑事と組む、まだ若い刑
+事。以前にあった殺人事件の
+捜査で、少年探偵団と
+知り合っている。
+かなりのヒーローマニアでも
+あり、その点もあってか、独
+断で動いてしまい失敗するこ
+ともある。","A young
+detective who
+partners with
+Detective
+Shimura.
+Through a
+previous murder
+case, he got to
+know the
+Detective Boys.
+He's quite a
+hero fanatic,
+and sometimes
+acts on his own
+and fails
+because of it.",
+kwPerson200.dat,1,83,228,"実は、自分のニセモノを
+演じた謎の男を追うべく
+怪盗キッドが変装した姿。
+謎の男を追い詰める為に
+コナンに協力し、所優斗が
+持っていた山西典子の
+ファイルを入手する。","Actually Kaito
+Kid in
+disguise,
+pursuing a
+mysterious man
+who had been
+impersonating
+him. He
+cooperated with
+Conan to corner
+the mysterious
+man and
+obtained the
+Yamanishi
+Noriko file
+Tokoro Yuto
+had.",
+kwPerson201.dat,0,76,36,"赤峰刑事と組むベテラン刑事
+で、いつもにこやかな表情を
+崩さず、どんな話でもうなず
+きながら最後まで聞くその態
+度で、人に安心感と信頼感を
+与える人物。","A veteran
+detective who
+partners with
+Detective
+Akamine. He
+never loses his
+smile and
+always nods
+along,
+listening
+patiently to
+the end—an
+attitude that
+puts people at
+ease and earns
+their trust.",
+kwProof000.dat,0,45,36,"未取得／証拠キーワード
+
+『　　　』の中で、
+まだゲットしていない
+キーワードがあります。","Not obtained
+/ Evidence
+keyword
+
+In 『 』, you
+haven't
+gotten all
+keywords yet.",
+kwProof000.dat,1,47,128,"未取得／証拠キーワード
+
+『　　　　　』の中で、
+まだゲットしていない
+キーワードがあります。","Not obtained
+/ Evidence
+keyword
+
+In 『 』, you
+haven't
+gotten all
+keywords yet.",
+kwProof001.dat,0,71,36,"工藤新一が死んでいた部屋に
+あった小さな天窓。
+遺体発見時には開いていたが
+毛利小五郎、阿笠博士、毛利
+蘭には通り抜ける事はできな
+いサイズ。","A small
+skylight in
+the room
+where
+Shinichi Kudo
+was found
+dead. It was
+open when the
+body was
+discovered,
+but too small
+for Kogoro
+Mouri, Dr.
+Agasa, or Ran
+to pass
+through.",
+kwProof002.dat,0,75,36,"殺害現場のテーブルの上に
+乗っていた２客のカップ。
+工藤新一と誰かが話し合って
+いた証拠と思われるが、彼と
+コーヒーを飲んだと
+名乗り出た者はいない。","Two cups on
+the table at
+the murder
+scene. They
+appear to be
+evidence that
+Shinichi Kudo
+was talking
+with someone,
+but no one
+has come
+forward
+claiming to
+have had
+coffee with
+him.",
+kwProof003.dat,0,109,36,"イチロウ・オオワダブランド
+２０周年パーティーを記念し
+作成されたパンフレット。
+ブランドの歴史だけでなく、
+大和田一郎が昆虫が苦手なた
+め、昨年のテーマが蝶からハ
+ートに変わったなどの裏話も
+ふんだんに記されている。","A pamphlet
+created for
+the ICHIRO
+OWADA brand's
+20th
+anniversary
+party. It
+contains the
+brand's
+history and
+behind-the-scenes
+stories—such
+as how last
+year's theme
+was changed
+from
+butterflies
+to hearts
+because
+Ichiro Owada
+hates
+insects.",
+kwProof004.dat,0,38,36,"怪盗キッドと名乗る者による
+ビッグジュエル『クレオパト
+ラの涙』の強奪予告。","An advance
+notice from
+someone
+calling
+themselves
+Kaito Kid,
+announcing
+the theft of
+the grand
+jewel
+""Cleopatra's
+Tear.""",
+kwProof004.dat,1,58,114,"怪盗キッドと名乗る者による
+ビッグジュエル『クレオパト
+ラの涙』の強奪予告。
+キッド自らが、偽物であると
+宣言した。","An advance
+notice from
+someone
+calling
+themselves
+Kaito Kid,
+announcing
+the theft of
+""Cleopatra's
+Tear."" Kid
+himself
+declared it
+was a fake.",
+kwProof005.dat,0,66,36,"大和田一郎がふところに所持
+していた古い型の携帯電話。
+一郎はペースメーカーを
+入れていたにもかかわらず、
+心臓の真上に入っていた。","An old-model
+cell phone
+that Ichiro
+Owada was
+carrying
+inside his
+kimono.
+Ichiro had a
+pacemaker,
+yet the phone
+was placed
+directly over
+his heart.",
+kwProof005.dat,1,92,170,"大和田一郎がふところに所持
+していた古い型の携帯電話。
+一郎はペースメーカーを
+入れていたにもかかわらず、
+心臓の真上に入っていた。
+設定はマナーモード（バイブ
+レーション）であった。","An old-model
+cell phone
+that Ichiro
+Owada was
+carrying
+inside his
+kimono.
+Ichiro had a
+pacemaker,
+yet the phone
+was placed
+directly over
+his heart. It
+was set to
+silent mode
+(vibration).",
+kwProof006.dat,0,61,36,"大和田一郎が首を吊っていた
+ロープ。かなり長いため、
+遺体は社長室のベランダ部分
+を通り越し、階下の窓にまで
+届いていた。","The rope from
+which Ichiro
+Owada was
+found
+hanging.
+Quite
+long—the body
+extended past
+the
+president's
+office
+balcony and
+reached the
+window below.",
+kwProof007.dat,0,34,36,"大和田一郎は、
+遺体を引き揚げた時刻の５～
+２０分前に死亡していた。","Ichiro Owada
+died 5 to 20
+minutes
+before the
+time his body
+was pulled
+up.",
+kwProof008.dat,0,41,36,"大和田一郎の遺体が着ていた
+和服。
+ベランダの壁の色とよく似た
+色合いをしている。","The kimono
+Ichiro
+Owada's body
+was wearing.
+Very similar
+in color to
+the balcony
+wall.",
+kwProof009.dat,0,50,36,"遺体発見現場のベランダに
+落ちていた植木鉢。
+受け皿はエアコンの
+室内機カバーの上に置かれて
+いた。","A flower pot
+that had
+fallen on the
+balcony where
+the body was
+found. Its
+saucer was
+placed on top
+of the indoor
+air
+conditioning
+unit cover.",
+kwProof010.dat,0,76,36,"プリンタ／ファックス複合機
+で印刷されていた、
+大和田一郎の遺書。
+２０億の赤字を告白し、
+自ら命を絶つという内容。
+『大和田壱郎』と署名されて
+いる。","A suicide
+note printed
+from a
+printer/fax
+combo by
+Ichiro Owada.
+It confesses
+to a 2
+billion yen
+deficit and
+his intent to
+take his own
+life. Signed
+with the name
+""Owada
+Ichiro"" using
+alternate
+kanji.",
+kwProof011.dat,0,59,36,"大和田の遺書の上にプリント
+されていたファックス。
+１６時１３分という送信時刻
+と、発信先以外は何も記され
+ていない。","A fax printed
+on top of
+Owada's
+suicide note.
+Only the send
+time of 16:13
+and the
+recipient are
+shown, with
+nothing else
+written.",
+kwProof011.dat,1,87,156,"大和田の遺書の上にプリント
+されていたファックス。
+１６時１３分という送信時刻
+と、発信先以外は何も記され
+ていない。
+清水千恵が隣町から、裏表を
+間違えて送ったものらしい。","A fax printed
+on top of
+Owada's
+suicide note.
+Only the send
+time of 16:13
+and the
+recipient are
+shown. It
+appears
+Shimizu Chie
+sent it from
+the
+neighboring
+town with the
+pages in the
+wrong order.",
+kwProof012.dat,0,56,36,"大和田一郎が使用していた
+ノートパソコン。
+パスワードがかけられており
+それを知らない人物には、
+起動は不可能。","A laptop
+computer used
+by Ichiro
+Owada. It's
+password-protected—impossible
+to start for
+anyone who
+doesn't know
+the password.",
+kwProof012.dat,1,77,150,"大和田一郎が使用していた
+ノートパソコン。
+パスワードがかけられており
+それを知らない人物には、
+起動は不可能。
+起動パスワードは
+『愛した人の誕生日』。","A laptop
+computer used
+by Ichiro
+Owada. It's
+password-protected—impossible
+to start for
+anyone who
+doesn't know
+the password.
+The startup
+password is
+""the birthday
+of the person
+he loved.""",
+kwProof013.dat,0,68,36,"えもんかけに吊るされていた
+男物の和服。
+クリーニング用のカバーが
+かけられていたが、一度着た
+後のようなしわや膨らみが
+見受けられた。","A men's
+kimono on a
+coat hanger.
+It had a
+dry-cleaning
+cover on it,
+but visible
+wrinkles and
+puffing
+suggested it
+had been worn
+recently.",
+kwProof014.dat,0,81,36,"コナンが受付をすませる前、
+杉崎は手袋をはめていたが、
+事件後には
+手袋を取っていた。
+レセプションのオブジェに
+触れ、手袋が汚れたからだと
+杉崎は説明している。","Before Conan
+checked in at
+the front
+desk,
+Sugizaki was
+wearing
+gloves, but
+after the
+incident he
+had removed
+them.
+Sugizaki
+explains he
+took them off
+because they
+got dirty
+when he
+touched the
+reception
+installation.",
+kwProof015.dat,0,91,36,"大和田一郎は倹約家のため、
+通勤はスーツを着、公共交通
+機関を利用していた。
+前の晩に清水がクリーニング
+から引き取ってきた和服に
+着がえ、退勤時にふたたび
+スーツを着ていたという。","Because
+Ichiro Owada
+was frugal,
+he commuted
+in a suit
+using public
+transportation.
+Shimizu
+picked up his
+kimono from
+the dry
+cleaner the
+previous
+evening; he
+changed into
+it at work
+and back into
+a suit when
+he left.",
+kwProof016.dat,0,60,36,"遺体となった大和田一郎が
+着ていた和服の、胸の辺りに
+ついていた小さなしみ。
+健太が一郎を引き揚げた
+時からついていた。","A small stain
+on the chest
+area of the
+kimono Ichiro
+Owada's body
+was wearing.
+It was
+already there
+when Kenta
+pulled the
+body up.",
+kwProof016.dat,1,86,158,"遺体となった大和田一郎が
+着ていた和服の、胸の辺りに
+ついていた小さなしみ。
+健太が一郎を引き揚げた
+時からついていた。
+鑑識の結果、アシダカグモの
+体液によるものと判明。","A small stain
+on the chest
+area of the
+kimono Ichiro
+Owada's body
+was wearing.
+It was
+already there
+when Kenta
+pulled the
+body up.
+Forensic
+analysis
+identified it
+as huntsman
+spider body
+fluid.",
+kwProof017.dat,0,52,36,"社長室ベランダ直下、ベース
+タワー２５階で発見された、
+アシダカグモの死がい。
+少しつぶれた箇所がある。","The remains
+of a huntsman
+spider found
+on the 25th
+floor of Base
+Tower,
+directly
+below the
+president's
+office
+balcony.
+Slightly
+crushed in
+spots.",
+kwProof017.dat,1,80,142,"社長室ベランダ直下、ベース
+タワー２５階で発見された、
+アシダカグモの死がい。
+少しつぶれた箇所がある。
+鑑識の結果、殺虫剤の成分、
+ピレスロイドが検出された。","The remains
+of a huntsman
+spider found
+on the 25th
+floor of Base
+Tower,
+directly
+below the
+president's
+office
+balcony.
+Slightly
+crushed in
+spots.
+Forensic
+analysis
+detected
+pyrethroid,
+an
+insecticide
+component.",
+kwProof018.dat,0,62,36,"イーストタワー４８階のゴミ
+置き場の中から見つかった、
+ジョイント人形の部品。
+まだ塗料が乾いていない部分
+が見受けられる。","Parts of a
+jointed
+figure found
+in the trash
+area on the
+48th floor of
+East Tower.
+Some areas
+still appear
+to have wet
+paint.",
+kwProof019.dat,0,59,36,"ジョイント人形と、予備の
+和服で作られたダミー。
+１回目の花火が打ち上がった
+時、展望室にいた
+『大和田一郎』の正体。","A dummy made
+from a
+jointed
+figure and a
+spare kimono.
+This was the
+true identity
+of ""Ichiro
+Owada""
+spotted in
+the
+observation
+deck when the
+first
+firework was
+launched.",
+kwProof020.dat,0,51,36,"はかなげな雰囲気が印象的な
+女性と密会していた小五郎。
+彼女と小五郎はかなり親しい
+間柄に見えるが……","Kogoro was
+meeting in
+secret with a
+woman who had
+a fleeting,
+delicate air.
+They appeared
+to be on very
+familiar
+terms...",
+kwProof021.dat,0,54,36,"成沢探偵事務所の２階玄関に
+はセンサーがセットされてお
+り、ドアが開くとチャイムが
+鳴る仕組みになっている。","A sensor is
+set up at the
+second-floor
+entrance of
+Naruzawa
+Detective
+Agency. When
+the door
+opens, a
+chime sounds.",
+kwProof022.dat,0,54,36,"成沢三平が講師を務める探偵
+教室に通っていた小五郎。名
+探偵を自称している小五郎が
+探偵教室に通う理由は…？","Kogoro was
+attending a
+detective
+class taught
+by Naruzawa
+Sannpei. Why
+would Kogoro,
+who calls
+himself a
+great
+detective,
+attend a
+detective
+class...?",
+kwProof023.dat,0,57,36,"園子がイケメンの彼（？）か
+ら「台湾のお土産だ」と言わ
+れてもらった携帯ストラッ
+プ。モチーフは台湾の民族
+衣装。","A phone strap
+Sonoko
+received from
+her boyfriend
+(?) who told
+her it was ""a
+souvenir from
+Taiwan."" The
+motif is a
+Taiwanese
+traditional
+costume.",
+kwProof024.dat,0,61,36,"台湾に滞在している彼（？）
+と同じ時間を過ごしたいと考
+えた園子は自分の時計を時差
+のある台湾と同じ時刻に設定
+していた。","Wanting to
+share the
+same time as
+her boyfriend
+(?) in
+Taiwan,
+Sonoko set
+her watch to
+Taiwan
+time—one hour
+behind due to
+the time
+difference.",
+kwProof025.dat,0,111,36,"新一が成沢事務所の前で拾っ
+た手帳。事件発生後の現場を
+うろうろしていた怪しげなお
+ばあさんが落としていったよ
+うだが……。手帳には「成沢
+探偵事務所」と「典子」とい
+う書き込みが。裏表紙には住
+所と氏名が記入されている。","A notebook
+Shinichi
+picked up in
+front of
+Naruzawa's
+office.
+Apparently
+dropped by a
+suspicious
+old woman
+lurking near
+the scene.
+The notebook
+has notes for
+""Naruzawa
+Detective
+Agency"" and
+""Noriko."" The
+back cover
+has her
+address and
+name.",
+kwProof025.dat,1,57,260,"新一が成沢事務所の前で拾っ
+た手帳。
+荒井貴美子という名前が
+記され、スケジュールが
+ビッシリ書きこまれている。
+","A notebook
+Shinichi
+picked up in
+front of
+Naruzawa's
+office. It
+has the name
+Kimiko Arai
+written in
+it, with a
+schedule
+packed full
+of
+appointments.",
+kwProof026.dat,0,47,36,"犯行に使われた凶器は、被害
+者の傷から推察すると、人間
+の拳ぐらいの大きさの鈍器と
+思われる。","Based on the
+victim's
+wounds, the
+murder weapon
+appears to be
+a blunt
+object
+roughly the
+size of a
+human fist.",
+kwProof027.dat,0,108,36,"小五郎の携帯を気に入り、同
+じ機種を購入したという由紀
+子。しかし、ストラップだけ
+は以前から使っていたお気に
+入りのものをつけているとの
+こと。彼女のストラップは園
+子が使用しているものと同じ
+もののようだが……？","Yukiko says
+she liked
+Kogoro's cell
+phone and
+bought the
+same model.
+However, she
+kept her old
+favorite
+strap. Her
+strap appears
+to be the
+same as the
+one Sonoko is
+using...",
+kwProof028.dat,0,35,36,"所や綿谷は革靴をはいている
+が、由紀子は何故かスリッパ
+をはいている。","Tokoro and
+Wataya are
+wearing
+leather
+shoes, but
+Yukiko is
+inexplicably
+wearing
+slippers.",
+kwProof029.dat,0,53,36,"娯楽室にあるはずの雀牌が、
+１つだけ成沢三平の部屋に
+落ちていた。
+成沢の部屋に牌が落ちてい
+た理由は…？","A single
+mahjong tile
+that should
+have been in
+the game room
+was found in
+Naruzawa
+Sannpei's
+room. Why was
+a tile in
+Naruzawa's
+room...?",
+kwProof030.dat,0,57,36,"成沢三平が暴いたワラスギ
+産業の収賄事件。
+事件の責任をとって自殺し
+たと噂される経理担当者は
+由紀子の夫だった。","A bribery
+case at
+Warasugi
+Industries
+that Naruzawa
+Sannpei
+uncovered.
+The
+accountant
+who
+reportedly
+took
+responsibility
+and committed
+suicide was
+Yukiko's
+husband.",
+kwProof031.dat,0,105,36,"ブラックジャックは革袋に砂
+を詰めたもの。勢いをつけて
+振り下ろすことで、遠心力が
+つき、相手を殺傷できるほど
+の武器となる。袋状のものに
+重しとなるものを入れれば、
+即席のブラックジャックを作
+ることも可能。","A blackjack
+is a leather
+bag filled
+with sand.
+Swung with
+momentum, it
+builds
+centrifugal
+force into a
+lethal
+weapon.
+Stuffing any
+bag-like
+object with
+something
+heavy makes
+an improvised
+blackjack.",
+kwProof032.dat,0,54,36,"台湾と日本の時差はマイナス
+１時間。
+日本が午後９時なら、台湾は
+午後８時。台湾が午後６時な
+ら日本は……？","Japan and
+Taiwan have a
+minus
+one-hour time
+difference.
+If it's 9 PM
+in Japan,
+it's 8 PM in
+Taiwan. If
+it's 6 PM in
+Taiwan, then
+in Japan
+it's...?",
+kwProof033.dat,0,65,36,"荒井貴美子の部屋の入口付近
+にあった騎士像が倒れて
+いた。遺体発見時、騎士像が
+ふさいでいたせいで、扉が
+なかなか開かなかった。
+","A knight
+statue near
+the entrance
+to Arai
+Kimiko's room
+had fallen
+over. When
+the body was
+discovered,
+the fallen
+statue was
+blocking the
+door and it
+was very hard
+to get it
+open.",
+kwProof034.dat,0,39,36,"血で汚れた日本刀が犯行現場
+に落ちていた。これが凶器だ
+と考えて間違いない。
+","A
+blood-stained
+katana was
+found at the
+crime scene.
+There is no
+doubt this is
+the murder
+weapon.",
+kwProof034.dat,1,41,116,"高坂智彦によると、
+遺体発見時、小畑は遺体
+よりも凶器の刀に驚いて
+いたらしい。
+","According to
+Kousaka
+Tomohiko,
+when the body
+was
+discovered,
+Obata seemed
+more
+surprised by
+the sword
+than by the
+body itself.",
+kwProof034.dat,2,46,200,"荒井貴美子を殺害した
+凶器の刀は、小畑の
+コレクションのひとつで
+ある可能性が濃厚である。
+","There is
+strong reason
+to believe
+that the
+katana used
+to kill Arai
+Kimiko is one
+of Obata's
+collection
+pieces.",
+kwProof035.dat,0,62,36,"犯行現場の床に、ハートの形
+をした小さな血痕が付いて
+いた。
+何かを押しつけなければ、
+そのような形の血痕には
+ならない。
+","A small
+heart-shaped
+bloodstain
+was found on
+the floor of
+the crime
+scene. Such a
+shape
+wouldn't form
+unless
+something was
+pressed
+against it.",
+kwProof036.dat,0,48,36,"何かのリモコンが犯行現場に
+落ちていた。被害者が死の
+直前まで手にしていたものと
+考えられる。
+","A remote
+control was
+found at the
+crime scene.
+It is
+believed to
+be something
+the victim
+was holding
+right up
+until the
+moment of
+death.",
+kwProof037.dat,0,64,36,"被害者の荒井貴美子は
+イチロウ・オオワダなどの
+ブランド物の高級バッグを
+集めていた。犯行現場には
+そのバッグが散乱していた。
+","The victim,
+Arai Kimiko,
+had been
+collecting
+luxury bags
+from ICHIRO
+OWADA and
+others. The
+bags were
+scattered
+throughout
+the crime
+scene.",
+kwProof038.dat,0,48,36,"被害者が最後の予約客と
+会った後、遺体が発見される
+までの間に殺された。その間
+約１時間ほど。
+","The victim
+was killed
+between her
+last
+appointment
+and when the
+body was
+discovered—approximately
+one hour.",
+kwProof039.dat,0,28,36,"鋭利な刃物による腹部および
+大腿部への刺傷からの失血。
+","Blood loss
+from stab
+wounds to the
+abdomen and
+thigh
+inflicted by
+a sharp
+blade.",
+kwProof040.dat,0,93,36,"荒井貴美子の部屋の天井には
+天窓がある。小さめだが、
+子供か細身の大人なら出入り
+可能なサイズ。
+ただし、床から３メートルの
+高さがある。
+念のため、屋根に上っての
+調査が必要そうだ…
+","The ceiling
+of Arai
+Kimiko's room
+has a
+skylight. On
+the small
+side, but a
+child or slim
+adult could
+pass through.
+However, it's
+3 meters off
+the floor. An
+investigation
+from the roof
+seems
+warranted...",
+kwProof040.dat,1,79,224,"荒井貴美子の部屋の天井には
+天窓がある。小さめだが、
+子供か細身の大人なら出入り
+可能なサイズ。
+天窓は機械操作によって
+開閉する。手動では開閉
+できない。
+","The ceiling
+of Arai
+Kimiko's room
+has a
+skylight. On
+the small
+side, but a
+child or slim
+adult could
+pass through.
+The skylight
+is
+mechanically
+controlled
+and cannot be
+opened or
+closed by
+hand.",
+kwProof041.dat,0,81,36,"荒井貴美子の部屋にあった
+不気味な像。鋭いスパイク状
+の突起が表面をおおって
+いる。転倒防止用の金具で壁
+に固定されていたはずだが、
+遺体発見時は転倒していた。
+","A creepy
+statue in
+Arai Kimiko's
+room. Its
+surface is
+covered in
+sharp
+spike-like
+protrusions.
+It should
+have been
+secured to
+the wall with
+an
+anti-tipping
+bracket, but
+when the body
+was
+discovered it
+had toppled
+over.",
+kwProof041.dat,1,94,200,"荒井貴美子の部屋にあった
+不気味な像。鋭いスパイク状
+の突起が表面をおおって
+いる。
+全体的にほこりが付いている
+が、複数の突起に指２本分
+だけきれいになった部分が
+あった。理由は不明。
+","A creepy
+statue in
+Arai Kimiko's
+room. Its
+surface is
+covered in
+sharp
+spike-like
+protrusions.
+The whole
+thing is
+dusty, but
+two of the
+protrusions
+had clean
+spots, about
+two fingers
+wide each.
+Reason
+unknown.",
+kwProof042.dat,0,36,36,"荒井貴美子の手帳。仕事の
+スケジュールがビッシリと
+書きこまれている。
+","Arai Kimiko's
+appointment
+book. Packed
+full with her
+work
+schedule.",
+kwProof043.dat,0,79,36,"荒井貴美子の部屋は四方の壁
+に鉄板が張りめぐらされて
+おり、窓もない。おそらくは
+不気味な雰囲気を作るための
+演出の一環と思われる。
+防音効果も極めて高い。
+","The four
+walls of Arai
+Kimiko's room
+are lined
+with iron
+panels, and
+there are no
+windows.
+Probably done
+to create an
+eerie
+atmosphere.
+The
+soundproofing
+is also
+extremely
+effective.",
+kwProof044.dat,0,54,36,"マダム枝野の部屋の床には、
+ガラスを砕いた砂状の物が
+敷き詰められている。粒が
+細かく、キラキラしている。
+","The floor of
+Madam Edano's
+room is
+covered in
+fine
+glass-like
+sand. The
+grains are
+small and
+sparkle.",
+kwProof045.dat,0,59,36,"荒井貴美子の部屋には
+金庫があったが、
+手がつけられた様子は
+なかった。
+犯人の目的はもの取りでは
+なかったようだ。
+","Arai Kimiko's
+room has a
+safe, but it
+hadn't been
+touched. The
+culprit's
+motive wasn't
+theft.",
+kwProof046.dat,0,60,36,"所は窒息死したが、
+絞殺でも毒殺でもない。
+自殺するとは考えられない
+のだが、他殺か変死なのか
+から確かめる必要がある。","Tokoro died
+of
+asphyxiation,
+but not by
+strangulation
+or poisoning.
+Suicide
+doesn't seem
+plausible, so
+we need to
+determine
+whether this
+was a
+homicide or
+an accidental
+death.",
+kwProof047.dat,0,73,36,"所が成沢三平の教えを
+元に愛用していたもの。
+疲労回復などに効果がある。
+所をつけ回していた人間なら
+酸素を吸入する習慣は
+当然知っていただろう。","Something
+Tokoro
+regularly
+used on the
+advice of
+Naruzawa
+Sannpei. Said
+to help with
+fatigue
+recovery.
+Anyone who
+had been
+following
+Tokoro would
+naturally
+know about
+his habit of
+inhaling
+oxygen.",
+kwProof048.dat,0,93,36,"所が愛用していた酸素ボトル
+の吸入口はつけ外しに
+かなりのクセがあり、よほど
+慣れてないと５分はかかる。
+所以外の人間がこのボトルを
+すり替えようとするなら、
+人目につかない時間が必要。","The
+mouthpiece on
+Tokoro's
+oxygen bottle
+has a
+distinctive
+quirk,
+requiring
+considerable
+familiarity
+to attach and
+remove in
+under 5
+minutes.
+Anyone other
+than Tokoro
+trying to
+swap it out
+would need
+unobserved
+time to do
+so.",
+kwProof049.dat,0,82,36,"所が研究室に貯めこんだ
+コンビニ袋には、袋の
+下端に穴が開いてるものが
+必ず空になっているという
+規則性があった。これは、
+所の性格に起因する
+規則性なのだろうか？","Among the
+convenience
+store bags
+piled in
+Tokoro's lab,
+the ones with
+a hole at the
+bottom were
+always
+empty—a
+consistent
+pattern. Is
+this related
+to Tokoro's
+personality?",
+kwProof049.dat,1,89,202,"コンビニ袋には、周りの
+空気を遮断し、酸素濃度を
+一定に保てる密封性がある。
+頭からかぶれば、密封性と
+呼吸によって酸素濃度が
+どんどん下がり、肺から
+酸素が奪われていくだろう。","Convenience
+store bags
+seal off
+surrounding
+air and can
+maintain a
+fixed oxygen
+concentration.
+If placed
+over
+someone's
+head,
+breathing
+inside the
+sealed bag
+would
+steadily
+deplete the
+oxygen,
+starving the
+lungs.",
+kwProof050.dat,0,82,36,"とあるスポーツショップの
+レシート。これによると、
+所は愛用の酸素ボトルを
+５本、まとめ買いしていた。
+最近研究室に置かれた
+酸素ボトルは、
+この買い置き分だろう。","A receipt
+from a
+sporting
+goods store.
+According to
+it, Tokoro
+bought five
+of his
+favorite
+oxygen
+bottles in
+bulk. The
+bottle
+recently
+placed in the
+lab is
+probably from
+this stock.",
+kwProof051.dat,0,77,36,"所がまとめ買いした以外の、
+６本目の酸素ボトルが
+この研究室に存在する。
+これは以前に買いだめした
+残りだろうか？　それとも、
+事件の手がかりになる物か？","A sixth
+oxygen
+bottle—beyond
+the five
+Tokoro bought
+in
+bulk—exists
+in the lab. A
+leftover from
+a previous
+stockpile? Or
+a clue
+related to
+the case?",
+kwProof051.dat,1,70,192,"６本目の酸素ボトルは、
+ラベルが機械貼りでなく、
+人が手貼りした物だった。
+このボトルには何らかの
+細工が施されている可能性
+がとても高い！","The sixth
+oxygen bottle
+had a
+hand-applied
+label rather
+than a
+machine-applied
+one. The odds
+are very high
+that this
+bottle has
+been tampered
+with!",
+kwProof051.dat,2,64,334,"６本目のボトルは、主要成分
+が高純度の窒素だった。
+犯人はこれを所に吸わせる
+為にラベルを偽装して、
+研究室に置いておいたのだ。","The sixth
+bottle's main
+component was
+high-purity
+nitrogen. The
+culprit
+disguised the
+label and
+left it in
+the lab to
+make Tokoro
+inhale it.",
+kwProof052.dat,0,96,36,"エアコン清掃等に使用される
+洗剤を噴霧する機械。普通、
+逆さにすればノズルから
+洗剤の雫がたれてくるが、
+これからはたれてこない。
+この噴霧器のタンクに
+液体が残っていない事を
+しめしている。","A machine
+that sprays
+cleaning
+detergent,
+used for air
+conditioning
+maintenance.
+Normally,
+holding it
+upside down
+causes
+detergent to
+drip from the
+nozzle, but
+nothing drips
+from this
+one—indicating
+the tank is
+empty.",
+kwProof053.dat,0,75,36,"目黒が食事を中座して
+電話をしていたのは目撃
+されたが、本当に通話
+していたかどうかは
+証明されていないので、
+通話記録を調べて
+確認する必要がある。","Meguro was
+spotted
+stepping out
+during his
+meal to make
+a call, but
+whether he
+was actually
+talking to
+someone is
+unconfirmed.
+We need to
+check the
+call records.",
+kwProof053.dat,1,96,188,"目黒は昼食時に確かに
+電話を受けて通話をした。
+その際、通話相手は生協の
+宣伝放送を聞いている。
+その宣伝放送は今日から
+流し始めたのも確認された。
+録音しておいて後ろで
+流すのは無理だろう。","Meguro did in
+fact receive
+and make a
+call during
+lunch. The
+person on the
+other end
+heard the
+co-op's
+announcement
+broadcast. It
+was confirmed
+the broadcast
+had only
+started
+airing that
+day.
+Recording it
+in advance
+would have
+been
+impossible.",
+kwProof054.dat,0,78,36,"成沢三平から教えられた
+探偵としての心構えや
+探偵が取るべき行動を
+所が書きとめておいたもの。
+ファイルの隠し場所を
+推理するのに使える教えも
+あるはずだ！","Notes Tokoro
+wrote of the
+detective
+mindset and
+proper
+detective
+conduct as
+taught by
+Naruzawa
+Sannpei.
+Somewhere in
+these
+teachings
+must be a
+clue to
+deducing
+where the
+file is
+hidden!",
+kwProof055.dat,0,83,36,"成沢探偵事務所がまとめた
+山西典子に関する情報が
+記されたファイル。
+これを巡って謎の男が、
+いくつも事件を
+起こしている。
+所が殺される原因にも
+なったと思われる。","A file
+compiled by
+Naruzawa
+Detective
+Agency
+containing
+information
+about
+Yamanishi
+Noriko. A
+mysterious
+man has been
+staging
+multiple
+incidents to
+get his hands
+on it.
+Believed to
+be the reason
+Tokoro was
+killed.",
+kwProof055.dat,1,104,204,"１２年前の事故で山西典子が
+死亡した事も調べられていて
+調査が行き届いている。
+別添付のテープを参照の事
+という記述があるが、
+そのテープはついていない。
+テープには一体どんな情報が
+含まれているのだろうか？","The file also
+covers
+Yamanishi
+Noriko's
+death in an
+accident
+twelve years
+ago—very
+thorough.
+There's a
+note to refer
+to an
+attached
+tape, but the
+tape is not
+included.
+What could be
+on it?",
+kwProof056.dat,0,96,36,"所の携帯にしこまれていた。
+携帯のバッテリーから盗電
+しつつ、周囲の音と通話音を
+拾い一定周波数で発信
+し続けるタイプ。
+デジタル式の長期間仕様で、
+かなり前から仕掛けられて
+いた形跡がある。","A bug planted
+in Tokoro's
+cell phone.
+It draws
+power from
+the phone's
+battery while
+picking up
+surrounding
+sounds and
+call audio,
+broadcasting
+continuously
+on a fixed
+frequency. A
+digital
+long-use
+type, planted
+quite some
+time ago.",
+kwProof057.dat,0,71,36,"所の死亡推定時刻付近に、
+凛から、研究室に向かう
+というメールが着信したが、
+それが開封されていた。
+犯人が状況確認の為に
+読んだと思われる。","Around the
+estimated
+time of
+Tokoro's
+death, a
+message
+arrived from
+Rin saying
+she was
+heading to
+the lab—and
+it had been
+opened. The
+culprit is
+believed to
+have read it
+to check the
+situation.",
+kwProof058.dat,0,85,36,"ホテル等にある起こさないで
+欲しい時用の札。
+大学では泊まりこんだ際に
+出しておくと、みんな部屋に
+入らないようにする。
+国松ゼミになかったので、
+目黒が所の為に作った。","The type of
+sign used in
+hotels when
+you don't
+want to be
+disturbed. At
+the
+university,
+putting one
+out while
+staying
+overnight
+signals
+others to
+stay away.
+There wasn't
+one in
+Kunimatsu's
+lab, so
+Meguro made
+one for
+Tokoro.",
+kwProof059.dat,0,77,36,"氷室が仕事中も携帯
+していたポケットラジオ。
+所の携帯にしかけてある
+盗聴器が発信している
+周波数にチューニング
+されていて、音声を聞く
+事が可能だった。","A pocket
+radio Himuro
+kept on him
+even while
+working. It
+was tuned to
+the frequency
+broadcast by
+the bug
+planted in
+Tokoro's cell
+phone,
+allowing him
+to listen in.",
+kwProof060.dat,0,69,36,"洗剤噴霧器と底に穴の開いた
+コンビニ袋を合体させた
+即席の道具。
+成人男性を窒息死させるのに
+必要な１３分間の窒素
+強制吸入を可能にする。","An improvised
+device made
+by combining
+a detergent
+sprayer and a
+convenience
+store bag
+with a hole
+in the
+bottom. It
+enables the
+13-minute
+forced
+nitrogen
+inhalation
+needed to
+asphyxiate an
+adult male.",
+kwProof061.dat,0,80,36,"所の部屋で発見された、
+どこかの貸金庫の鍵。
+普通の大学生が貸金庫を
+借りて保管する物など
+そうそうないので、
+何か重要な証拠品が保管
+されている可能性が高い。","A safe
+deposit key
+found in
+Tokoro's
+room. It's
+unusual for a
+college
+student to
+have
+something in
+a safe
+deposit box,
+so there's
+likely an
+important
+piece of
+evidence
+inside.",
+kwProof062.dat,0,61,36,"所が借りていた貸金庫に
+保管されていたテープ。
+山西典子の調査ファイルで
+参照するように記述されて
+いたものだと思われる。","A tape kept
+in the safe
+deposit box
+Tokoro had
+rented.
+Presumably
+the tape
+referenced in
+Yamanishi
+Noriko's
+investigation
+file.",
+kwProof063.dat,0,73,36,"山西典子と氷室が
+一緒に写っている写真。
+親密そうではあるが、
+典子が氷室を従えている
+印象を与える。
+こちらの写真の方が
+典子の地に近いようだ。","A photo of
+Yamanishi
+Noriko and
+Himuro
+together.
+They look
+close, but
+Noriko gives
+the
+impression of
+having Himuro
+under her
+thumb. This
+photo feels
+closer to
+Noriko's true
+nature.",
+kwProof064.dat,0,53,36,"氷室の部屋に置いて
+あった長い木の棒。
+護身用には硬さが足りず、
+何かを押すくらいにしか
+使えそうにない。","A long wooden
+stick found
+in Himuro's
+room. Too
+soft for
+self-defense—it
+could really
+only be used
+to push
+something.",
+kwProof065.dat,0,40,36,"氷室の部屋の天井裏に
+隠されていたノート。
+様々なアイディアが
+つづられている…","A notebook
+hidden in the
+ceiling of
+Himuro's
+room. Various
+ideas are
+written
+inside...",
+kwProof066.dat,0,58,36,"山西典子は２１日産まれ、
+大和田三冬は６日産まれ。
+氷室がノートの最後に
+メモした贈り物の相手は、
+典子と思われる。","Yamanishi
+Noriko was
+born on the
+21st; Owada
+Mifuyu was
+born on the
+6th. The gift
+recipient
+noted at the
+end of
+Himuro's
+notebook is
+believed to
+be Noriko.",
+kwProof067.dat,0,83,36,"人物を証明する手段は、
+ＤＮＡ鑑定の他にも
+指紋、声紋、足紋の確認や
+歯科医のカルテをもとに
+した歯型確認などがある。
+峰岸三冬確認の決め手は
+歯型確認だったようだ。","Methods of
+verifying a
+person's
+identity—beyond
+DNA
+testing—include
+fingerprints,
+voiceprints,
+footprints,
+and dental
+records. The
+key to
+confirming
+Minegishi
+Mifuyu's
+identity was
+apparently
+dental
+records.",
+kwProof068.dat,0,89,36,"十二年前の交通事故で
+死亡した遺体の方は炎を
+モロに受け、身体中が
+激しく焼けていた。
+転落のショックで顔や
+口の中も損壊が激しく、
+遺体の方で確認できる事は
+ほとんどなかった。","The body of
+the one who
+died in the
+car accident
+twelve years
+ago had been
+fully
+engulfed in
+flames. The
+face and
+mouth were
+badly damaged
+from the
+crash impact,
+leaving
+almost
+nothing
+identifiable.",
+kwProof069.dat,0,65,36,"難航した身元確認は、
+峰岸三冬が１５歳の時、
+一回だけ歯痛で飛び込み
+受診した学校近くの
+歯科医のカルテが
+最終的な根拠になった。","The difficult
+identity
+confirmation
+was
+ultimately
+based on the
+dental chart
+from a
+dentist near
+her school
+that
+Minegishi
+Mifuyu had
+visited just
+once, for a
+toothache, at
+age 15.",
+kwProof070.dat,0,96,36,"コナン君へ
+体は治ったみたいだけど、
+あまり無理はしないでね？
+コナン君が入院した時は、
+本当に心配したんだから…
+どうしても無茶がしたいなら
+絶対わたしに相談する事。
+約束だよ？　コナン君！","Dear Conan,
+Seems like
+you're all
+healed up—but
+don't push
+yourself,
+okay? I was
+really
+worried when
+you were in
+the
+hospital...
+If you
+absolutely
+must do
+something
+reckless, you
+have to tell
+me first.
+Promise me,
+Conan!",
+kwProof071.dat,0,102,36,"名探偵さん、事件が終わって
+ちょっとほっとしたわね。
+気晴らしに今度、どこかに出
+かけてみるのはどうかしら？
+例えば、イチロウ・オオワダ
+のブランドショップとか。
+…なんて、冗談よ。
+また明日、学校でね。","Great
+detective,
+nice to
+breathe easy
+now that the
+case is over.
+How about
+going out
+somewhere for
+a change of
+pace? Like an
+ICHIRO OWADA
+boutique,
+maybe. ...I'm
+kidding. See
+you at school
+tomorrow.",
+kwProof072.dat,0,99,36,"オレの偽物の正体を暴いてく
+れた事、礼を言うぜ…
+だが『クレオパトラの涙』は
+必ずオレが盗み出す。
+ボウズが思ってもみなかった
+ような方法でな…
+驚く顔を楽しみにしてるぜ、
+名探偵…　　　怪盗キッド","Thanks for
+exposing the
+imposter...
+But I'll
+steal
+""Cleopatra's
+Tear"" myself.
+By a method
+you never
+would have
+guessed...
+Looking
+forward to
+seeing your
+face, great
+detective.
+Kaito Kid",
+kwProof073.dat,0,100,36,"ボクたちがファイルを取り返
+したおかげで無事に事件を解
+決できたようですね　…光彦
+オレたちと服部の兄ちゃんの
+活躍に感謝するんだぞ、コナ
+ン！　…元太
+また、一緒に調査しようね、
+コナン君！　…歩美","Looks like
+the case was
+solved thanks
+to us getting
+the file
+back.
+...Mitsuhiko
+You should be
+grateful to
+us AND
+Hattori,
+Conan!
+...Genta
+Let's all
+investigate
+together
+again, Conan!
+...Ayumi",
+kwProof074.dat,0,107,36,"新一君へ　あの人の無実を証
+明してくれた事は感謝してる
+けど、私の事を忘れていたな
+んて…　有希子があなたを甘
+やかしていたから、私がちゃ
+んと叱って、立派な男に育て
+てあげたのに…　もう忘れな
+いでね、探偵さん！","Dear
+Shinichi, I'm
+grateful you
+proved his
+innocence—but
+you had
+forgotten
+about me...
+Yuuko spoiled
+you rotten,
+so I made
+sure to raise
+you properly
+into a fine
+man... Don't
+forget me
+again,
+Detective!",
+kwProof075.dat,0,108,36,"新一君がいつまでも帰ってこ
+ないから、最近じゃ、わたし
+が推理クイーンとして、難事
+件を解決してるのよ！
+あの事件でわたしをアシスタ
+ントに選んだあんたは先見の
+明があったのかもね？　でも
+たまには帰ってきなさいよ！","Shinichi
+hasn't come
+home in so
+long that
+these days
+I'm the one
+solving cases
+as the
+Mystery
+Queen! You
+had good
+foresight
+picking me as
+your
+assistant
+back then,
+didn't you?
+But come home
+once in a
+while!",
+kwProof076.dat,0,109,36,"コナン君、ケガもう平気？
+探偵団のみんなも元気かな。
+アタシがついとったのに、哀
+ちゃんさらわれてしもてゴメ
+ンな。でも、とにかくみんな
+無事でほっとしたわ。やっぱ
+り平次は頼りになるやろ！？
+これからも仲良うしてな！","Conan, is
+your injury
+all better? I
+hope everyone
+in the
+Detective
+Boys is okay.
+Sorry Haibara
+got kidnapped
+while I was
+supposed to
+be watching.
+But anyway,
+I'm so
+relieved
+everyone's
+safe. Heiji
+came through,
+didn't he!?
+Let's all
+stay friends!",
+kwProof077.dat,0,96,36,"工藤君へ
+成沢探偵や占いの館の事件の
+ことは、覚えてるかい？
+あのころに比べたら、僕も
+少しは刑事として成長したと
+思う…工藤君はどうかな？
+またいっしょに捜査できる日
+を楽しみにしているよ！","Dear Kudo, Do
+you remember
+the Naruzawa
+detective
+case and the
+Fortune
+Parlor case?
+Compared to
+back then, I
+think I've
+grown a
+little as a
+detective...
+What about
+you, Kudo?
+Looking
+forward to
+working
+together
+again!",
+kwProof078.dat,0,110,36,"よう、工藤。ちっさい姉ちゃ
+んの件では悪かったな。まあ
+無事で何よりやった。あない
+なやっかいな事件になるとは
+予想外やったけど、オレらに
+できることはやった思うで。
+っちゅうわけで、今回も引き
+分けっちゅうこっちゃな！","Hey Kudo,
+sorry about
+that thing
+with the
+little lady.
+But at least
+everyone's
+safe. Didn't
+expect it to
+turn into
+such a messy
+case, but I
+think we did
+everything we
+could. So
+this one's
+another draw!",
+kwProof079.dat,0,108,36,"今回は、また君達の力を借り
+ちゃったね。悔しいけれど、
+事件解決できたんだから良か
+ったとも思ってるんだ。でも
+僕も、もっと経験を積んで、
+さっそうと事件を解決できる
+ヤイバーみたいにかっこいい
+刑事を目指すからね！","I ended up
+relying on
+you guys
+again this
+time. It
+stings, but
+I'm glad the
+case got
+solved.
+Still, I'm
+going to keep
+gaining
+experience so
+I can solve
+cases with
+style—like a
+real hero
+detective!",
+kwProof080.dat,0,106,36,"親愛なる探偵君へ　元気？
+大和田三冬のニュースを見る
+たび、君の事を思い出すよ。
+大人顔負けの行動力といい質
+問、光ってたものね…
+私も君に負けない立派な探偵
+になるわ！　いつか一緒に、
+お仕事できたら素敵よね？","Dear little
+detective,
+how are you?
+Every time I
+see news
+about Owada
+Mifuyu, I
+think of you.
+The way you
+acted and
+asked
+questions—way
+beyond your
+years... I'm
+going to
+become just
+as great a
+detective as
+you! Wouldn't
+it be
+wonderful if
+we could work
+together
+someday?",
+kwProof081.dat,0,64,36,"目暮警部が大和田三冬に
+依頼した、大和田一郎の遺体
+を司法解剖するための書類。
+一郎の遺族として、三冬の
+サインが記されている。","Documents
+requested by
+Inspector
+Megure from
+Owada Mifuyu
+for a
+judicial
+autopsy of
+Ichiro
+Owada's body.
+Mifuyu's
+signature is
+included as
+Ichiro's next
+of kin.",
+kwProof082.dat,0,90,36,"酸素の含有量が少ない気体を
+吸入すると、肺を通して
+体内から酸素が急激に奪われ
+意識を失ってしまう。
+この特性を利用すれば、毒性
+のない窒素を使って、窒息死
+させる事も可能となる。","Inhaling a
+gas with low
+oxygen
+content
+causes oxygen
+to be rapidly
+drawn from
+the body
+through the
+lungs,
+leading to
+loss of
+consciousness.
+Using this
+property,
+non-toxic
+nitrogen can
+be used to
+cause death
+by
+asphyxiation.",
+kwProof083.dat,0,33,36,"ターボエンジン付きスケボー
+を自在に乗りこなす事が
+できる王の証。","Proof of
+being able to
+ride a
+turbo-engine
+skateboard
+with total
+control.",
+kwProof084.dat,0,65,36,"紫外線に反応して光るインク
+を使ったペン。紫外線ランプ
+の機能もあり、このペンで書
+いた文字などを、光らせて見
+えるようにできる。","A pen using
+UV-reactive
+ink. It also
+functions as
+a UV lamp,
+illuminating
+anything
+written with
+this pen.",
+kwProof084.dat,1,90,168,"紫外線に反応して光るインク
+を使ったペン。紫外線ランプ
+の機能もあり、このペンで書
+いた文字などを、光らせて見
+えるようにできる。
+防犯機能として、インクを噴
+射することもできる。","A pen using
+UV-reactive
+ink. It also
+functions as
+a UV lamp,
+illuminating
+anything
+written with
+this pen. It
+can also
+spray ink as
+a security
+measure.",
+kwProof085.dat,0,91,36,"ひらがな一文字を二つの数字
+に置き換えた暗号方式。
+「あ」なら１１、「い」なら
+１２、「か」なら２１「き」
+なら２２というように変換し
+ていく。
+携帯電話での文字の打ち方に
+近い。
+","A cipher that
+replaces each
+hiragana
+character
+with two
+digits. ""A""
+becomes 11,
+""I"" becomes
+12, ""KA""
+becomes 21,
+""KI"" becomes
+22, and so
+on. Similar
+to the way
+characters
+are typed on
+a cell phone
+keypad.",
+kwProof086.dat,0,90,36,"成沢探偵の資料ファイルに入
+れてあったカセットテープ。
+借りてきて欲しいとコナンに
+頼まれたファイルを、成沢探
+偵事務所の資料室で探してい
+る最中に、ファイルの中から
+落ちたもの。","A cassette
+tape that was
+inside
+Naruzawa
+Detective
+Agency's
+resource
+file. It fell
+out of the
+file while
+Conan was
+searching for
+it in the
+agency's
+resource
+room.",
+kwProof087.dat,0,100,36,"成沢探偵の資料ファイル。
+カセットテープなどの証拠品
+も、一緒にファイリングされ
+ている大型のもの。
+大和田一郎の部屋で、コナン
+が殴られたときに見ていたフ
+ァイルと、内容が重なる部分
+があるらしい。","Naruzawa
+Detective
+Agency's
+resource
+file. A large
+file that
+also contains
+evidence like
+cassette
+tapes. It
+reportedly
+overlaps in
+content with
+the file
+Conan was
+looking at
+when he was
+attacked in
+Ichiro
+Owada's room.",
+kwProof088.dat,0,33,36,"ＳＤカードに入れたデータな
+ども再生できる、小型のプレ
+イヤー。
+","A compact
+player that
+can also play
+data stored
+on an SD
+card.",
+kwProof089.dat,0,41,36,"カラオケ店４階の非常扉の外
+に、中身の入ったペットボト
+ルがたくさん転がっていた。","Several full
+plastic
+bottles were
+scattered
+outside the
+emergency
+exit door on
+the 4th floor
+of the
+karaoke bar.",
+kwProof090.dat,0,80,36,"カラオケ店の非常階段の、４
+階から屋上に上る部分につい
+ていた足跡。
+近くに転がっていたバケツか
+らこぼれたワックスを踏んで
+階段を上っていったように
+見える。","Footprints
+found on the
+emergency
+staircase of
+the karaoke
+bar, going
+from the 4th
+floor to the
+roof. Appears
+to be from
+someone who
+stepped in
+wax spilled
+from a nearby
+bucket and
+walked up.",
+kwProof090.dat,1,103,198,"カラオケ店の非常階段の、４
+階から屋上に上る部分につい
+ていた足跡。
+近くに転がっていたバケツか
+らこぼれたワックスを踏んで
+階段を上っていったように
+見えるが、走らず歩いて上っ
+た足跡に見える点が不自然。","Footprints on
+the emergency
+staircase
+from the 4th
+floor to the
+roof of the
+karaoke bar.
+Appears to be
+from someone
+who stepped
+in spilled
+wax and
+walked up—but
+the fact that
+they look
+like walking,
+not running,
+footprints is
+suspicious.",
+kwProof090.dat,2,107,406,"カラオケ店の非常階段、４階
+から屋上に上る部分について
+いた足跡。バケツからこぼれ
+たワックスを踏んで、階段を
+上っていったようだが、歩い
+て上った足跡に見える点が不
+自然。店内にいる誰の靴底と
+も形が合致しない。","Footprints on
+the staircase
+from the 4th
+floor to the
+roof. Appears
+to be from
+someone who
+stepped in
+spilled wax
+and walked
+up. The
+walking-not-running
+pattern is
+suspicious.
+The sole
+shape doesn't
+match anyone
+inside the
+bar.",
+kwProof090.dat,3,110,622,"カラオケ店の非常階段、４階
+から屋上に上る部分について
+いた足跡。店内にいる誰の靴
+底とも形が合致しない。バケ
+ツからこぼれたワックスを踏
+んで、階段を上っていったよ
+うに見えるが、偽装のために
+作られたものと思われる。","Footprints on
+the emergency
+staircase
+from the 4th
+floor to the
+roof. The
+sole shape
+doesn't match
+anyone
+inside.
+Appears to be
+from someone
+who stepped
+in spilled
+wax and went
+up, but
+believed to
+be a staged
+diversion.",
+kwProof091.dat,0,44,36,"屋上に漂う、タバコの煙の匂
+い。
+直前まで、近くで誰かがタバ
+コを吸っていたと思われる。","The smell of
+cigarette
+smoke
+drifting on
+the rooftop.
+Someone must
+have been
+smoking
+nearby just
+before.",
+kwProof092.dat,0,52,36,"カラオケ店４階の大きな部屋
+にあった、大きな部屋共通の
+ソファは、座面を強く動かす
+とガタ付きがある。
+","The sofa in
+the large
+shared room
+on the 4th
+floor of the
+karaoke bar
+wobbles if
+you push the
+seat cushion
+hard.",
+kwProof093.dat,0,71,36,"カラオケ店４階の階段ホール
+の窓にある傷。
+サッシには、何かで引っ掻い
+たような傷があり、クレセン
+ト錠には細いもので擦ったよ
+うな痕がある。","A scratch on
+the window in
+the stairway
+hall on the
+4th floor of
+the karaoke
+bar. The sash
+has a mark as
+if scratched
+by something,
+and the
+crescent
+latch has a
+mark as if
+rubbed by
+something
+thin.",
+kwProof094.dat,0,89,36,"カラオケ店近くのゴミ収集所
+に捨ててあった、プラスチッ
+ク製の縄ばしご。金属のフッ
+クでひっかけて使う構造にな
+っている。
+金属フックに、ナイロン糸の
+ようなものが絡まっていた。","A plastic
+rope ladder
+discarded in
+a trash
+collection
+area near the
+karaoke bar.
+Designed to
+hook on with
+metal hooks.
+Nylon thread
+was tangled
+in the metal
+hooks.",
+kwProof095.dat,0,47,36,"カラオケ店の非常階段へ出る
+ための扉のカギ。
+内側からは、キーを持ってい
+なくても開閉できる。","The key for
+the door
+leading to
+the emergency
+staircase at
+the karaoke
+bar. It can
+be opened
+from the
+inside
+without a
+key.",
+kwProof095.dat,1,99,132,"非常階段へ出る扉のカギ。
+内側からは、キーを持ってい
+なくても開閉できるが、外か
+らはカギがなければ開ける事
+はできない。
+カギを管理しているのは矢野
+であり、その他の店員は置き
+場所すら知らない。","The key for
+the door to
+the emergency
+staircase.
+Can be opened
+from the
+inside
+without a
+key, but
+cannot be
+opened from
+the outside
+without one.
+The key is
+managed by
+Yano—none of
+the other
+staff even
+know where
+it's kept.",
+kwProof096.dat,0,78,36,"綿谷和成の部屋にあった、大
+きなボストンバッグ。灰原の
+身体くらいなら入ってしまう
+大きさだが、中身は綿谷のも
+のらしきシャツなどで、異常
+は見あたらない。","A large
+Boston bag
+found in
+Wataya
+Kazunari's
+room. Big
+enough to fit
+a child like
+Haibara, but
+the contents
+are just
+shirts and
+other items
+that appear
+to belong to
+Wataya—nothing
+unusual.",
+kwProof097.dat,0,41,36,"綿谷和成が着ているシャツの
+襟に、ブラックライトによっ
+て光る何かが付着している。","Something
+that glows
+under a
+blacklight is
+attached to
+the collar of
+the shirt
+Wataya
+Kazunari is
+wearing.",
+kwProof098.dat,0,78,36,"縄ばしごに何らかの仕掛けを
+施せば、サッシとクレセント
+錠に傷は付くが、縄ばしごを
+使って窓から脱出した後に、
+縄ばしごを回収することが出
+来ると思われる。","If a trick is
+set up on the
+rope ladder,
+scratches
+will appear
+on the sash
+and crescent
+latch—but it
+should be
+possible to
+retrieve the
+rope ladder
+after
+escaping
+through the
+window.",
+kwTesti000.dat,0,45,36,"未取得／証言キーワード
+
+『　　　』の中で、
+まだゲットしていない
+キーワードがあります。","Not obtained
+/ Testimony
+keyword
+
+In 『 』, you
+haven't
+gotten all
+keywords yet.",
+kwTesti000.dat,1,47,128,"未取得／証言キーワード
+
+『　　　　　』の中で、
+まだゲットしていない
+キーワードがあります。","Not obtained
+/ Testimony
+keyword
+
+In 『 』, you
+haven't
+gotten all
+keywords yet.",
+kwTesti001.dat,0,66,36,"工藤新一の死亡推定時刻であ
+る前日の真夜中ごろ、彼の泊
+まっていた離れから、大きな
+物音が２回、響いてきたのを
+毛利蘭が聞いている。","Around
+midnight the
+night before
+Shinichi
+Kudo's
+estimated
+time of
+death, Ran
+Mouri heard
+two loud
+thuds coming
+from the
+annex where
+he was
+staying.",
+kwTesti002.dat,0,65,36,"大和田一郎は、息子の健太に
+『将来に関わる大事な事を
+言い渡す』と告げ、１７時
+（午後５時）にレセプション
+で会う約束をしていた。","Ichiro Owada
+had told his
+son Kenta he
+had
+""something
+important
+regarding the
+future to
+tell him"" and
+arranged to
+meet at the
+reception at
+5:00 PM.",
+kwTesti002.dat,1,102,168,"大和田一郎は１５時５０分に
+健太に電話をかけ、午後５時
+にレセプションで会う約束を
+していた。
+遺書が一郎の手によるものと
+すれば、それから２３分の間
+に自殺の決意を固め、遺書を
+作成、印刷した事になる。","Ichiro Owada
+called Kenta
+at 3:50 PM
+and arranged
+to meet at
+the reception
+at 5:00 PM.
+If the
+suicide note
+is authentic,
+then in the
+23 minutes
+that
+followed,
+Owada would
+have had to
+resolve to
+kill himself,
+write the
+note, and
+print it.",
+kwTesti003.dat,0,78,36,"杉崎は、病弱な妻の医療費を
+稼ぐため、大和田一郎に
+文句も言わず仕えていた。
+愛人の誕生日プレゼントを、
+代わりに購入させられると
+いった事もあったらしい。","Sugizaki
+waited on
+Ichiro Owada
+without
+complaint in
+order to pay
+for his
+sickly wife's
+medical
+bills. He was
+even made to
+buy gifts for
+Owada's
+mistresses.",
+kwTesti004.dat,0,77,36,"清水は１６時過ぎまで、
+隣町に使いに出ていたと証言
+している。
+証拠として、コンビニの
+レシートを提出するが、
+その後のアリバイに
+ついては黙秘している。","Shimizu
+claims she
+was out on an
+errand in the
+neighboring
+town until
+past 4:00 PM.
+She submits a
+convenience
+store receipt
+as evidence,
+but remains
+silent about
+her alibi
+after that.",
+kwTesti005.dat,0,89,36,"午後４時過ぎから複数回に
+わたり、健太をツインタワー
+近くの喫茶店に呼び出す電話
+がかかっていた。
+発信元は隣町の公衆電話。
+声色を変えていたため、誰の
+声かはわからないらしい。","From after
+4:00 PM,
+multiple
+calls were
+made
+summoning
+Kenta to a
+cafe near
+Twin Tower.
+The calls
+came from a
+payphone in
+the
+neighboring
+town. The
+voice was
+disguised, so
+no one could
+tell who it
+was.",
+kwTesti005.dat,1,78,216,"大和田一郎が謝礼を払い、
+著名な批評家に健太の作った
+オブジェをこき下ろす批評を
+書かせた事を告げるため、
+清水は健太を喫茶店に
+呼び出す電話をかけていた。","Shimizu
+called Kenta
+to the cafe
+to tell him
+that Ichiro
+had paid a
+well-known
+critic to
+write a
+scathing
+review of the
+installation
+Kenta made
+for the
+reception.",
+kwTesti006.dat,0,59,36,"芸大に通う大和田健太が
+制作した、現代美術作品。
+速乾性の塗料が足りず、
+やむをえず普通の塗料で
+塗装した場所がある。","A
+contemporary
+art piece
+created by
+Kenta Owada,
+who attends
+art school.
+He ran out of
+fast-drying
+paint and was
+forced to use
+regular paint
+on one
+section.",
+kwTesti006.dat,1,80,156,"芸大に通う健太が
+制作した、現代美術作品。
+部品を組み合わせて作る
+ジョイント人形の群舞。
+速乾性の塗料が足りず、
+やむをえず普通の塗料で
+塗装した場所がある。","A
+contemporary
+art piece
+created by
+Kenta, who
+attends art
+school. A
+group dance
+of jointed
+figures
+assembled
+from parts.
+He ran out of
+fast-drying
+paint and was
+forced to use
+regular paint
+on one
+section.",
+kwTesti007.dat,0,77,36,"えもんかけの和服のたもとと
+袖口の内側には、黒い汚れが
+べったりとついていた。
+清水によれば、
+普通に着ているかぎり、
+そのような汚れはつかないと
+いう。","The sleeves
+and inner
+wrist areas
+of the kimono
+on the coat
+rack were
+heavily
+soiled with
+black grime.
+Shimizu says
+such dirt
+doesn't come
+from normal
+wear.",
+kwTesti008.dat,0,45,36,"探偵教室の授業が終わった後
+に、所は小五郎や成沢三平と
+麻雀をする約束をしている
+らしい。","After the
+detective
+class ended,
+Tokoro
+apparently
+had plans to
+play mahjong
+with Kogoro
+and Naruzawa
+Sannpei.",
+kwTesti009.dat,0,104,36,"後藤暁江によると小五郎は講
+義を真面目に受けていない。
+しかし、講義後には必ず他の
+受講者や成沢と酒を飲んだ
+り、麻雀に興じたりしている
+ようだ。受講料を無駄にして
+いるとしか思えない小五郎。
+彼の目的は…？","According to
+Goto Akoe,
+Kogoro wasn't
+taking the
+lectures
+seriously.
+But after
+class he
+always joined
+others and
+Naruzawa for
+drinks or
+mahjong.
+Seems like a
+total waste
+of the
+enrollment
+fee. What's
+Kogoro's real
+purpose...?",
+kwTesti010.dat,0,95,36,"小五郎は男性陣と麻雀をした
+後、教室に移動し、三島由紀
+子と酒を飲んでいたらしい。
+彼の証言が本当なら、犯行推
+定時刻は由紀子と一緒にいた
+ことになり、小五郎と由紀子
+のアリバイは成立する。","After playing
+mahjong,
+Kogoro moved
+to the
+classroom and
+started
+drinking with
+Mishima
+Yukiko before
+falling
+asleep right
+away. If his
+testimony is
+true, he was
+with Yukiko
+at the
+estimated
+time of the
+crime—giving
+both Kogoro
+and Yukiko an
+alibi.",
+kwTesti010.dat,1,110,228,"酒を飲んでいた小五郎は６時
+に由紀子にかかってきた電話
+を自分のものと勘違いし、そ
+の後、１時間程度、由紀子と
+酒を飲んだ後で眠ってしまっ
+たとのこと。８時２０分に由
+紀子に起こされ、８時３０分
+に遺体を発見したらしい。","Kogoro, who
+had been
+drinking,
+mistook a
+call that
+came in for
+Yukiko at
+6:00 as his
+own. After
+that, he
+drank with
+Yukiko for
+about an hour
+before
+falling
+asleep. He
+was woken up
+by Yukiko at
+8:20 and
+discovered
+the body at
+8:30.",
+kwTesti011.dat,0,73,36,"犯行推定時刻は教室で小五郎
+と酒を飲んでいたと証言する
+由紀子。彼女の証言が本当な
+ら、彼女のアリバイだけでな
+く、小五郎のアリバイも成立
+する。","Yukiko claims
+she was
+drinking with
+Kogoro in the
+classroom at
+the estimated
+time of the
+crime. If her
+testimony is
+true, it not
+only gives
+her an
+alibi—it also
+confirms
+Kogoro's.",
+kwTesti011.dat,1,83,184,"６時に電話が鳴り、それから
+１時間程度、小五郎と酒を飲
+んでいたという由紀子。犯行
+推定時刻は６時から６時３０
+分なので、２人に犯行は不可
+能ということになるが……？","Yukiko says
+that after
+the phone
+rang at 6:00,
+she drank
+with Kogoro
+for about an
+hour. Since
+the estimated
+time of crime
+is between
+6:00 and
+6:30, the two
+of them
+couldn't have
+committed
+it—or could
+they...?",
+kwTesti012.dat,0,57,36,"犯行推定時刻は事務室にいた
+と証言している所。
+だが、それを証明できる人物
+がいないため、アリバイは
+成立しない。","Tokoro claims
+he was in the
+office at the
+estimated
+time of the
+crime. But
+with no one
+to
+corroborate
+it, his alibi
+doesn't hold.",
+kwTesti012.dat,1,107,152,"所がいた事務室から現場まで
+は、小五郎たちがいた教室
+や、綿谷がいた応接間の前を
+通っていく必要がある。
+だが窓から姿を見られないよ
+うに、腰を屈めて慎重に移動
+すれば、発見されずに移動す
+ることも不可能ではない。","Getting from
+the office
+where Tokoro
+was to the
+crime scene
+would require
+passing the
+classroom
+where Kogoro
+and the
+others were,
+or the lounge
+where Wataya
+was. However,
+crouching to
+avoid being
+seen through
+the windows,
+it wouldn't
+be
+impossible.",
+kwTesti013.dat,0,73,36,"犯行推定時刻は応接間でタバ
+コを吸いながら野球を観戦し
+ていたと証言した綿谷。
+だが、それを証明できる人物
+がいないため、アリバイは
+成立しない。","Wataya claims
+he was in the
+lounge
+smoking and
+watching
+baseball at
+the estimated
+time of the
+crime. But
+with no one
+to
+corroborate
+it, his alibi
+doesn't hold.",
+kwTesti013.dat,1,104,184,"野球の結果を証言し、それを
+アリバイと主張する綿谷。
+しかし、携帯のワンセグ放送
+を見ていたのなら、犯行現場
+に携帯を持ち込むことは可能
+なので、野球の結果を知って
+いるからと言って、アリバイ
+は成立しない。","Wataya claims
+he can prove
+his alibi by
+knowing the
+baseball
+results.
+However, if
+he was
+watching via
+one-segment
+TV on his
+cell phone,
+he could have
+taken it to
+the crime
+scene—knowing
+the results
+doesn't
+actually
+prove an
+alibi.",
+kwTesti014.dat,0,109,36,"小五郎と由紀子は同じ機種の
+携帯を所持している。２人と
+も購入時から設定を変えてい
+ないため、着信音も同じ。そ
+のため、午後６時に由紀子に
+かかってきた電話を小五郎
+は自分に電話がかかってきた
+ものと勘違いしたようだ。","Kogoro and
+Yukiko have
+the same cell
+phone model.
+Since neither
+changed the
+default
+settings
+after
+purchase,
+their
+ringtones are
+identical. So
+when Yukiko's
+phone rang at
+6:00 PM,
+Kogoro
+mistakenly
+thought it
+was his own.",
+kwTesti015.dat,0,67,36,"所が成沢に叱責されていた
+現場を見ていたという綿谷。
+叱責されたことを恨んでいる
+としたら、所には成沢を殺す
+動機があるはずだが……？","Wataya says
+he witnessed
+Tokoro being
+scolded by
+Naruzawa. If
+Tokoro held a
+grudge over
+the scolding,
+he'd have a
+motive to
+kill
+Naruzawa...",
+kwTesti016.dat,0,90,36,"小五郎の証言によると、綿谷
+は成沢三平に何かしらの調査
+を依頼していたが、調査は上
+手くいってなかったようだ。
+調査の事で成沢ともめていた
+という綿谷には動機がありそ
+うだが……？","According to
+Kogoro's
+testimony,
+Wataya had
+commissioned
+an
+investigation
+from Naruzawa
+Sannpei, but
+it hadn't
+gone well.
+With reports
+of a dispute
+between them
+over it,
+Wataya seems
+to have a
+motive...",
+kwTesti017.dat,0,28,36,"冷え性だという由紀子は
+靴下を重ね履きして
+いるようだ。","Yukiko, who
+says she has
+poor
+circulation,
+apparently
+layers her
+socks.",
+kwTesti018.dat,0,66,36,"最近の携帯は便利になったと
+証言する綿谷。
+海外出張の際も、携帯を
+海外の設定に変更すれば、
+時差を自動で調整してくれる
+とのこと。","Wataya
+testifies
+that cell
+phones have
+gotten very
+convenient.
+He says that
+even on
+overseas
+trips,
+switching the
+phone to
+international
+settings
+automatically
+adjusts for
+the time
+difference.",
+kwTesti019.dat,0,72,36,"善人を装っている成沢三平。
+だが、小五郎の依頼人が
+浮気のもみ消しを依頼すると
+証拠写真を使って依頼人を
+ゆすり、金品を要求してきた
+とのこと。","Naruzawa
+Sannpei
+pretends to
+be a good
+person. But
+apparently,
+when Kogoro's
+client came
+to him to
+cover up an
+affair,
+Naruzawa used
+the evidence
+photos to
+extort the
+client for
+money.",
+kwTesti020.dat,0,53,36,"夫との新婚旅行で台湾を訪れ
+たという由紀子。旅行先で購
+入したストラップは彼女にと
+って大事な宝物らしい。","Yukiko says
+she visited
+Taiwan on her
+honeymoon.
+The strap she
+bought as a
+souvenir
+there is
+apparently a
+precious
+keepsake.",
+kwTesti021.dat,0,90,36,"麻雀の後、教室に移動した小
+五郎は由紀子と酒を飲み始め
+てすぐに眠ってしまったらし
+い。６時に電話が鳴ったこと
+で目を覚まし、その後、１時
+間ほどして、また眠ってしま
+ったらしい。","After moving
+to the
+classroom,
+Kogoro
+apparently
+fell asleep
+almost
+immediately
+after
+starting to
+drink with
+Yukiko. A
+ringing phone
+at 6:00 woke
+him, and he
+fell back
+asleep about
+an hour
+later.",
+kwTesti022.dat,0,84,36,"酒を飲み始めてすぐに、由紀
+子からメールアドレスを交換
+してほしいと迫られた小五郎
+は、由紀子に自分の携帯を渡
+し、赤外線でのアドレス交換
+をやってもらったとのこと。
+","Right after
+they started
+drinking,
+Yukiko
+pressed
+Kogoro to
+exchange
+contact info.
+Kogoro handed
+her his phone
+and had her
+do the
+infrared data
+exchange
+herself.",
+kwTesti023.dat,0,100,36,"由紀子は元同僚を名乗る謎の
+男から、夫の自殺に関する情
+報を聞かされ、成沢三平殺害
+を決意。元同僚の指示に従い
+犯行におよんだ。
+事件の黒幕は由紀子に指示を
+出していた元同僚を名乗る人
+物のようだ。
+","Yukiko was
+told by a
+mysterious
+man posing as
+a former
+colleague
+about
+information
+related to
+her husband's
+suicide, and
+decided to
+kill Naruzawa
+Sannpei.
+Acting on the
+man's
+instructions,
+she committed
+the crime.
+The
+mastermind
+appears to be
+this person
+posing as a
+former
+colleague.",
+kwTesti024.dat,0,44,36,"犯行があったころ、犯行現場
+の方向から銃声が聞こえた
+と、菊池さやかが証言して
+いる。
+","Kikuchi
+Sayaka claims
+she heard
+what sounded
+like a
+gunshot from
+the direction
+of the crime
+scene around
+the time of
+the incident.",
+kwTesti024.dat,1,107,126,"犯行があったころ、犯行現場
+の方向から銃声が聞こえた
+と、菊池さやかが証言して
+いる。ただし、付近から銃弾
+や弾痕は見つかっていない。
+また、発砲は荒井貴美子の
+部屋の中ではなく、建物の外
+で行われたと思われる。
+","Kikuchi
+Sayaka claims
+she heard
+what sounded
+like a
+gunshot from
+the direction
+of the crime
+scene around
+the time of
+the incident.
+However, no
+bullet or
+bullet hole
+was found
+nearby. Also,
+the shot
+appears to
+have been
+fired outside
+the building,
+not inside
+Arai Kimiko's
+room.",
+kwTesti025.dat,0,50,36,"犯行があったころ、高坂は
+客の応対をしていた。警察が
+裏付け調査をすれば確実に
+証明できるだろう。
+","Around the
+time of the
+crime, Kosaka
+was attending
+to customers.
+This should
+be easily
+verifiable by
+police
+investigation.",
+kwTesti026.dat,0,43,36,"犯行現場の天窓は高い所に
+あるために手が届かないが、
+リモコンを使えば操作
+できる。
+","The skylight
+at the crime
+scene is too
+high to reach
+by hand, but
+can be
+operated with
+a remote
+control.",
+kwTesti026.dat,1,61,124,"天窓はリモコン以外では
+操作できない。
+また、天窓のリモコンは精密
+機器であるから、ていねいに
+扱わないと壊れてしまう。
+","The skylight
+cannot be
+operated
+without the
+remote
+control.
+Also, the
+skylight's
+remote is a
+delicate
+piece of
+equipment—it
+will break if
+not handled
+carefully.",
+kwTesti027.dat,0,65,36,"現場に散らばっていた高級
+バッグには、持ち手付近に
+同じような汚れがあった。
+普通の使い方では、このよ
+うな汚れ方にはならない。
+","The luxury
+bags
+scattered at
+the crime
+scene all had
+similar dirt
+near the
+handles. Such
+soiling
+wouldn't
+occur with
+normal use.",
+kwTesti027.dat,1,82,168,"荒井貴美子のバッグは高級品
+だけあって頑丈にできて
+いる。貴美子は持ち手に足を
+かけるなど、わざと乱暴に
+扱ってみせることで、他の
+占い師たちをからかって
+いた。
+","Arai Kimiko's
+bags were
+high-end and
+therefore
+sturdy. She
+would step on
+the handles
+and
+rough-handle
+them
+deliberately
+to tease the
+other fortune
+tellers.",
+kwTesti028.dat,0,45,36,"荒井貴美子の遺体が
+発見されたとき、
+大治郎は救急車を呼ばず、
+すぐさま警察に通報した。
+","When Arai
+Kimiko's body
+was
+discovered,
+Daijiro
+called the
+police
+immediately
+instead of
+calling an
+ambulance.",
+kwTesti029.dat,0,76,36,"苦労せずに金銭を得られる
+手段のこと。
+例えば、弱みを持った大金
+持ちなども、金のなる木の
+一例である。
+荒井貴美子はそれを見つけ
+たと言っていたが…？","A way to
+obtain money
+without much
+effort—for
+example, a
+wealthy
+person with
+something to
+hide. Arai
+Kimiko
+claimed to
+have found
+one, but...",
+kwTesti030.dat,0,94,36,"小畑は刀剣類とモデルガンを
+集めている。
+刀剣類はどれも本物であり、
+モデルガンは実銃と見分けが
+つかない精巧な物。マダム
+枝野は凶器の刀が小畑の
+コレクションのひとつだと
+言っている。
+","Obata
+collects
+swords and
+model guns.
+All the
+swords are
+genuine, and
+the model
+guns are
+indistinguishable
+from real
+ones. Madam
+Edano says
+the murder
+weapon sword
+is one of
+Obata's
+collection
+pieces.",
+kwTesti031.dat,0,69,36,"マダム枝野の部屋に敷いて
+あるプリズムサンドを踏むと
+粒が靴に付いて、別の場所で
+落ちる事がある。
+もちろん、枝野自身も例外
+ではない。
+","Stepping on
+the prism
+sand in Madam
+Edano's room
+can cause
+grains to
+stick to
+shoes and
+fall off
+elsewhere.
+Edano herself
+is no
+exception.",
+kwTesti032.dat,0,78,36,"鉄の悪魔像には鋭い突起が
+あるため、通常の方法では
+登れない。犯人は突起に
+たくさんのバッグを吊るし、
+それを足場にすることで天窓
+に至ったと考えられる。
+","The iron
+devil statue
+has sharp
+protrusions,
+making it
+impossible to
+climb
+normally. The
+culprit is
+believed to
+have hung
+many bags on
+the
+protrusions
+to use as
+footholds to
+reach the
+skylight.",
+kwTesti033.dat,0,51,36,"占いイベントの際、
+アズライール・ソウは荒井
+貴美子が死神のカードを
+取るよう、たくみに誘導
+した。
+","During the
+fortune-telling
+event, Azrael
+Sou
+skillfully
+guided Arai
+Kimiko into
+drawing the
+Death card.",
+kwTesti034.dat,0,62,36,"アズライール・ソウに
+よると、マダム枝野は荒井
+貴美子にののしられていた
+ことがある。金銭がらみの
+トラブルだったらしい。
+","According to
+Azrael Sou,
+Madam Edano
+had been
+verbally
+abused by
+Arai Kimiko.
+It was
+apparently
+money-related
+trouble.",
+kwTesti035.dat,0,84,36,"アズライール・ソウは荒井
+貴美子について聞かれた
+とき、声を荒げて貴美子は
+金の亡者だとののしった。
+ソウは貴美子に対して、
+特別な感情を
+いだいているのだろうか…？
+","When asked
+about Arai
+Kimiko,
+Azrael Sou
+raised his
+voice and
+called her a
+money-grubber.
+Could Sou
+have harbored
+some special
+feelings
+toward
+Kimiko...?",
+kwTesti036.dat,0,65,36,"マダム枝野は荒井貴美子に
+借金をしていた。貴美子の
+取り立ては厳しく、そのため
+に枝野が貴美子を殺したと
+しても不自然ではない。
+","Madam Edano
+owed money to
+Arai Kimiko.
+Kimiko was
+relentless in
+collecting,
+so it
+wouldn't be
+unnatural for
+Edano to have
+killed her
+over it.",
+kwTesti037.dat,0,71,36,"小畑が口にした、
+優秀な占い師と探偵のどちら
+にも求められる才能。
+これに長けた人物は、
+相手の心を操り、自分の望む
+方向へと導く事ができる。","The talent
+Obata
+described as
+required of
+both a great
+fortune
+teller and a
+detective
+alike.
+Someone with
+this skill
+can
+manipulate
+another's
+heart and
+guide them in
+whatever
+direction
+they desire.",
+kwTesti038.dat,0,58,36,"所は成沢の跡を継ぐ為、
+山西典子の調査を続行。
+その為にコナンを襲った
+謎の男に目をつけられ、
+狙われているようだ。","Tokoro
+continued
+Naruzawa's
+investigation
+of Yamanishi
+Noriko to
+carry on his
+work. That's
+apparently
+why the
+mysterious
+man who
+attacked
+Conan has now
+targeted him.",
+kwTesti039.dat,0,55,36,"所は首を絞められたり、
+ノドに何か詰められて
+殺されたわけではない。
+では、どうやって窒息死
+したのだろうか？","Tokoro wasn't
+strangled or
+poisoned. So
+how exactly
+did he
+asphyxiate?",
+kwTesti040.dat,0,57,36,"凛は寝ている所に昼食を
+差し入れると言って
+単独で食堂を離れている。
+所を殺そうとするならば
+チャンスなのだが……","Rin left the
+cafeteria
+alone,
+claiming she
+was going to
+drop off
+lunch for the
+sleeping
+Tokoro. If
+someone
+wanted to
+kill Tokoro,
+that would
+have been an
+opportunity...",
+kwTesti040.dat,1,61,152,"凛は研究室から離れた生協で
+メールを出し、所の携帯には
+触っていない。
+これは、所殺害犯人の行動に
+即していない事になる。","Rin sent a
+message from
+the co-op,
+away from the
+lab, and
+never touched
+Tokoro's
+phone. This
+means her
+actions don't
+match the
+movements of
+Tokoro's
+killer.",
+kwTesti041.dat,0,74,36,"所は朝目覚めた時に
+酸素吸入をしたが、また
+寝なおしてしまったらしい。
+皆ゆっくり眠らせようと、
+昼まで准教授室に移動し、
+手も触れなかったようだ。","Tokoro
+inhaled
+oxygen when
+he woke up in
+the morning,
+but then went
+back to
+sleep.
+Everyone
+decided to
+let him sleep
+in and moved
+to the
+professor's
+office
+without
+touching
+anything
+until noon.",
+kwTesti042.dat,0,70,36,"目黒は学食での昼食中、
+電話を受けたと
+中座したようである。
+もし電話の事がウソなら、
+所を殺す事が可能な
+単独行動の時間が
+あった事になる","Meguro
+apparently
+stepped away
+from lunch in
+the cafeteria
+claiming to
+receive a
+call. If the
+call was a
+lie, it means
+he had solo
+time to kill
+Tokoro.",
+kwTesti043.dat,0,84,36,"ヒーロー番組が大好きで、
+熱くなりすぎて
+叱られていた赤峰刑事が、
+今日は妙にマジメだ。
+柳下の思い出話に困ってるし
+一皮むけたと言うよりは、
+何だか奇妙な感じがする。","Detective
+Akamine, who
+normally gets
+way too into
+hero shows
+and gets
+scolded for
+it, is oddly
+serious
+today. He
+seems
+uncomfortable
+when stories
+about
+Yanashita
+come up. It
+feels less
+like he's
+grown and
+more like
+something's
+off.",
+kwTesti044.dat,0,70,36,"国松が凛と交際していると
+いう噂がある。
+もし所がこれを
+調査していたのならば、
+立派なスキャンダル。
+国松の出世の道は
+閉ざされるだろう。","There's a
+rumor that
+Kunimatsu is
+in a
+relationship
+with Rin. If
+Tokoro was
+investigating
+this, it'd be
+quite the
+scandal—enough
+to end
+Kunimatsu's
+career.",
+kwTesti045.dat,0,68,36,"国松はゼミ生と共に
+昼食に向かう途中、
+忘れ物をしたと一人で
+研究室に戻っていたようだ。
+所を殺す時間は十分取る
+機会があった事になる。","On the way to
+lunch,
+Kunimatsu
+apparently
+went back to
+the lab
+alone,
+claiming he'd
+forgotten
+something. He
+had more than
+enough time
+to kill
+Tokoro.",
+kwTesti046.dat,0,89,36,"目黒は所が研究室に宿泊
+し始めてから、金を返す
+返さないで激しい言い争いを
+していたようだ。
+二人とも金にはルーズ
+だったようだが、
+仲がこじれる所まで行って
+いたかもしれない。","After Tokoro
+started
+sleeping in
+the lab, he
+and Meguro
+had been
+getting into
+heated
+arguments
+over money.
+Both were
+careless with
+money, but
+things may
+have
+escalated to
+the point
+where bad
+blood
+developed.",
+kwTesti047.dat,0,89,36,"所は弁護士や検察官という
+仕事に夢が持てなくなり、
+一緒にそれらの仕事に
+つこうと約束していた
+凛と、進路を変える事で
+もめていた。二人の仲は
+かなりギクシャクしていた
+らしい。","Tokoro lost
+his dream of
+becoming a
+lawyer or
+prosecutor
+and was at
+odds with
+Rin, who had
+planned to
+pursue those
+careers
+together with
+him. Their
+relationship
+had become
+quite
+strained.",
+kwTesti048.dat,0,48,36,"春城晶子の証言によれば、
+凛は買い物をして
+その場でメールを打ってから
+生協を出て行ったようだ。","According to
+Haruki
+Akiko's
+testimony,
+Rin made a
+purchase and
+sent a
+message right
+there before
+leaving the
+co-op.",
+kwTesti049.dat,0,83,36,"肺の中の酸素濃度が体内の
+濃度よりも薄い場合、
+濃度を調整しようと
+肺が体内から酸素を奪う。
+この状態が続けば酸素欠乏
+が起きて、窒息する。
+やがては死亡してしまう。","When the
+oxygen
+concentration
+in the lungs
+is lower than
+inside the
+body, the
+lungs pull
+oxygen from
+within the
+body to
+equalize
+levels. If
+this
+continues,
+oxygen
+deprivation
+sets in,
+causing
+asphyxiation—and
+eventually
+death.",
+kwTesti050.dat,0,84,36,"国松が忘れ物を取りに
+戻った際、研究室の方から
+いつもより長いスプレー音が
+していたのを聞いている。
+長時間の酸素吸入は体に
+悪いのだが、一体何を
+していた音だろうか？","When
+Kunimatsu
+went back for
+his forgotten
+item, he
+heard a
+longer-than-usual
+spray sound
+coming from
+the lab. A
+long oxygen
+inhalation
+session is
+bad for the
+body—what
+could that
+sound have
+been?",
+kwTesti051.dat,0,88,36,"氷室は今までの事件を
+起こす際に役立つ情報を
+収集する為転居を繰り返し、
+現場近くでバイト等を
+しながら下調べをしていた。
+全ての事件は入念な準備を
+背景に起こされていたのだ。","To gather
+information
+for carrying
+out the
+various
+incidents,
+Himuro
+repeatedly
+moved from
+place to
+place, taking
+part-time
+jobs near the
+scenes to do
+advance
+research.
+Every
+incident was
+carried out
+with
+meticulous
+preparation.",
+kwTesti052.dat,0,69,36,"氷室の両親はすでに亡く、
+３人で住んでいた家は
+空き家状態になっている
+らしい。
+警察の警戒がなければ
+隠れ家としては絶好の
+場所になる。","Himuro's
+parents are
+already
+deceased, and
+the house
+where the
+three of them
+once lived is
+apparently
+vacant.
+Without
+police
+surveillance,
+it would be a
+perfect
+hideout.",
+kwTesti053.dat,0,71,36,"アイディアノートには
+氷室ともう１人、
+アイディアを添削している
+人間の筆跡が確認された。
+この事件に黒幕が存在して
+いる可能性を示している。","The idea
+notebook
+shows two
+sets of
+handwriting:
+Himuro's and
+one other
+person who
+was
+annotating
+the ideas.
+This points
+to the
+possibility
+that there is
+a mastermind
+behind this
+case.",
+kwTesti054.dat,0,89,36,"山西典子と峰岸三冬が乗った
+自動車は崖から転落、炎上。
+後部座席に乗っていた２人は
+本人確認に手間取ったが、
+典子が死亡、三冬がノドを
+痛めて形成手術が必要な
+重傷と判断された。","The car
+carrying
+Yamanishi
+Noriko and
+Minegishi
+Mifuyu
+plunged off a
+cliff and
+caught fire.
+The two
+passengers in
+the back were
+difficult to
+identify, but
+ultimately
+Noriko was
+determined to
+have died and
+Mifuyu was
+found to have
+severe
+injuries
+requiring
+reconstructive
+surgery.",
+kwTesti055.dat,0,80,36,"峰岸三冬の身元確認の
+決め手になったのは、
+国内に唯一残されていた
+歯科医の受信履歴と、
+そのカルテだった。
+このカルテにごまかしが
+あれば、色々偽れるだろう。","The decisive
+proof for
+identifying
+Minegishi
+Mifuyu was
+the visit
+record and
+dental chart
+from the only
+remaining
+dentist in
+the country.
+If that chart
+had been
+tampered
+with, all
+kinds of
+things could
+be faked.",
+kwTesti056.dat,0,76,36,"三冬は腕よりも手に
+よりひどいやけどを負い、
+形成手術を受けている。
+これは、指紋を形作る汗腺の
+位置を変える為にわざと手を
+焼いた可能性が考えられる。","Mifuyu
+suffered
+worse burns
+on her hands
+than her arms
+and underwent
+reconstructive
+surgery. It's
+possible she
+deliberately
+burned her
+hands to
+change the
+position of
+the sweat
+glands that
+form
+fingerprints.",
+kwTesti057.dat,0,100,36,"身元確認の証拠となった
+カルテを書いた歯科医は、
+三冬の顔ではなく歯型を
+忘れずに覚えていた。
+つまり、２年前に見た歯型と
+同じ歯型だとは保証したが、
+それが確かに峰岸三冬だと
+保証したわけではない。","The dentist
+who wrote the
+chart used as
+identity
+evidence
+remembered
+the teeth,
+not the face.
+He confirmed
+the teeth
+matched what
+he saw two
+years ago—but
+did not
+confirm those
+teeth
+actually
+belonged to
+Minegishi
+Mifuyu.",
+kwTesti058.dat,0,64,36,"月下の展望室で語られた、
+父への想い。
+同じ職業に就いていた父と
+同じ立場に立った今、改めて
+話してみたい事があるという
+述懐。","Words shared
+in the
+moonlit
+observation
+deck—feelings
+toward a
+father.
+Having now
+stood in the
+same position
+as a father
+who shared
+the same
+profession,
+there are
+things she
+wants to talk
+about again.",
+kwTesti059.dat,0,67,36,"父を心配する蘭をなだめる
+園子による「一流の名探偵」
+という評価。
+口は悪いが、新一をあつく
+信頼している事がうかがえる
+言葉だった。","Sonoko's
+description
+of Shinichi
+as a
+""first-rate
+detective"" to
+reassure the
+worried Ran.
+Despite her
+harsh words,
+it's clear
+she has deep
+trust in
+Shinichi.",
+kwTesti060.dat,0,45,36,"西の名探偵服部平次と
+赤峰良夫が交わした握手。
+共に犯人を追いかけ、
+真相を暴く仲間の証。","The handshake
+between
+western
+detective
+Heiji Hattori
+and Ryou
+Akamine.
+Proof of
+their bond as
+partners who
+together
+chased down a
+culprit and
+uncovered the
+truth.",
+kwTesti061.dat,0,82,36,"マダム枝野の人形たちによる
+と、蘭の恋愛運は、波乱万丈
+を経るが最後には必ず成就す
+る…らしい。
+いつの日か、笑顔の蘭の隣に
+立つのは、いったい誰なので
+あろうか？","According to
+Madam Edano's
+dolls, Ran's
+love life
+will be
+tumultuous,
+but it will
+definitely be
+fulfilled in
+the end...
+Someday, who
+will be
+standing
+beside a
+smiling
+Ran...?",
+kwTesti062.dat,0,77,36,"江戸川コナンが後藤暁江に
+話した探偵の心構え。
+警察は探偵を邪魔するもの
+ではなく、心強い協力者で
+あり、それを忘れては
+名探偵にはなれないという
+内容。","The
+detective's
+mindset that
+Edogawa Conan
+shared with
+Goto Akoe.
+The police
+are not an
+obstacle to
+detectives—they're
+a powerful
+ally. A great
+detective can
+never forget
+that.",
+kwTesti063.dat,0,64,36,"進路に悩む目黒に、
+さりげなく発破をかける
+灰原。
+厳しい言葉をかける事の方が
+難しいけれど、結局はその人
+のためになると語る。","Haibara
+casually
+pushes
+Meguro, who
+is struggling
+with his
+future plans.
+She says it's
+harder to
+give someone
+a tough word,
+but in the
+end it's
+what's best
+for them.",
+kwTesti064.dat,0,64,36,"和葉にお土産を渡すよう、
+志村と赤峰に頼まれた服部。
+和葉を服部の彼女だと思い
+込んでいた彼らに、やっきに
+なって否定するが…？","Hattori was
+asked by
+Shimura and
+Akamine to
+pass on
+souvenirs to
+Kazuha. When
+they assumed
+Kazuha was
+his
+girlfriend,
+he denied it
+furiously...
+though he
+protested a
+little too
+much.",
+kwTesti065.dat,0,82,36,"過去の事件で少年探偵団と知
+り合ったときには、頼りない
+印象だった赤峰刑事だが、事
+件を通して成長したようだ。
+今では、少年探偵団の信頼を
+得るまでになっている。
+","When Akamine
+first met the
+Detective
+Boys in a
+previous
+case, he
+seemed
+unreliable.
+But through
+this case, it
+looks like
+he's grown.
+The Detective
+Boys now
+trust him.",
+kwTesti066.dat,0,108,36,"『イチロウ・オオワダ』の
+創業者、大和田一郎が秘書の
+杉崎哲に殺害された事件。
+杉崎はやってもいない業務上
+横領の罪を着せられ、仕事を
+失いそうになったところを
+何者かにつけこまれ、一郎を
+殺すよう仕向けられていた。","The case in
+which Ichiro
+Owada,
+founder of
+ICHIRO OWADA,
+was murdered
+by his
+secretary
+Tetsu
+Sugizaki.
+Sugizaki had
+been framed
+for
+embezzlement
+he didn't
+commit, was
+about to lose
+his job, and
+was
+manipulated
+into killing
+Ichiro.",
+kwTesti067.dat,0,107,36,"アンデル王国の国宝「秘宝ブ
+ルーダリア」を巡っての、一
+連の事件のこと。平次はアン
+デル王国まで行き、殺人事件
+を解決した。また、日本で起
+きた殺人事件で、少年探偵団
+は、赤峰、志村の刑事コンビ
+と知り合っている。","The series of
+events
+surrounding
+the Andel
+Kingdom's
+national
+treasure, the
+""Secret Jewel
+Buldallia.""
+Heiji
+traveled to
+the Andel
+Kingdom to
+solve a
+murder case.
+Back in
+Japan, a
+separate
+murder led to
+the Detective
+Boys meeting
+the detective
+duo of
+Akamine and
+Shimura.",
+kwTesti068.dat,0,55,36,"綿谷和成の証言によれば、灰
+原を誘拐し、綿谷を刺した犯
+人は、灰原を小脇に抱えて、
+非常口の方へ逃げて行った。","According to
+Wataya's
+testimony,
+the culprit
+who kidnapped
+Haibara and
+stabbed
+Wataya fled
+toward the
+emergency
+exit with
+Haibara under
+their arm.",
+kwTesti069.dat,0,108,36,"犯人を追って、カラオケ店に
+来た。階段を上る犯人を追い
+かけて、２階、３階とチェッ
+クしている中、上からバケツ
+が倒れた音を聞き４階へ。
+刺された綿谷を目撃。綿谷の
+証言により非常口から足跡を
+追い、屋上へ行った。
+","They came to
+the karaoke
+bar chasing
+the culprit.
+Chasing him
+up the
+stairs, they
+checked the
+2nd and 3rd
+floors, then
+heard a
+bucket fall
+from above
+and headed to
+the 4th
+floor. They
+found the
+stabbed
+Wataya. Based
+on his
+testimony,
+they followed
+footprints
+from the
+emergency
+exit to the
+roof.",
+kwTesti070.dat,0,94,36,"屋上にいた男性店員は、灰原
+がさらわれる様子を
+目撃していた。
+灰原をさらった犯人は、男性
+店員のいたカラオケ店ビルに
+向かって走ってきた。元太が
+その後を追い、ビルに駆け
+込んできた。
+","The male
+employee on
+the rooftop
+witnessed
+Haibara being
+kidnapped.
+The culprit
+who took
+Haibara ran
+straight
+toward the
+karaoke bar
+building.
+Genta chased
+after and
+rushed in.",
+kwTesti070.dat,1,103,226,"屋上にいた男性店員、佐々木
+透は、灰原をさらった犯人が
+一直線に自分のいるカラオケ
+店ビルに向かって走ってくる
+のを見ている。マントのため
+顔などはわからなかった。
+元太がその後を追って駆け込
+んできた。
+","The male
+rooftop
+employee,
+Sasaki Toru,
+watched the
+culprit who
+kidnapped
+Haibara come
+running
+straight
+toward his
+karaoke bar
+building. The
+cape obscured
+the face.
+Genta came
+rushing in
+after.",
+kwTesti071.dat,0,110,36,"４階で非常扉から非常階段に
+出た元太は、上でバケツが転
+がる音を聞いて、犯人が上に
+いると判断した。そのバケツ
+の音を、屋上にいた佐々木透
+も聞いている。佐々木透は、
+バイトの江崎沙織がバケツを
+転がしたと思っていた。
+","Genta, out on
+the emergency
+staircase
+from the 4th
+floor, heard
+a bucket
+rolling above
+and concluded
+the culprit
+was up there.
+The rooftop
+employee
+Sasaki Toru
+also heard
+the bucket
+and thought
+part-timer
+Ezaki Saori
+had knocked
+it over.",
+kwTesti072.dat,0,77,36,"カラオケ店のビルは、ビルの
+内外への防音に優れている。
+屋上にも、カラオケの音は届
+いてこない。ビル内部での悲
+鳴や騒ぎも、屋上には聞こえ
+ないだろう。
+","The karaoke
+bar building
+is excellent
+at blocking
+sound inside
+and out.
+Karaoke music
+doesn't reach
+the rooftop.
+Screams and
+commotion
+inside
+wouldn't be
+audible on
+the roof
+either.",
+kwTesti073.dat,0,65,36,"カラオケ店のビルに飛び込ん
+できた、灰原をさらった犯人
+は、迷うことなくカラオケ店
+の階段に向かい、大股で駆け
+上がっていった。
+","The culprit
+who kidnapped
+Haibara and
+rushed into
+the karaoke
+bar headed
+straight for
+the stairs
+without
+hesitation
+and bounded
+up in big
+strides.",
+kwTesti074.dat,0,50,36,"２階の部屋に客としていた笠
+原は、アルバイト店員の江崎
+が、何度も部屋の前を通るの
+を目撃している。","Kasahara, a
+customer on
+the 2nd
+floor,
+witnessed the
+part-time
+employee
+Ezaki walking
+back and
+forth in
+front of his
+room multiple
+times.",
+kwTesti075.dat,0,59,36,"カラオケ店で保管していたワ
+ックスは、以前にアルバイト
+店員の江崎が全てこぼして
+しまっていて、残っていなか
+った。
+","The wax the
+karaoke bar
+had in
+storage had
+all been
+spilled
+previously by
+the
+part-timer
+Ezaki,
+leaving none
+remaining.",
+kwTesti076.dat,0,69,36,"綿谷は、歌が苦手なのにも
+関わらず、上司に飲み会で
+歌わされることになった。
+その練習のために、今日はカ
+ラオケ店に来たと
+主張している。","Despite being
+a bad singer,
+Wataya was
+going to be
+forced to
+sing at a
+work drinking
+party. He
+claims he
+came to the
+karaoke bar
+today to
+practice.",
+kwTesti077.dat,0,51,36,"綿谷の証言によると、綿谷が
+階段に上ってきた犯人に
+刺された時に、階段ホールの
+窓の鍵はかかっていた。","According to
+Wataya's
+testimony,
+the window in
+the stairway
+hall was
+locked when
+he was
+stabbed by
+the culprit
+coming up the
+stairs.",

@@ -1,0 +1,243 @@
+[000]
+  JP: 未取得／人物情報 /  / 『　　　』の中で、 / まだゲットしていない / キーワードがあります。
+  EN: Not obtained / Person info  In 『 』, you haven't gotten all keywords yet.
+
+[001]
+  JP: 毛利家になぜか居候している / 生意気な小学１年生。 / 「あれれ～？」と言いながら / 事件に首をつっこみたがる、 / 悪いくせがある。
+  EN: A cheeky first-grader living at the Mouri house for some reason. He has a bad habit of sticking his 
+
+[002]
+  JP: 優しくて、家事も万能な / よくできた毛利小五郎の娘。 / 幼馴染の『工藤新一』との仲 / が気になるところだが…？
+  EN: Kogoro Mouri's kind, capable daughter who handles all the housework. Her relationship with childhood
+
+[003]
+  JP: 『眠りの小五郎』の二つ名で / 知られる名探偵。 / 手がけた事件が迷宮入りした / 事はない。
+  EN: A famous detective known by the nickname "Sleeping Kogoro." No case he's taken on has ever gone unso
+
+[004]
+  JP: 工藤家の隣人で、 / 江戸川コナンと仲が良い、 / アマチュア発明家。 / ヘアスタイルと髪の色から、 / 老けて見られるが、実はまだ / ５２歳である。
+  EN: A neighbor of the Kudos and an amateur inventor who gets along well with Edogawa Conan. His hairstyl
+
+[005]
+  JP: 帝丹小学校に通う１年生で / コナンのクラスメイト… / 小嶋元太、吉田歩美、 / 円谷光彦の３人がコナンと / ともに結成した / 『少年探偵団』。 / 後に、灰原哀が加わった。
+  EN: First-graders at Teitan Elementary and Conan's classmates: Genta Kojima, Ayumi Yoshida, and Mitsuhik
+
+[006]
+  JP: 少年探偵団のひとり。 / うな重が大好きな / ガキ大将。
+  EN: One of the Detective Boys. A bossy kid who loves eel over rice.
+
+[007]
+  JP: 少年探偵団のひとり。 / ていねいな言葉遣いをする、 / 頭のいい小学１年生。
+  EN: One of the Detective Boys. A smart first-grader who always speaks very politely.
+
+[008]
+  JP: 少年探偵団のひとり。 / 好奇心が旺盛で、負けず嫌い / な性格をしている。
+  EN: One of the Detective Boys. Very curious and has a competitive streak.
+
+[009]
+  JP: 『シェリー』のコードネーム / で、黒の組織の一員だった / 宮野志保が、組織から逃げる / ため薬を飲んで、コナン同様 / に小さくなった姿。現在は / コナンと同じ帝丹小学校に / 通い、『少年探
+  EN: Miyano Shiho, codenamed "Sherry" as a Black Organization member, took a drug to escape and shrank ju
+
+[010]
+  JP: 
+  EN: 
+
+[011]
+  JP: 生粋の関西人。私立改方学園 / 高等部２年に所属。 / 工藤新一に引けを取らない / 推理力で、「西の服部、 / 東の工藤」と並び称される / ほど。遠山和葉とは幼馴染で / 初恋の相手。
+  EN: A true Osakan. Second-year at Koumei Private Academy High School. His deduction skills rival Shinich
+
+[012]
+  JP: 服部平次の幼馴染で、 / 初恋の人。服部平次と同じ、 / 改方学園高等部２年に所属。 / 大きなリボンで結んだポニー / テールの髪型がトレード / マーク。 / 合気道２段の特技がある。
+  EN: Heiji Hattori's childhood friend and first love, also in the same class at Koumei Academy. Her trade
+
+[013]
+  JP: 帝丹高校に通う女子高生。 / 鈴木財閥の令嬢にして毛利蘭 / の親友。コナンに眠らされ、 / 幾度となく事件を解決したこ / とから『推理クイーン』また / は『眠りの園子』と呼ばれて / いる。京極
+  EN: A high school girl at Teitan High. Heiress to the Suzuki financial group and Ran's best friend. Havi
+
+[014]
+  JP: 
+  EN: 
+
+[015]
+  JP: 警視庁刑事部捜査第一課 / 強行犯捜査三係の警部。 / 毛利小五郎の刑事時代の / 上司で、茶色のコートと / 帽子がトレードマーク。
+  EN: Inspector of the First Investigative Division, Violent Crimes Unit 3 at the Metropolitan Police. Kog
+
+[016]
+  JP: 警視庁刑事部捜査第一課 / 強行犯捜査三係の巡査部長。 / 佐藤刑事に想いを / 寄せており、松田刑事が / 殉職した爆弾犯事件を / 解決してから、両者の仲は / 急接近。現在では相思相愛の / 仲
+  EN: Sergeant of the First Investigative Division, Violent Crimes Unit 3 at the Metropolitan Police. He h
+
+[017]
+  JP: 警視庁刑事部捜査第一課 / 強行犯捜査三係の警部補で、 / 一課のマドンナ的存在。 / 松田刑事が殉職した爆弾犯 / 事件を解決してから、同僚の / 高木刑事と急接近。現在では / 相思相愛の仲である
+  EN: Inspector of the First Investigative Division, Violent Crimes Unit 3 at the Metropolitan Police, and
+
+[018]
+  JP: 警視庁刑事部捜査第一課 / 強行犯捜査三係の警部で、 / キャリア組。少年時代は / 法律家を目指していたが、 / ある時、万引きを目撃した / 少女を助け、その出会いを / きっかけに刑事への道を 
+  EN: Inspector of the First Investigative Division, Violent Crimes Unit 3 at the Metropolitan Police. On 
+
+[019]
+  JP: 犯行予告状を送りつけ、 / 狙った獲物はあざやかな / 手口で盗み出す大怪盗。 / 主に宝石を専門に狙う。 / マスコミからは「平成の / ルパン」や「月下の奇術師」 / と呼ばれている。
+  EN: A phantom thief who sends advance notice letters and steals his targets with flair. He primarily tar
+
+[020]
+  JP: 子供達の間で大人気の / 特撮ヒーロー。 / 少年探偵団の元太、光彦、 / 歩美も大ファン。 / 様々なキャラクターグッズが / 販売されていて、幅広い / 分野で活躍を見せている。
+  EN: A live-action hero who's hugely popular with kids. Genta, Mitsuhiko, and Ayumi of the Detective Boys
+
+[021]
+  JP: ダミー２１。黒い影。
+  EN: Dummy 21. A shadowy figure.
+
+[022]
+  JP: 娘の蘭の幼馴染にして、 / 今回の被害者。 / 高校生探偵として、少しは / 名が知られていたらしい。
+  EN: Ran's childhood friend and this case's victim. It seems he was somewhat known as a high school detec
+
+[023]
+  JP: 綿谷和成が役員を務める / 大手流通企業・カネクロ / ホールディングスの / 顧問弁護士。 / 小五郎や蘭とは / 顔見知りのようだが…？
+  EN: Legal counsel for Kanekuro Holdings, a major distributor where Wataya Kazunari serves as an executiv
+
+[024]
+  JP: 警視庁刑事部捜査第二課 / 知能犯捜査係の警部。 / １８年前から、執念を抱いて / 怪盗キッドを追っている。 / 捜査一課の目暮警部とは / 同い年の腐れ縁。
+  EN: Inspector of the Second Investigative Division, Intellectual Crimes Unit at the Metropolitan Police.
+
+[100]
+  JP: イチロウ・オオワダの創始者 / 大和田一郎の妻。 / 美しくひかえめな大和撫子。
+  EN: Wife of Ichiro Owada, founder of ICHIRO OWADA. A beautiful and modest traditional Japanese woman.
+
+[101]
+  JP: イチロウ・オオワダブランド / を率いる創始者にして社長。 / 特徴的なヘアスタイルと、 / 派手な和服が印象的。
+  EN: The founder and president who leads the ICHIRO OWADA brand. His distinctive hairstyle and flamboyant
+
+[102]
+  JP: イチロウ・オオワダの創始者 / 大和田一郎の一人息子。 / さわやかで気取らない性格。
+  EN: Ichiro Owada's only son. Easygoing and unpretentious by nature.
+
+[103]
+  JP: イチロウ・オオワダの創始者 / 大和田一郎の秘書。 / きちょうめんな性格。
+  EN: Secretary to Ichiro Owada, founder of ICHIRO OWADA. Very meticulous by nature.
+
+[104]
+  JP: イチロウ・オオワダの創始者 / 大和田一郎の屋敷に勤める / 家政婦。
+  EN: Housekeeper at the residence of Ichiro Owada, founder of ICHIRO OWADA.
+
+[105]
+  JP: 財界の汚職事件を中心にいく / つもの事件を解決に導いた名 / 探偵。探偵業の傍ら、探偵志 / 望者のために探偵教室も開講 / している。また、ワイドショ / ーのコメンテーターとしても / 有名。
+  EN: A famous detective who cracked numerous cases, mostly involving corporate corruption. He also runs a
+
+[106]
+  JP: 成沢探偵事務所で事務員のバ / イトをしている大学生。成沢 / 三平のアシスタントとして / 活動しており、大学卒業後は / 正社員として成沢探偵事務所 / に就職予定。
+  EN: A college student working part-time at Naruzawa Detective Agency. He assists Sannpei Naruzawa and pl
+
+[107]
+  JP: 成沢探偵教室の受講生。犯行 / 推定時刻に事務所内にいたと / いうことで、容疑者に。 / 事件に巻き込まれたためか、 / かなり動揺しているように / 見える。
+  EN: A student at Naruzawa's detective class. He became a suspect because he was in the office at the est
+
+[108]
+  JP: 成沢探偵教室の受講生。 / 犯行推定時刻に事務所内に / いたということで、 / 容疑者に。 / 翌日に大事な商談が / あるらしく、 / かなりイラだっている様子。
+  EN: A student at Naruzawa's detective class. He became a suspect because he was in the office at the est
+
+[109]
+  JP: 灰原がマントの人物にさらわ / れるのを目撃し、犯人をカラ / オケ店まで追うのに協力して / くれた、ＯＬ風の女性。
+  EN: A young office-worker-type woman who witnessed Haibara being taken by the cloaked figure and helped 
+
+[110]
+  JP: 灰原をさらった人物が飛び込 / んだ、カラオケ店の店員。 / 元太が犯人を追って屋上に行 / った時に、屋上にいた。 / 屋上から、灰原がさらわれる / のを目撃したと証言する。 / 屋上にはタバコを
+  EN: An employee at the karaoke bar the kidnapper ducked into. He was on the rooftop when Genta chased th
+
+[111]
+  JP: マントの人物がカラオケ店に / 飛び込んだ時より前に、客と / して入室していた人物。 /
+  EN: Someone who had checked into the karaoke bar before the cloaked figure burst in.
+
+[112]
+  JP: 成沢探偵事務所の事件の際、 / 現場付近にいた老女。 / 彼女が落とした手帳を、 / 新一たちがひろった。 /
+  EN: An old woman near the scene of the Naruzawa Detective Agency incident. Shinichi and the others picke
+
+[113]
+  JP: 「占いの館」の占い師の / ひとり。 / 中国の占い「易」を使って / 占いを行う。 /  /
+  EN: One of the fortune tellers at "The Fortune Parlor." Uses the Chinese divination method I Ching to te
+
+[114]
+  JP: 「占いの館」の占い師の / ひとり。 / 人形やウィジャボード等 / を使った占いを行う。 /
+  EN: One of the fortune tellers at "The Fortune Parlor." Uses dolls, Ouija boards, and other tools for di
+
+[115]
+  JP: 荒井貴美子の夫。 / ６５歳、男性。 / 貴美子のマネージャー / でもある。 /
+  EN: Kimiko Arai's husband. 65 years old, male. Also serves as Kimiko's manager.
+
+[116]
+  JP: 荒井貴美子を殺した犯人。 / アズライール・ソウと / 名乗って占い師をしていた。 / 貴美子は母親であり、自分を / 捨てた彼女をうらんでの / 犯行だった。 / 典子という名の妹がいる。 /
+  EN: The culprit who killed Kimiko Arai. He had been posing as a fortune teller under the name Azrael Sou
+
+[117]
+  JP: 山西壮子の妹にして、 / 荒井貴美子の娘。 / 母親に捨てられ、恵まれない / 境遇のうちに一生を終えた。
+  EN: Souko Yamanishi's younger sister and Kimiko Arai's daughter. She was abandoned by her mother and liv
+
+[118]
+  JP: 所優斗と同じ大学のゼミに / 所属している女子学生。 / 所と交際していたが、 / 最近は言い争いする事があり / 関係はギクシャクしていた。 / 所の死に動揺と悲嘆を / 隠しきれていない
+  EN: A female student in the same university seminar as Tokoro Yuto. She had been in a relationship with 
+
+[119]
+  JP: 所優斗が所属していたゼミ / の担任をしている准教授。 / 若くして法学部准教授という / 地位を手に入れており、 / 将来を嘱望されている。 / ゼミ生と一緒に昼食を取る / 気さくさがあり、生徒を
+  EN: An associate professor who teaches the seminar Tokoro Yuto belonged to. He made associate professor 
+
+[120]
+  JP: 所優斗と同じ国松ゼミに / 在籍する学生。 / チャラい感じのする / 今時の男子で、 / 所と友人関係だった。 / 自分が犯人だと思われる事に / 過敏に反応している。
+  EN: A student in the same Kunimatsu seminar as Tokoro Yuto. A flashy, modern-type guy who was friends wi
+
+[121]
+  JP: 所優斗の通う大学で、 / 清掃員を勤める男性。 / 所の遺体を発見して騒ぐ / 鈴村凛の声を聞きつけ、 / 警察と消防へ通報した。
+  EN: A male janitor at Tokoro Yuto's university. He heard Suzumura Rin's commotion after discovering Toko
+
+[122]
+  JP: 大臣を務めた事もある、与党 / の大物政治家。 / 政財界のうわさにくわしい。
+  EN: A powerful ruling party politician who has served as a cabinet minister. Well-versed in political an
+
+[123]
+  JP: パーティーコンパニオンのア / ルバイトをしている大学生。 / ミステリーマニアでもあり、 / 女子大生探偵を目指している / ようだが…？
+  EN: A college student working part-time as a party companion. She's also a mystery fan and seems to aspi
+
+[124]
+  JP: 小五郎と親しげに話していた / 女性。 / 牧原希美という名前の他は、 / 何もわからないが… / はたして彼女は小五郎の / 浮気相手なのか？
+  EN: A woman who was chatting familiarly with Kogoro. Her name is Maki Makihara, but nothing else is know
+
+[125]
+  JP: 灰原をさらった人物が飛び込 / んだ、カラオケ店の女性アル / バイト店員。 / ドリンクをこぼしたり、フー / ドをぶちまけたりと、かなり / そそっかしいようだ。 /
+  EN: A female part-time worker at the karaoke bar the kidnapper ducked into. She's quite clumsy—spilling 
+
+[126]
+  JP: 「カラオケ泉」の店長を / 勤める女性。 / 落ちついた物腰で、証言には / 一定の信頼性があるように / 感じられる。
+  EN: The female manager of "Karaoke Izumi." She carries herself calmly, and her testimony feels reliable.
+
+[127]
+  JP: 「占いの館」で働く見習い / 占い師。 / 雑用が主な仕事だが、 / 占い師たちを尊敬している。
+  EN: A trainee fortune teller at "The Fortune Parlor." Mostly handles odd jobs, but she respects the fort
+
+[128]
+  JP: 占いの館のイベントに / 来場していた女子高生。 / 割とミーハーなところが / あるようだ。
+  EN: A high school girl who came to an event at the fortune-telling parlor. She seems to be a bit of a tr
+
+[129]
+  JP: 警視庁の鑑識捜査官。 / 今回の事件では、 / 鑑識班の責任者でもある。 / ちょっとおっかないけど / 頼りになる人物のようだ。
+  EN: A forensic investigator from the Metropolitan Police. In this case, he's also the head of the forens
+
+[130]
+  JP: 大学生協で働いている女性。 / 学食から中座した目黒護と、 / 所優斗への差し入れを買いに / 来た鈴村凛を目撃していて、 / 二人について証言した。
+  EN: A woman working at the university co-op. She witnessed Meguro Mamoru leaving the cafeteria and Suzum
+
+[150]
+  JP: 「占いの館」の占い師の / ひとり。 / タロット占いが得意な、 / 神秘的な美女。 / スタイルがよく、服装も / おしゃれな印象を与える。 /
+  EN: One of the fortune tellers at "The Fortune Parlor." A mysterious beauty who specializes in tarot. St
+
+[151]
+  JP: 資産家・峰岸家の一人娘。 / 十二年前の家族旅行中、 / 車が崖から転落、炎上する / 事故に遭遇し、形成手術が / 必要なほどの重傷を負った。
+  EN: The only daughter of the wealthy Minegishi family. During a family trip twelve years ago, the car fe
+
+[152]
+  JP: マントの人物がカラオケ店に / 飛び込んだ時より前に、 / 客として４階に入室していた / 人物。 / 平次達がマントの人物を追っ / てカラオケ店に来た時に、す / れ違うように帰った。
+  EN: Someone who had checked into the 4th floor of the karaoke bar before the cloaked figure burst in. Th
+
+[200]
+  JP: 志村刑事と組む、まだ若い刑 / 事。以前にあった殺人事件の / 捜査で、少年探偵団と / 知り合っている。 / かなりのヒーローマニアでも / あり、その点もあってか、独 / 断で動いてしまい失敗する
+  EN: A young detective who partners with Detective Shimura. Through a previous murder case, he got to kno
+
+[201]
+  JP: 赤峰刑事と組むベテラン刑事 / で、いつもにこやかな表情を / 崩さず、どんな話でもうなず / きながら最後まで聞くその態 / 度で、人に安心感と信頼感を / 与える人物。
+  EN: A veteran detective who partners with Detective Akamine. He never loses his smile and always nods al
