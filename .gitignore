@@ -8,13 +8,18 @@ project/build/
 
 # Build outputs (derived from game data)
 project/output/
-project/sprites/ospr/
-project/sprites/ospr_en/
-project/sprites/nm_probe/
+project/sprites/
+
+# Local backups & emulator savestates
+*.bak
+*.bak_*
+*.ml1
+*.mln
 
 # Python cache
 __pycache__/
 *.pyc
 
-# Claude Code local settings
+# Local editor/tool settings
 .claude/settings.local.json
+.mcp.json
