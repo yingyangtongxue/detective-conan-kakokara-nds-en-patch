@@ -3,8 +3,10 @@ Patch ho_ui_156_sp.ospr — Final Chapter button.
 ho_ui_156 uses the same VRAM palette as ho_ui_150-155 (shared chapter button palette).
 We must read and quantize using ho_ui_150's embedded palette.
 """
-import pathlib, struct
+import pathlib, struct, sys
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import extract_scp
 
 SPRITE_DIR = pathlib.Path(r"E:\Meitantei Conan - Kako Kara no Zensou Kyoku (Japan)\project\original\data\sprite")
 OUT_DIR    = pathlib.Path(r"E:\Meitantei Conan - Kako Kara no Zensou Kyoku (Japan)\project\output\sprite")
@@ -184,7 +186,7 @@ def draw_chapter_text(img, line1, line2):
 
 
 # Load shared palette from ho_ui_150
-pal_source_data = decompress_lz11((SPRITE_DIR / SHARED_PALETTE_SOURCE).read_bytes())
+pal_source_data = extract_scp.decompress_lz11((SPRITE_DIR / SHARED_PALETTE_SOURCE).read_bytes())
 stex_src = pal_source_data.find(b'STEX')
 shared_palette = read_palette(pal_source_data, stex_src)
 print(f"Loaded shared palette from {SHARED_PALETTE_SOURCE} ({len(shared_palette)} colors)")
@@ -192,8 +194,9 @@ print(f"Loaded shared palette from {SHARED_PALETTE_SOURCE} ({len(shared_palette)
 for fname, (line1, line2) in CHAPTERS.items():
     src = SPRITE_DIR / fname
     raw = src.read_bytes()
-    dec_data = decompress_lz11(raw)
+    dec_data = extract_scp.decompress_lz11(raw)
     stex = dec_data.find(b'STEX')
+    pix_sz = struct.unpack_from('<I', dec_data, stex + 0x14)[0]
 
     # Render using SHARED palette (not the file's own broken palette)
     img, w, h, pix_off = render_ospr(dec_data, stex, shared_palette)
@@ -208,13 +211,14 @@ for fname, (line1, line2) in CHAPTERS.items():
 
     # Quantize back to 8bpp using SHARED palette (game uses ho_ui_150's palette at runtime)
     new_pix = img_to_8bpp(img_en, shared_palette)
+    assert len(new_pix) == pix_sz, f"pixel size mismatch: {len(new_pix)} != {pix_sz}"
 
     # Patch pixel data in decompressed ospr
     patched = bytearray(dec_data)
-    patched[pix_off:pix_off + w * h] = new_pix
+    patched[pix_off:pix_off + pix_sz] = new_pix
 
-    # Recompress
-    patched_compressed = compress_lz11(bytes(patched))
+    # Recompress via canonical LZ11
+    patched_compressed = extract_scp.recompress(bytes(patched), raw)
 
     out_path = OUT_DIR / fname
     out_path.write_bytes(patched_compressed)

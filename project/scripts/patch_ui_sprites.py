@@ -9,8 +9,10 @@ Process:
   6. Re-compress LZ11
   7. Save patched ospr file
 """
-import pathlib, struct
+import pathlib, struct, sys
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import extract_scp
 
 SPRITE_DIR = pathlib.Path(r"E:\Meitantei Conan - Kako Kara no Zensou Kyoku (Japan)\project\original\data\sprite")
 OUT_DIR    = pathlib.Path(r"E:\Meitantei Conan - Kako Kara no Zensou Kyoku (Japan)\project\output\sprite")
@@ -138,8 +140,8 @@ def compress_lz11(data):
 
 
 def load_ospr(raw_data):
-    """Decompress and parse ospr/STEX sprite. Returns (dec_data, stex_off, img, palette)."""
-    data = decompress_lz11(raw_data)
+    """Decompress and parse ospr/STEX sprite. Returns (dec_data, stex_off, img, palette, pix_off, pix_sz, pal_off, pal_sz, w, h)."""
+    data = extract_scp.decompress_lz11(raw_data)
     if not data or data[:4] != b'ospr':
         return None
     stex = data.find(b'STEX')
@@ -149,7 +151,9 @@ def load_ospr(raw_data):
     h = struct.unpack_from('<H', data, stex + 0x0E)[0]
     if not (0 < w <= 4096 and 0 < h <= 4096):
         return None
-    pix_off = stex + 0x40
+    pix_rel = struct.unpack_from('<I', data, stex + 0x10)[0]
+    pix_sz  = struct.unpack_from('<I', data, stex + 0x14)[0]
+    pix_off = stex + pix_rel
     pal_off = stex + struct.unpack_from('<I', data, stex + 0x18)[0]
     pal_sz  = struct.unpack_from('<I', data, stex + 0x1C)[0]
 
@@ -163,7 +167,7 @@ def load_ospr(raw_data):
         else:
             palette.append((255, 0, 255, 255))
 
-    pix_data = data[pix_off:pix_off + w * h]
+    pix_data = data[pix_off:pix_off + pix_sz]
     img = Image.new('RGBA', (w, h))
     px = img.load()
     for y in range(h):
@@ -171,7 +175,7 @@ def load_ospr(raw_data):
             idx = pix_data[y * w + x] if y * w + x < len(pix_data) else 0
             px[x, y] = palette[idx] if idx < len(palette) else (255, 0, 255, 255)
 
-    return data, stex, img, palette, pix_off, pal_off, pal_sz, w, h
+    return data, stex, img, palette, pix_off, pix_sz, pal_off, pal_sz, w, h
 
 
 def img_to_8bpp(img, palette):
@@ -286,11 +290,12 @@ def draw_chapter_text(img, line1, line2):
     return img
 
 
-def save_ospr(dec_data, stex_off, new_pix, pix_off, w, h):
-    """Patch pixel data back into decompressed ospr and re-compress."""
+def save_ospr(dec_data, new_pix, pix_off, pix_sz, orig_raw):
+    """Patch pixel data back into decompressed ospr and re-compress via canonical LZ11."""
+    assert len(new_pix) == pix_sz, f"pixel size mismatch: {len(new_pix)} != {pix_sz}"
     patched = bytearray(dec_data)
-    patched[pix_off:pix_off + w * h] = new_pix
-    return compress_lz11(bytes(patched))
+    patched[pix_off:pix_off + pix_sz] = new_pix
+    return extract_scp.recompress(bytes(patched), orig_raw)
 
 
 for fname, (line1, line2) in CHAPTERS.items():
@@ -299,12 +304,13 @@ for fname, (line1, line2) in CHAPTERS.items():
         print(f"  {fname}: not found")
         continue
 
-    result = load_ospr(src.read_bytes())
+    orig_raw = src.read_bytes()
+    result = load_ospr(orig_raw)
     if result is None:
         print(f"  {fname}: failed to load")
         continue
 
-    dec_data, stex_off, img, palette, pix_off, pal_off, pal_sz, w, h = result
+    dec_data, stex_off, img, palette, pix_off, pix_sz, pal_off, pal_sz, w, h = result
 
     # Draw English text
     img_en = draw_chapter_text(img.copy(), line1, line2)
@@ -317,11 +323,11 @@ for fname, (line1, line2) in CHAPTERS.items():
     new_pix = img_to_8bpp(img_en, palette)
 
     # Save patched ospr
-    patched_data = save_ospr(dec_data, stex_off, new_pix, pix_off, w, h)
+    patched_data = save_ospr(dec_data, new_pix, pix_off, pix_sz, orig_raw)
     out_path = OUT_DIR / fname
     out_path.write_bytes(patched_data)
 
-    print(f"  {fname}: {len(src.read_bytes())} -> {len(patched_data)} bytes, preview saved")
+    print(f"  {fname}: {len(orig_raw)} -> {len(patched_data)} bytes, preview saved")
 
 print("\nDone. Preview images in:", PREVIEW_DIR)
 print("Patched sprites in:", OUT_DIR)

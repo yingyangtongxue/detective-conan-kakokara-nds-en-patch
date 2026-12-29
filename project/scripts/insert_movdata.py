@@ -4,6 +4,23 @@ Format: u16 index, u16 char_count, u16 x, u16 y, UTF-16LE text, u16 null
 """
 import pathlib, struct
 
+
+def font_safe(en):
+    """Map ASCII apostrophe/quotes/dashes to typographic glyphs present in the JP font."""
+    en = en.replace('``', '"').replace("''", '"')
+    en = en.replace('“', '"').replace('”', '"')
+    out, open_dq = [], True
+    for ch in en:
+        if ch == '"':
+            out.append('“' if open_dq else '”')
+            open_dq = not open_dq
+        else:
+            out.append(ch)
+    en = ''.join(out)
+    en = en.replace('‘', '’').replace("'", '’')
+    en = en.replace('—', '―').replace('–', '―')
+    return en
+
 ORIG_DIR = pathlib.Path(r"E:\Meitantei Conan - Kako Kara no Zensou Kyoku (Japan)\project\original\data\movdata")
 OUT_DIR  = pathlib.Path(r"E:\Meitantei Conan - Kako Kara no Zensou Kyoku (Japan)\project\output\movdata")
 
@@ -69,7 +86,7 @@ def patch_movdata():
         y_val     = struct.unpack_from("<H", data, 6)[0]
 
         if idx in TRANSLATIONS:
-            en_text = TRANSLATIONS[idx]
+            en_text = font_safe(TRANSLATIONS[idx])
         else:
             # Keep original text
             en_text = data[8:8+orig_cnt*2].decode("utf-16-le", errors="replace").rstrip("\x00")

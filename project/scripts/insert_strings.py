@@ -30,6 +30,7 @@ def font_safe(en):
             out.append(ch)
     en = ''.join(out)
     en = en.replace('‘', '’').replace("'", '’')  # apostrophe -> ’
+    en = en.replace('—', '―').replace('–', '―')  # em/en dash -> U+2015
     return en
 
 
