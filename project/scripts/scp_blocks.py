@@ -81,13 +81,18 @@ def build_blocks(dec):
     toks = tokenize(dec)
     blocks = []
     cur = []  # list of TXT token tuples (off,end,text)
+    cur_kind = 'dialogue'
     GAP = 16  # bytes; larger gap = new display block
+    BREAK_OPS = {0xE8, 77, 78, 133, 134, 136, 137, 251}
 
     def flush():
-        nonlocal cur
+        nonlocal cur, cur_kind
         if cur:
-            blocks.append(_make_block(cur))
+            b = _make_block(cur)
+            b['kind'] = cur_kind
+            blocks.append(b)
             cur = []
+            cur_kind = 'dialogue'
 
     for t in toks:
         if t[0] == 'TXT':
@@ -97,8 +102,13 @@ def build_blocks(dec):
                     flush()
             cur.append((t[1], t[2], t[3]))
         elif t[0] == 'OP':
-            if t[2] == 0xE8:  # message-box boundary
+            op = t[2]
+            if op in BREAK_OPS:
                 flush()
+                if op == 137:
+                    cur_kind = 'question'
+                elif op == 251:
+                    cur_kind = 'choice'
     flush()
     return blocks
 

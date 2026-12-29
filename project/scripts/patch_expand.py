@@ -21,7 +21,7 @@ SD = pathlib.Path(r"E:\Meitantei Conan - Kako Kara no Zensou Kyoku (Japan)\proje
 OUT = pathlib.Path(r"E:\Meitantei Conan - Kako Kara no Zensou Kyoku (Japan)\project\output\script")
 CACHE = pathlib.Path(r"E:\Meitantei Conan - Kako Kara no Zensou Kyoku (Japan)\project\translation\strings\block_cache.json")
 
-WRAP = 17           # chars/line; ADV box fits ~17-18 full-width cells
+WRAP = 15           # chars/line; leaves 1-2 cells breathing room from right edge & advance arrow
 LINES_PER_PAGE = 2  # page-break after this many lines (safe for the 2-line ADV box)
 patch_blocks.WRAP = WRAP   # wrap_text() reads patch_blocks.WRAP; keep them in sync
 
@@ -77,6 +77,7 @@ def font_safe(en):
             out.append(ch)
     en = ''.join(out)
     en = en.replace("‘", '’').replace("'", '’')            # apostrophe -> ’
+    en = en.replace('—', '―').replace('–', '―')            # em/en dash -> U+2015 (font has this glyph, not U+2014)
     return en
 
 
@@ -101,29 +102,19 @@ def build_map(dec, cache):
     spans = expand_scp.tokenize_body(dec)
     op_at = {st: op for (kind, st, end) in spans
              for op in [struct.unpack_from('<H', dec, st + 2)[0]] if kind == 'OP'}
-    # Header offset tables hold EXACT byte positions the engine jumps to
-    # (line-sync / choice / minigame-entry markers, e.g. the "Logic Puzzle"
-    # entry). Expanding a text run that one of these points into shifts the exact
-    # target and our remap can only approximate a mid-text position -> the engine
-    # lands a few bytes off and crashes. So any block an offset points into is
-    # left BYTE-IDENTICAL (original Japanese): its pointers then remap exactly
-    # (every token keeps its size). Everything else expands to full English.
+    # Table A and Table B store BODY-RELATIVE offsets (abs = ss + rel).
+    # 99.94% land on exact 0xE000 opcode starts and remap byte-identically!
+    # Only freeze a token if a header offset points strictly INSIDE a TXT token
+    # (ost < abs_target < oend), which almost never happens.
     ss = struct.unpack_from('<I', dec, 0x14)[0]
-    declen = len(dec)
-    offset_targets = set(struct.unpack_from('<I', dec, s)[0]
+    offset_targets = set(ss + struct.unpack_from('<I', dec, s)[0]
                          for s in expand_scp._header_offset_fields(dec, ss))
-    # Also collect INTERNAL opcode-operand offsets (e.g. opcode 0x4D's pointer to
-    # the Logic-Puzzle region). expand_scp.rebuild remaps these operand VALUES to
-    # the token's new start, so the pointed-to token must stay byte-identical for
-    # the engine to find the structure it expects there (else: minigame crash).
-    token_starts = {st for (kind, st, end) in spans}
-    for (kind, st, end) in spans:
-        if kind != 'OP':
-            continue
-        for p in range(st + 4, end, 2):
-            v = struct.unpack_from('<H', dec, p)[0]
-            if ss <= v < declen and v in token_starts:
-                offset_targets.add(v)
+    mid_txt_targets = set()
+    for t in offset_targets:
+        for (kind, st, end) in spans:
+            if kind == 'TXT' and st < t < end:
+                mid_txt_targets.add(t)
+                break
     blocks = scp_blocks.build_blocks(dec)
     repl = {}
     for b in blocks:
@@ -135,43 +126,96 @@ def build_map(dec, cache):
         en = cache.get(jp) if key else None
         o0 = slots[0][0]
         o1 = slots[-1][1]
-        # leave offset-target blocks byte-identical so their pointers stay exact
-        if any(o0 <= t < o1 for t in offset_targets):
+        # Only freeze blocks if a header offset points strictly inside a TXT run
+        if any(o0 <= t < o1 for t in mid_txt_targets):
             continue
-        # NOTE: a previous "clean_stream" mode collapsed layout-only blocks into a
-        # single English run and DELETED all interior tokens. That broke the
-        # header offset tables: those offsets point to exact positions *inside*
-        # the text (line-sync / event / minigame-entry markers, e.g. the "Logic
-        # Puzzle" entry), and deleting interior tokens made several distinct
-        # offsets collapse onto the block start -> the engine jumped to the wrong
-        # place and crashed when launching a minigame. We now ALWAYS keep every
-        # token (structure-preserving per-run distribution) so each offset has a
-        # valid, distinct remap target.
         # Keep structure; blank furigana, distribute English per-run.
         for (o, e, t, isr) in slots:
             if isr:
                 repl[o] = b'\x20\x00' * ((e - o) // 2)
         if not en:
             continue
+        kind = b.get('kind', 'dialogue')
         en = font_safe(patch_blocks.tighten(en))
-        wrapped = patch_blocks.wrap_text(en, max_lines=0)
+        # Clamp runaway repeated-letter MT hallucinations (e.g. "Kyaaaaa...aaa")
+        import re as _re
+        en = _re.sub(r'(.)\1{4,}', r'\1\1\1', en)
         base = [(o, e) for (o, e, t, isr) in slots if not isr]
         if not base:
             continue
+
+        # Single-line UI elements: Question banner (OP 137) & Choice button (OP 251).
+        # OP 251 copies into a FIXED 12-char (24-byte) RAM buffer per button —
+        # >=13 chars overflows into the next choice struct in RAM!
+        # Both MUST be 1 single line (no internal \n, no PAGEBREAK) and MUST end
+        # with \n (0x000A), otherwise the engine reads past into binary opcodes!
+        if kind in ('question', 'choice'):
+            max_w = 12
+            single = ' '.join(en.split())
+            if len(single) > max_w:
+                cut = single[:max_w]
+                sp = cut.rfind(' ')
+                if sp >= max_w // 2:
+                    cut = cut[:sp]
+                single = cut.rstrip(' ,;:')
+            repl[base[0][0]] = (single + '\n').encode('utf-16-le')
+            for (o, e) in base[1:]:
+                repl[o] = b''
+            continue
+
+        # Hard-break any single word longer than WRAP so no line ever overflows the box
+        words = []
+        for w in en.split():
+            while len(w) > WRAP:
+                words.append(w[:WRAP - 1] + '-')
+                w = w[WRAP - 1:]
+            words.append(w)
+        en = ' '.join(words)
+        wrapped = patch_blocks.wrap_text(en, max_lines=0)
+        orig_trailing_nl = any(t.endswith('\n') for (_, _, t, isr) in slots[-1:] if not isr)
         caps = [(e - o) // 2 for (o, e) in base]
         chunks = distribute(wrapped, caps)
         lines_on_page = 0
-        for idx, ((o, e), ch) in enumerate(zip(base, chunks)):
-            data = ch.encode('utf-16-le')
-            if idx > 0 and lines_on_page + (1 if ch else 0) > LINES_PER_PAGE:
-                data = PAGEBREAK + data
+        at_line_start = True
+        last_nonempty_o = None
+        prev_e = None
+        for (o, e), ch in zip(base, chunks):
+            # If an original PAGEBREAK opcode (E000 0006 0000) sits between the
+            # previous base run and this one, the game engine already advances
+            # to a fresh page here — reset our line counter so we don't emit a
+            # redundant double page-break or leave stray 1-line pages.
+            if prev_e is not None and PAGEBREAK in dec[prev_e:o]:
                 lines_on_page = 0
-            lines_on_page += ch.count('\n') + (1 if ch and not ch.endswith('\n') else 0)
-            repl[o] = data
-    # Token-level safety net: block detection can mis-segment, so directly force
-    # any token an offset points into back to its ORIGINAL bytes. Then that
-    # token keeps its size and the offset remaps byte-exactly (content match).
-    for t in offset_targets:
+                at_line_start = True
+            prev_e = e
+            if not ch:
+                repl[o] = b''
+                continue
+            last_nonempty_o = o
+            parts = ch.split('\n')
+            buf = bytearray()
+            for p_idx, part in enumerate(parts):
+                if p_idx > 0:
+                    lines_on_page += 1
+                    at_line_start = True
+                    is_trailing_nl = (p_idx == len(parts) - 1 and part == '')
+                    if lines_on_page >= LINES_PER_PAGE:
+                        if not is_trailing_nl:
+                            buf += PAGEBREAK
+                            lines_on_page = 0
+                    else:
+                        buf += b'\x0a\x00'
+                elif at_line_start and lines_on_page >= LINES_PER_PAGE and part:
+                    buf += PAGEBREAK
+                    lines_on_page = 0
+                if part:
+                    buf += part.encode('utf-16-le')
+                    at_line_start = False
+            repl[o] = bytes(buf)
+        if orig_trailing_nl and last_nonempty_o is not None and not repl[last_nonempty_o].endswith(b'\x0a\x00'):
+            repl[last_nonempty_o] += b'\x0a\x00'
+    # Token-level safety net: only freeze a token if an offset points strictly mid-TXT
+    for t in mid_txt_targets:
         for (kind, st, end) in spans:
             if st <= t < end:
                 repl[st] = dec[st:end]
