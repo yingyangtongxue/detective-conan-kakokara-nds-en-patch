@@ -1,11 +1,11 @@
 # 名探偵コナン 過去からの前奏曲 — English Fan Translation
 ### Meitantei Conan: Kako Kara no Zensou Kyoku
 
-> [!WARNING]
-> **This translation is a work in progress and is NOT ready for a full playthrough.**
-> Dialogue is machine-translated (Google Translate) with manual review still ongoing.
-> Known issues include mistranslations, text overflow on some lines, and occasional
-> crashes. Use at your own risk and expect rough edges throughout.
+> [!NOTE]
+> **Playtest in progress:** All 343 dialogue scripts, keyword cards, system menus,
+> and core UI graphics are 100% translated into English. The **Prologue** has been
+> fully playtested end-to-end with zero crashes; **Chapters 1–6** are currently
+> undergoing live playtesting and final polish.
 
 ---
 
@@ -34,15 +34,42 @@ respective owners. **You must own a legitimate copy of the original game to use 
 
 ---
 
-## What Has Been Translated
+## Translation & Playtest Progress
 
-| Component | Files | Status |
+### Overall Completion
+
+| Category | Progress | Details |
 |---|---|---|
-| System menus (`sysmes.dat`) | 54 strings | Done |
-| Character profiles & evidence (`kwdata.dat`) | 313 strings | Done |
-| Location names (`movdata`) | 44 names | Done |
-| Dialogue scripts (`SCP`) | 343 files, 29,919 segments | Auto-translated (WIP) |
-| UI sprites (nameplate boxes, etc.) | ~20 sprites | Done |
+| **Text & Script Translation** | **100%** | `16,530 / 16,530` unique script blocks (`343` files), `54 / 54` system strings, `313 / 313` keyword cards, `44 / 44` map locations |
+| **UI, Sprites & Binary Patches** | **100%** | `10` FARC v2 archives, `186` OSPR sprites, `overlay_0019.bin` (skip Furigana), `arm9.bin` (`7 / 7` Finishing Blow `A:` tables) |
+| **Automated Regression Checks** | **100%** | `343 / 343` scripts opcode-intact (`test_opcode_integrity.py`), `8 / 8` ROM health checks passing (`test_rom_health.py`) |
+| **Live Emulator Playtest** | **~15%** | Title/New File + Prologue (`100%`) verified end-to-end; Chapter 1 started; Chapters 2–6 & Quizzes pending |
+
+### Component Breakdown
+
+| Component | Scope | Progress | Status |
+|---|---|---|---|
+| System menus (`sysmes.dat`) | 54 strings (`≤ 2,010 B` in-place) | 100% | Done & Tested |
+| Profiles, testimonies & evidence (`kwdata`) | 313 cards / 238 files (`≤ 13×8` box fit) | 100% | Done & Tested |
+| Map location names (`movdata`) | 44 locations | 100% | Done |
+| Dialogue scripts (`SCP`) | 343 files / 16,530 unique blocks | 100% | Translated (Playtest WIP) |
+| UI, menus, cut-ins & Finishing Blow (`FARC v2`) | 10 archives (`TITLE`, `COMMON`, `LOGO`, `MN_KEYWORD`, `MN_ICON`, `MN_PAUSE`, `MN_FINISH`, `RETRY`, `CUTIN_SP_TAO*`) | 100% | Done & Tested |
+| Nameplates, location banners & chapter buttons (`OSPR`) | 186 sprites | 100% | Done & Tested |
+| Binary patches (`overlay_0019.bin` & `arm9.bin`) | Skip Furigana prompt; 7/7 Finishing Blow `A:` tables | 100% | Done & Tested |
+
+### Playtest Status by Chapter
+
+| Section | Translated | Playtested | Notes |
+|---|---|---|---|
+| Title Screen, Save Menu & New File | 100% | **100%** | Boot, logo, menus, and Furigana-skip verified in BizHawk |
+| Prologue (`e0_000_00`) | 100% | **100%** | All Q1/Q2 branches, both confrontations, Finishing Blow (`CHAIR`), and save transition verified (0 crashes) |
+| Chapter 1 (`e1_*`) | 100% | **~5%** | Opening through party hall (`e1_002_00`) and investigation icons verified; remaining branches in progress |
+| Chapter 2 (`e2_*`) | 100% | **0%** | Pending live playtest |
+| Chapter 3 (`e3_*`) | 100% | **0%** | Pending live playtest |
+| Chapter 4 (`e4_*`) | 100% | **0%** | Pending live playtest |
+| Chapter 5 (`e5_*`) | 100% | **0%** | Pending live playtest |
+| Final Chapter (`e6_*`, `o6_*`, `o7_*`) | 100% | **0%** | Pending live playtest |
+| Puzzles & Conan Quizzes (`pzl000`, `q000`–`q050`) | 100% | **0%** | Pending live playtest |
 
 ---
 
@@ -57,26 +84,42 @@ Meitantei Conan - Kako Kara no Zensou Kyoku (Japan).nds
 Place it in the project root, then run:
 
 ```powershell
-python project/scripts/patch_expand.py    # expand + patch all SCP dialogue scripts
-python project/scripts/insert_strings.py  # rebuild sysmes + kwdata output files
-python project/scripts/insert_movdata.py  # rebuild movdata output files
-python project/scripts/repack_rom.py      # build project/conan_en.nds
+python project/scripts/patch_expand.py         # expand + patch all 343 SCP scripts
+python project/scripts/insert_strings.py       # rebuild sysmes.dat + 238 kwdata files
+python project/scripts/insert_movdata.py       # rebuild 44 movdata files
+python project/scripts/patch_farc_ui.py        # patch 10 FARC v2 UI/menu/minigame archives
+python project/scripts/patch_ui_sprites.py     # patch chapter UI sprites
+python project/scripts/patch_final_chapter.py  # patch Final Chapter sprite
+python project/scripts/repack_rom.py           # build project/conan_en.nds (+ overlay_0019 & arm9)
 ```
 
-The output ROM `project/conan_en.nds` can be played in any NDS emulator (e.g., melonDS).
+Verify the build with the regression test suites:
+
+```powershell
+python project/scripts/test_opcode_integrity.py  # verify 0 altered opcodes across 343 scripts
+python project/scripts/test_rom_health.py        # 8-check ROM health & layout verification
+```
+
+The output ROM `project/conan_en.nds` can be played in any NDS emulator (e.g., BizHawk / melonDS).
 
 ---
 
 ## Pipeline Overview
 
-- **Text expansion** (`patch_expand.py` + `expand_scp.py`): The original game uses a
-  furigana slot system (2–6 chars per slot). English text is longer, so the pipeline
-  expands text runs in-place and remaps the script header offset table accordingly.
-- **Font safety** (`font_safe()`): Maps ASCII `'` and `"` to typographic equivalents
-  (`'` `'` `"` `"`) since the original Japanese font lacks ASCII quote glyphs.
-- **Page breaking**: Inserts a line break every 2 lines (17 chars/line wrap).
-- **Sprite patching** (`patch_ui_sprites.py`): Replaces Japanese text on UI sprites
-  (nameplate boxes, profile boxes) with English renders.
+- **Text expansion & offset remapping** (`patch_expand.py` + `expand_scp.py`): Expands
+  dialogue runs in-place and remaps `Table A` / `Table B` header offsets relative to
+  `script_start` while preserving all opcode operands byte-identically.
+- **Font safety** (`font_safe()`): Maps ASCII `'`, `"`, and `—` to typographic
+  equivalents (`’`, `“`/`”`, `―`) since the original Japanese font lacks those ASCII glyphs.
+- **Dialogue & UI box fitting**: Wraps dialogue at 15 chars/line (2 lines/page), enforces
+  the 12-char single-line buffer on question banners (`OP 137`) and choice buttons
+  (`OP 251`), and fits all 313 keyword cards within `13 chars × 8 lines`.
+- **FARC v2 & OSPR graphics** (`patch_farc_ui.py`, `patch_ui_sprites.py`): Translates
+  menus, HUD buttons, investigation icons, cut-ins, and all 7 Finishing Blow coin wheels
+  using in-place LZ11 recompression.
+- **Binary patches** (`repack_rom.py`): Patches `overlay_0019.bin` to bypass the
+  Japanese Furigana toggle screen on New File, and patches the 7 UTF-16LE Finishing Blow
+  `A:` tables in `arm9.bin` with in-place BLZ recompression.
 
 ---
 
