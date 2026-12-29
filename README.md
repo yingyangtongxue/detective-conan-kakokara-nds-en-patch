@@ -151,12 +151,13 @@ python project/scripts/translate_scp.py             # fill English column via Go
 
 ---
 
-## Contributing
+## Contributing & Documentation
 
-Improvements to any translation string are welcome:
-1. Edit the relevant CSV in `project/translation/strings/`
-2. Re-run the build pipeline to generate a new ROM
-3. Open a pull request with a note on what was changed and why
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the quickstart checklist and [docs/INDEX.md](docs/INDEX.md) for the full documentation map (translation style guide, canonical glossary, binary format specs, build pipeline, and Architecture Decision Records `ADR-001`–`ADR-008`).
+
+1. Edit the relevant source file (`block_cache.json`, `kwdata.csv`, `sysmes.csv`, or scripts)
+2. Re-run the build pipeline and both regression suites (`test_opcode_integrity.py` and `test_rom_health.py`)
+3. Open a pull request using Conventional Commits with a clear note on what changed and why
 
 ---
 
