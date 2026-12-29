@@ -147,30 +147,25 @@ def rebuild(dec, new_text_for):
         return len(out)
 
     # fix header offset slots
+    # CRITICAL: Table A and Table B store BODY-RELATIVE offsets (relative to
+    # script_start `ss`), NOT absolute file offsets! Verified across all 343
+    # scripts: 8009/8014 (99.94%) of `ss + rel` land directly on an 0xE000
+    # opcode start (2/5 remaining are exact EOF, 3/5 are TXT token starts).
     for pos in _header_offset_fields(dec, ss):
-        old = struct.unpack_from('<I', out, pos)[0]
-        struct.pack_into('<I', out, pos, remap(old))
+        old_rel = struct.unpack_from('<I', out, pos)[0]
+        new_abs = remap(ss + old_rel)
+        struct.pack_into('<I', out, pos, new_abs - ss)
 
-    # fix INTERNAL opcode operands that are body offsets. Most opcode operands
-    # are small IDs/params (< ss), but a few carry an absolute body offset (e.g.
-    # opcode 0x4D's 3rd operand referencing the Logic-Puzzle region). When the
-    # body grows these go stale -> the engine jumps wrong and crashes launching
-    # the minigame. An operand is treated as a pointer only if it is >= ss AND
-    # lands exactly on an original token start (filters out coincidental values).
-    declen = len(dec)
-    token_starts = {ost for (_k, ost, _oe, _ns, _ne) in tokinfo}
-    old_to_new_start = {ost: nst for (_k, ost, _oe, nst, _ne) in tokinfo}
-    for kind, ost, oend, nst, nend in tokinfo:
-        if kind != 'OP':
-            continue
-        if (nend - nst) != (oend - ost):
-            continue  # opcode was modified; skip (shouldn't happen)
-        for p in range(ost + 4, oend, 2):
-            val = struct.unpack_from('<H', dec, p)[0]
-            if ss <= val < declen and val in token_starts:
-                new_val = old_to_new_start[val]
-                if new_val <= 0xFFFF:
-                    struct.pack_into('<H', out, nst + (p - ost), new_val)
+    # NOTE: opcode operands are NEVER remapped. An earlier version treated any
+    # 16-bit operand in [ss, declen) that landed on a token start as an internal
+    # pointer and rewrote it. Measurement disproved that: such operands hit a
+    # token start only 12.6% of the time, BELOW the 21.9% rate expected by pure
+    # chance -- real pointers would hit ~100%. The values are plainly game IDs
+    # and durations (opcode 0x03 uses 1000/1001/1002/2000/5000, opcode 0x22 uses
+    # 850/851), so the "remap" silently corrupted 104 operands across 47 files --
+    # including pzl000.bin and 19 q*.bin deduction scripts, whose answer buttons
+    # then never appeared and the game hung. Only the HEADER offset tables above
+    # hold real body pointers. See test_opcode_integrity.py.
     # fix size fields
     for pos in SIZE_FIELDS:
         struct.pack_into('<I', out, pos, len(out))
