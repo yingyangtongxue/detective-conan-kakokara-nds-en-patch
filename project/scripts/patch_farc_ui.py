@@ -307,6 +307,20 @@ TITLE_FURI_MAP = {
 }
 
 
+def blank_cells(ncgr_bytes: bytes, ncer_bytes: bytes, cell_indices: tuple[int, ...]) -> bytes:
+    """Zero out all pixels of specific exclusive cells (e.g. remove Furigana button from TITLE.bin)."""
+    mm, cells = parse_ncer(ncer_bytes)
+    bpp, pix_off, pix_sz, orig_pix = parse_ncgr_raw(ncgr_bytes)
+    pix_buf = bytearray(orig_pix)
+    for ci in cell_indices:
+        cw, ch, min_x, min_y, grid, _ = extract_cell_indices(cells[ci], pix_buf, bpp, mm)
+        zero_grid = [[0] * cw for _ in range(ch)]
+        write_cell_indices(cells[ci], pix_buf, bpp, mm, min_x, min_y, zero_grid)
+    new_ncgr = bytearray(ncgr_bytes)
+    new_ncgr[pix_off:pix_off + pix_sz] = pix_buf
+    return bytes(new_ncgr)
+
+
 def patch_ncgr_set(entries, ncer_i, ncgr_i, nclr_i, cell_spec, pad_top=5, pad_bot=5, max_font=13):
     mapping_mode, cells = parse_ncer(entries[ncer_i][1])
     bpp, pix_off, pix_sz, orig_pix = parse_ncgr_raw(entries[ncgr_i][1])
@@ -359,22 +373,25 @@ def main():
     raw_c = (DD / "COMMON.bin").read_bytes()
     _, ent_c, _ = parse_farc(raw_c)
     new_c6, mm, cells, bpp, colors, pix = patch_ncgr_set(ent_c, 5, 6, 7, COMMON_MAP, pad_top=5, pad_bot=5, max_font=12)
+    new_c6 = blank_cells(new_c6, ent_c[5][1], (16, 17))  # Remove Furigana button everywhere
     save_preview(cells, pix, bpp, colors, mm, "en_COMMON_buttons.png")
     out_c = rebuild_farc(raw_c, {6: new_c6})
     (OUT_DIR / "COMMON.bin").write_bytes(out_c)
     print(f"COMMON.bin: {len(raw_c)} -> {len(out_c)} bytes")
 
-    # 2. TITLE.bin (entry 8 = common buttons, 16 = Press Start, 20 = main menu, 24 = furigana, 44 = Recap)
+    # 2. TITLE.bin (0,1 = English title logo BG0, 8 = common buttons, 16 = Press Start, 20 = main menu, 24 = furigana, 44 = Recap)
     raw_t = (DD / "TITLE.bin").read_bytes()
     _, ent_t, _ = parse_farc(raw_t)
+    new_t0, new_t1 = patch_title_logo_bg(ent_t)
     new_t8, _, _, _, _, _ = patch_ncgr_set(ent_t, 7, 8, 9, COMMON_MAP, pad_top=5, pad_bot=5, max_font=12)
+    new_t8 = blank_cells(new_t8, ent_t[7][1], (16, 17))  # Remove Furigana button from Main Menu
     new_t16 = patch_title_press_start(ent_t)
     new_t20, mm20, cells20, bpp20, col20, pix20 = patch_ncgr_set(ent_t, 19, 20, 21, TITLE_MENU_MAP, pad_top=4, pad_bot=4, max_font=13)
     save_preview(cells20, pix20, bpp20, col20, mm20, "en_TITLE_menu.png")
     new_t24, mm24, cells24, bpp24, col24, pix24 = patch_ncgr_set(ent_t, 23, 24, 25, TITLE_FURI_MAP, pad_top=6, pad_bot=6, max_font=13)
     save_preview(cells24, pix24, bpp24, col24, mm24, "en_TITLE_furigana.png")
     new_t44, _, _, _, _, _ = patch_ncgr_set(ent_t, 43, 44, 45, {0: "Recap", 1: "Recap"}, pad_top=5, pad_bot=5, max_font=12)
-    out_t = rebuild_farc(raw_t, {8: new_t8, 16: new_t16, 20: new_t20, 24: new_t24, 44: new_t44})
+    out_t = rebuild_farc(raw_t, {0: new_t0, 1: new_t1, 8: new_t8, 16: new_t16, 20: new_t20, 24: new_t24, 44: new_t44})
     (OUT_DIR / "TITLE.bin").write_bytes(out_t)
     print(f"TITLE.bin: {len(raw_t)} -> {len(out_t)} bytes")
 
@@ -440,8 +457,11 @@ def patch_mn_icon():
             if not xs:
                 continue
             bx0, bx1, by0, by1 = min(xs), max(xs), min(ys), max(ys)
-            # Label strip sits in bottom 14px inside the dark frame (by1-16 .. by1-2)
-            sy0, sy1 = max(by0 + 2, by1 - 16), max(by0 + 3, by1 - 2)
+            # Label strip sits in bottom 18px inside the dark frame (by1-20 .. by1-3)
+            # Covers 100% of original JP kana/kanji (y=25..40) while preserving outer frame.
+            # "Solved!" (ncgr 50) has taller two-line JP kanji rising to by1-24.
+            strip_h = 24 if ncgr_i == 50 else 20
+            sy0, sy1 = max(by0 + 2, by1 - strip_h), max(by0 + 3, by1 - 3)
             sx0, sx1 = bx0 + 3, bx1 - 3
             pal_base = 0 if bpp == 8 else pal_num * 16
             pal_len = len(colors) if bpp == 8 else min(16, len(colors) - pal_base)
@@ -485,10 +505,12 @@ def patch_mn_icon():
 def patch_mn_pause():
     raw_p = (DD / "MN_PAUSE.bin").read_bytes()
     _, ent_p, _ = parse_farc(raw_p)
+    # Cells 4/5 have a 64px-wide exclusive text OAM (x=-32..+32); side OAMs share tiles with cells 0..3.
+    # "Title Screen" at max_font=11 fits strictly inside the 64px exclusive OAM with zero clipping.
     new_2, _, _, _, _, _ = patch_ncgr_set(
         ent_p, 1, 2, 3,
-        {0: "Resume Game", 1: "Resume Game", 2: "Save Game", 3: "Save Game", 4: "Return to Title", 5: "Return to Title"},
-        pad_top=5, pad_bot=5, max_font=13,
+        {0: "Resume Game", 1: "Resume Game", 2: "Save Game", 3: "Save Game", 4: "Title Screen", 5: "Title Screen"},
+        pad_top=5, pad_bot=5, max_font=11,
     )
     new_21, _, _, _, _, _ = patch_ncgr_set(
         ent_p, 20, 21, 22,
@@ -625,7 +647,55 @@ def patch_mn_keyword():
     new_17 = bytearray(ent_k[17][1])
     new_17[poff16:poff16 + psz16] = pix16
     new_29, _, _, _, _, _ = patch_ncgr_set(ent_k, 28, 29, 30, {0: "X:Log"}, pad_top=3, pad_bot=3, max_font=11)
-    out_k = rebuild_farc(raw_k, {13: new_13, 17: bytes(new_17), 29: new_29})
+
+    # Also translate the disabled '戻る' (Back) and '決定' (OK) buttons baked into BG (0,1,2)
+    bpp0, poff0, psz0, opix0 = parse_ncgr_raw(ent_k[0][1])
+    cols0 = parse_nclr(ent_k[1][1])
+    scr0 = ent_k[2][1]
+    sw, sh = struct.unpack_from("<HH", scr0, 0x18)
+    ty_n = sh // 8
+    pix0 = bytearray(opix0)
+    # Render right screen (x=256..511) bottom buttons: Back at x=256..303, y=172..189; OK at x=464..511, y=172..189
+    def patch_bg_btn(bx0, bx1, by0, by1, text):
+        # Collect unique tiles inside button text area and fill gray bg + white text
+        t_coords = {}
+        for ty in range(by0 // 8, (by1 + 7) // 8):
+            for tx in range(bx0 // 8, (bx1 + 7) // 8):
+                sb = (tx // 32) * (32 * ty_n) + ty * 32 + (tx % 32)
+                ent_w = struct.unpack_from("<H", scr0, 0x24 + sb * 2)[0]
+                t_coords[(tx, ty)] = (ent_w & 0x3FF, (ent_w >> 10) & 1, (ent_w >> 11) & 1)
+        # Find gray button fill color (median luminance around 110..150) & bright white & dark outline
+        bg_i = min(range(1, len(cols0)), key=lambda i: (cols0[i][0]-128)**2+(cols0[i][1]-128)**2+(cols0[i][2]-128)**2)
+        fg_i = max(range(1, len(cols0)), key=lambda i: sum(cols0[i]))
+        out_i = min(range(1, len(cols0)), key=lambda i: sum(cols0[i]))
+        font = ImageFont.truetype(FONT, 12)
+        bb = font.getbbox(text)
+        tw_p, th_p = bb[2] - bb[0], bb[3] - bb[1]
+        tx_p = bx0 + ((bx1 - bx0) - tw_p) // 2 - bb[0]
+        ty_p = by0 + ((by1 - by0) - th_p) // 2 - bb[1]
+        fm = Image.new("L", (sw, sh), 0)
+        om = Image.new("L", (sw, sh), 0)
+        ImageDraw.Draw(om).text((tx_p, ty_p), text, font=font, fill=255, stroke_width=1, stroke_fill=255)
+        ImageDraw.Draw(fm).text((tx_p, ty_p), text, font=font, fill=255)
+        for y in range(by0, by1):
+            for x in range(bx0, bx1):
+                tid, hf, vf = t_coords[(x // 8, y // 8)]
+                lx = 7 - (x % 8) if hf else (x % 8)
+                ly = 7 - (y % 8) if vf else (y % 8)
+                off = tid * 64 + ly * 8 + lx
+                if fm.getpixel((x, y)) > 110:
+                    pix0[off] = fg_i
+                elif om.getpixel((x, y)) > 110:
+                    pix0[off] = out_i
+                else:
+                    pix0[off] = bg_i
+
+    patch_bg_btn(260, 296, 174, 189, "Back")
+    patch_bg_btn(472, 508, 174, 189, "OK")
+    new_0 = bytearray(ent_k[0][1])
+    new_0[poff0:poff0 + psz0] = pix0
+
+    out_k = rebuild_farc(raw_k, {0: bytes(new_0), 13: new_13, 17: bytes(new_17), 29: new_29})
     (OUT_DIR / "MN_KEYWORD.bin").write_bytes(out_k)
     print(f"MN_KEYWORD.bin: {len(raw_k)} -> {len(out_k)} bytes")
 
@@ -726,120 +796,85 @@ def patch_title_press_start(ent_t):
     return bytes(new_ncgr)
 
 
-def patch_logo_notice():
-    raw_l = (DD / "LOGO.bin").read_bytes()
-    _, ent_l, _ = parse_farc(raw_l)
-    bpp, pix_off, pix_sz, orig_pix = parse_ncgr_raw(ent_l[9][1])
-    colors = parse_nclr(ent_l[10][1])
-    assert bpp == 8
-    w, h = 256, 192
-    # Decode 8x8 tiled 8bpp into linear 256x192 index grid
-    tw, th = w // 8, h // 8
-    grid = [[0] * w for _ in range(h)]
+def patch_title_logo_bg(ent_t):
+    """
+    Replace TITLE.bin BG 0 (ent[0] RGCN 256x192 8bpp linear 768 tiles + ent[1] RLCN 256-color RGB555)
+    with the localized 'Detective Conan: Prelude from the Past' title screen artwork.
+    """
+    art_path = BASE / "translation" / "assets" / "title_en_top.png"
+    im = Image.open(art_path).convert("RGB").resize((256, 192), Image.Resampling.LANCZOS)
+    # Quantize to 180 colors without dithering (crisper on DS + keeps TITLE.bin <= 95,012B in-place!)
+    q = im.quantize(colors=180, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    qpal = q.getpalette()[:180 * 3]
+    qpx = q.tobytes()
+
+    # Build 256-color RGB555 palette (index 0 = black, indices 1..180 = quantized colors)
+    new_nclr = bytearray(ent_t[1][1])
+    pal_off = 0x28  # RLCN TTLP color data starts at 0x28 (512 bytes)
+    struct.pack_into("<H", new_nclr, pal_off, 0)
+    rgb_preview_pal = [(0, 0, 0)]
+    for i in range(180):
+        r, g, b = qpal[i * 3], qpal[i * 3 + 1], qpal[i * 3 + 2]
+        c555 = ((r >> 3) & 31) | (((g >> 3) & 31) << 5) | (((b >> 3) & 31) << 10)
+        struct.pack_into("<H", new_nclr, pal_off + (i + 1) * 2, c555)
+        rgb_preview_pal.append(((r >> 3) << 3, (g >> 3) << 3, (b >> 3) << 3))
+
+    # Encode 256x192 into 8x8 tiled 8bpp (768 tiles = 49,152 bytes; RCSN[2] is 100% linear 0..767)
+    bpp, pix_off, pix_sz, _ = parse_ncgr_raw(ent_t[0][1])
+    assert bpp == 8 and pix_sz == 49152
+    new_pix = bytearray(pix_sz)
+    tw, th = 32, 24
     for t in range(tw * th):
         tx, ty = (t % tw) * 8, (t // tw) * 8
-        tb = orig_pix[t * 64:(t + 1) * 64]
+        base = t * 64
         for ly in range(8):
+            row = (ty + ly) * 256 + tx
             for lx in range(8):
-                grid[ty + ly][tx + lx] = tb[ly * 8 + lx]
+                new_pix[base + ly * 8 + lx] = qpx[row + lx] + 1
 
-    # Identify JP text palette indices & restore Conan cleanly on left side
-    bg_set = set(grid[y][x] for y in range(h) for x in range(248, 256))
-    conan_head = set(grid[y][x] for y in range(15, 58) for x in range(8, 62)) - bg_set
-    text_only = (set(grid[y][x] for y in range(65, 155) for x in range(80, 240)) - bg_set) - conan_head
+    new_ncgr = bytearray(ent_t[0][1])
+    new_ncgr[pix_off:pix_off + pix_sz] = new_pix
 
-    # Find canonical clean palette indices for Conan's blazer, shorts, and skin
-    blazer_idx = Counter(
-        grid[y][x] for y in range(74, 122) for x in range(18, 52)
-        if colors[grid[y][x]][2] > colors[grid[y][x]][0] + 45 and colors[grid[y][x]][2] > 90
-    ).most_common(1)[0][0]
-    shorts_idx = Counter(
-        grid[y][x] for y in range(122, 134) for x in range(18, 52)
-        if abs(colors[grid[y][x]][0] - colors[grid[y][x]][1]) < 18 and 95 < colors[grid[y][x]][0] < 145
-    ).most_common(1)[0][0]
-    skin_idx = Counter(
-        grid[y][x] for y in range(52, 72) for x in range(18, 46)
-        if colors[grid[y][x]][0] > 180 and colors[grid[y][x]][1] > 125 and colors[grid[y][x]][2] < 145
-    ).most_common(1)[0][0]
+    # Save 1:1 DS-palette RGB555 preview
+    prev = Image.new("RGB", (256, 192))
+    ppx = prev.load()
+    for y in range(192):
+        for x in range(256):
+            ppx[x, y] = rgb_preview_pal[qpx[y * 256 + x] + 1]
+    prev.save(PV_DIR / "en_TITLE_logo_bg.png")
+    return bytes(new_ncgr), bytes(new_nclr)
 
-    # 1) Paint clean golden gradient outside Conan's tight silhouette
-    for y in range(38, 174):
-        bg_idx = Counter(grid[y][x] for x in range(248, 256)).most_common(1)[0][0]
-        # Tight left/right bounds of Conan's body below his head
-        if y < 60:
-            lx, rx = 2, 62
-        elif y < 80:
-            lx, rx = 6, 52
-        elif y < 124:
-            lx, rx = 14, 54
-        elif y < 135:
-            lx, rx = 18, 52
-        elif y < 160:
-            lx, rx = 20, 48
-        else:
-            lx, rx = 14, 52
-        for x in range(2, 252):
-            if x < lx or x > rx:
-                grid[y][x] = bg_idx
 
-    # 2) Clean JP text + anti-aliased halos on Conan's body/legs (y=74..164)
-    for y in range(74, 164):
-        bg_idx = Counter(grid[y][x] for x in range(248, 256)).most_common(1)[0][0]
-        for x in range(14, 55):
-            idx = grid[y][x]
-            r, g, b = colors[idx]
-            is_bright = (r > 170 and g > 170 and b > 135)
-            is_halo = (idx in text_only) or (abs(r - g) < 20 and b > r + 15 and r > 80)
-            if y < 84 and 28 <= x <= 40:
-                continue  # keep white shirt collar
-            if 82 <= y <= 123:
-                # Blazer zone: keep deep blue, gold button (r>150,g>120,b<80), dark outline
-                if is_bright or is_halo:
-                    # Only replace inside blazer width, else golden bg
-                    if 18 <= x <= 51:
-                        grid[y][x] = blazer_idx
-                    else:
-                        grid[y][x] = bg_idx
-            elif 124 <= y <= 134:
-                # Shorts zone
-                if is_bright or is_halo:
-                    grid[y][x] = shorts_idx if 19 <= x <= 50 else bg_idx
-            elif 135 <= y <= 159:
-                # Legs zone: two legs at x=22..29 and x=39..46, golden bg between/around
-                in_leg = (22 <= x <= 29) or (39 <= x <= 46)
-                if not in_leg:
-                    grid[y][x] = bg_idx
-                elif is_bright or is_halo or (b > r + 10):
-                    grid[y][x] = skin_idx
-            elif 160 <= y <= 164:
-                # Top of socks/shoes: clean golden bg between/outside legs
-                if not ((18 <= x <= 30) or (37 <= x <= 50)):
-                    grid[y][x] = bg_idx
-                elif idx in text_only:
-                    grid[y][x] = bg_idx
+def patch_logo_notice():
+    """
+    Replace LOGO.bin[9] (RGCN 256x192 8bpp tiled) and LOGO.bin[10] (RLCN 256-color RGB555)
+    with the cleanly restored Conan artwork + crisp pixel-sharp English NOTICE text.
+    """
+    raw_l = (DD / "LOGO.bin").read_bytes()
+    _, ent_l, _ = parse_farc(raw_l)
+    bpp, pix_off, pix_sz, _ = parse_ncgr_raw(ent_l[9][1])
+    assert bpp == 8 and pix_sz == 49152
+    w, h = 256, 192
 
-    # Find best white, red, and dark-blue-outline indices in palette
-    def dist2(c1, c2):
-        return (c1[0] - c2[0]) ** 2 + (c1[1] - c2[1]) ** 2 + (c1[2] - c2[2]) ** 2
+    art_path = BASE / "translation" / "assets" / "logo_notice_bg.png"
+    img = Image.open(art_path).convert("RGB").resize((w, h), Image.Resampling.LANCZOS)
+    px = img.load()
 
-    white_idx = min(range(1, len(colors)), key=lambda i: dist2(colors[i], (255, 255, 255)))
-    red_idx   = min(range(1, len(colors)), key=lambda i: dist2(colors[i], (220, 20, 20)))
-    out_idx   = min(range(1, len(colors)), key=lambda i: dist2(colors[i], (25, 25, 80)))
-
-    # Render English NOTICE cleanly in x=74..248
+    # Render crisp English NOTICE text on the right side (x=74..248)
     f_hdr = ImageFont.truetype(FONT, 15)
     f_body = ImageFont.truetype(FONT, 11)
     lines = [
-        ("NOTICE", f_hdr, red_idx, 46),
-        ("Unauthorized distribution or", f_body, white_idx, 70),
-        ("sharing of game software over", f_body, white_idx, 85),
-        ("the internet, or knowingly", f_body, white_idx, 100),
-        ("downloading illegal copies,", f_body, white_idx, 115),
-        ("is strictly prohibited by law.", f_body, white_idx, 130),
-        ("Thank you for your cooperation.", f_body, white_idx, 150),
+        ("NOTICE", f_hdr, (224, 24, 24), 46),
+        ("Unauthorized distribution or", f_body, (248, 248, 248), 70),
+        ("sharing of game software over", f_body, (248, 248, 248), 85),
+        ("the internet, or knowingly", f_body, (248, 248, 248), 100),
+        ("downloading illegal copies,", f_body, (248, 248, 248), 115),
+        ("is strictly prohibited by law.", f_body, (248, 248, 248), 130),
+        ("Thank you for your cooperation.", f_body, (248, 248, 248), 150),
     ]
     cx = (74 + 248) // 2
-    for text, font, fill_i, y in lines:
+    out_col = (24, 24, 80)
+    for text, font, fill_rgb, y in lines:
         bb = font.getbbox(text)
         tw_px = bb[2] - bb[0]
         x = cx - tw_px // 2 - bb[0]
@@ -848,34 +883,50 @@ def patch_logo_notice():
         ImageDraw.Draw(om).text((x, y), text, font=font, fill=255, stroke_width=1, stroke_fill=255)
         ImageDraw.Draw(fm).text((x, y), text, font=font, fill=255)
         for yy in range(max(0, y - 2), min(h, y + 20)):
-            for xx in range(72, 252):
+            for xx in range(70, 254):
                 if fm.getpixel((xx, yy)) > 120:
-                    grid[yy][xx] = fill_i
+                    px[xx, yy] = fill_rgb
                 elif om.getpixel((xx, yy)) > 120:
-                    grid[yy][xx] = out_idx
+                    px[xx, yy] = out_col
 
-    # Re-encode linear grid back to 8x8 tiled 8bpp
+    # Quantize to 180 colors (index 0 = black, indices 1..180 = quantized RGB555)
+    q = img.quantize(colors=180, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    qpal = q.getpalette()[:180 * 3]
+    qpx = q.tobytes()
+
+    new_nclr = bytearray(ent_l[10][1])
+    pal_off = 0x28
+    struct.pack_into("<H", new_nclr, pal_off, 0)
+    rgb_preview_pal = [(0, 0, 0)]
+    for i in range(180):
+        r, g, b = qpal[i * 3], qpal[i * 3 + 1], qpal[i * 3 + 2]
+        c555 = ((r >> 3) & 31) | (((g >> 3) & 31) << 5) | (((b >> 3) & 31) << 10)
+        struct.pack_into("<H", new_nclr, pal_off + (i + 1) * 2, c555)
+        rgb_preview_pal.append(((r >> 3) << 3, (g >> 3) << 3, (b >> 3) << 3))
+
+    # Encode 256x192 into 8x8 tiled 8bpp
+    tw, th = w // 8, h // 8
     new_pix = bytearray(pix_sz)
     for t in range(tw * th):
         tx, ty = (t % tw) * 8, (t // tw) * 8
         base = t * 64
         for ly in range(8):
+            row = (ty + ly) * w + tx
             for lx in range(8):
-                new_pix[base + ly * 8 + lx] = grid[ty + ly][tx + lx]
+                new_pix[base + ly * 8 + lx] = qpx[row + lx] + 1
 
     new_ncgr = bytearray(ent_l[9][1])
     new_ncgr[pix_off:pix_off + pix_sz] = new_pix
-    out_l = rebuild_farc(raw_l, {9: bytes(new_ncgr)})
+    out_l = rebuild_farc(raw_l, {9: bytes(new_ncgr), 10: bytes(new_nclr)})
     (OUT_DIR / "LOGO.bin").write_bytes(out_l)
     print(f"LOGO.bin: {len(raw_l)} -> {len(out_l)} bytes")
 
-    # Save preview
-    img = Image.new("RGB", (w, h))
-    px = img.load()
+    prev = Image.new("RGB", (w, h))
+    ppx = prev.load()
     for yy in range(h):
         for xx in range(w):
-            px[xx, yy] = colors[grid[yy][xx]]
-    img.save(PV_DIR / "en_LOGO_notice.png")
+            ppx[xx, yy] = rgb_preview_pal[qpx[yy * w + xx] + 1]
+    prev.save(PV_DIR / "en_LOGO_notice.png")
 
 
 if __name__ == "__main__":
