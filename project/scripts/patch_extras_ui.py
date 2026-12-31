@@ -104,44 +104,33 @@ def patch_mn_puzzle():
         1: render_outlined_stex(ents[1][1], ["Select Puzzle"], fill_rgb=(248, 224, 64), out_rgb=(16, 32, 16), max_sz=16),
     }
     # [3,4,5]: #0,#1 'Assemble Pieces', #2,#3 'Choose a Puzzle'
-    # Cells 0,2 are light beige unselected buttons (dark text); cells 1,3 are dark brown selected buttons (white text).
+    # NOTE: pal=0 OAMs are shared button frames; pal=1 OAMs are transparent text overlays!
+    # Only rewrite pal=1 OAM tiles so the button frames stay 100% untouched and seamless.
     mm4, cells4 = parse_ncer(ents[3][1])
     bpp4, po4, ps4, orig_pix4 = parse_ncgr_raw(ents[4][1])
     cols4 = parse_nclr(ents[5][1])
     pix_buf4 = bytearray(orig_pix4)
-    for ci, txt in ((0, "Assemble Pieces"), (1, "Assemble Pieces"), (2, "Choose a Puzzle"), (3, "Choose a Puzzle")):
-        cw, ch, min_x, min_y, grid, pal_num = pf.extract_cell_indices(cells4[ci], pix_buf4, bpp4, mm4)
-        xs = [x for y in range(ch) for x in range(cw) if grid[y][x] != 0]
-        ys = [y for y in range(ch) for x in range(cw) if grid[y][x] != 0]
-        bx0, bx1, by0, by1 = min(xs), max(xs), min(ys), max(ys)
-        ix0, ix1, iy0, iy1 = bx0 + 8, bx1 - 8, by0 + 5, by1 - 5
+    for ci, txt in ((0, "Assemble Pieces"), (2, "Choose a Puzzle")):
+        txt_oams = [o for o in cells4[ci] if o["pal"] == 1]
+        cw, ch, min_x, min_y, grid, pal_num = pf.extract_cell_indices(txt_oams, pix_buf4, bpp4, mm4)
         base_pal = pal_num * 16 if bpp4 == 4 else 0
         sub_cols = cols4[base_pal:base_pal + 16]
-        # Sample clean background strips from left/right ends of interior (no JP text there!)
-        edge_px = [grid[y][x] for y in range(iy0 + 2, iy1 - 1)
-                   for x in list(range(ix0, ix0 + 10)) + list(range(ix1 - 10, ix1 + 1)) if grid[y][x] != 0]
-        bg_i = Counter(edge_px).most_common(1)[0][0]
-        bg_lum = sum(sub_cols[bg_i])
-        if bg_lum > 350:
-            # Light beige button -> darkest brown/black text
-            fg_i = min(range(1, len(sub_cols)), key=lambda i: sum(sub_cols[i]))
-        else:
-            # Dark brown button -> bright white text
-            fg_i = min(range(1, len(sub_cols)), key=lambda i: pg.dist2(sub_cols[i], (248, 248, 248)))
-        for y in range(iy0, iy1 + 1):
-            for x in range(ix0, ix1 + 1):
-                grid[y][x] = bg_i
-        f, bb = pg.fit_font(txt, max_w=ix1 - ix0 - 4, max_sz=13, min_sz=9)
+        fg_i = min(range(1, len(sub_cols)), key=lambda i: sum(sub_cols[i]))
+        # Clear overlay to transparent (index 0)
+        for y in range(ch):
+            for x in range(cw):
+                grid[y][x] = 0
+        f, bb = pg.fit_font(txt, max_w=cw - 8, max_sz=13, min_sz=9)
         tw, th = bb[2] - bb[0], bb[3] - bb[1]
-        tx = ix0 + (ix1 - ix0 + 1 - tw) // 2 - bb[0]
-        ty = iy0 + (iy1 - iy0 + 1 - th) // 2 - bb[1]
+        tx = (cw - tw) // 2 - bb[0]
+        ty = (ch - th) // 2 - bb[1]
         mask = Image.new("L", (cw, ch), 0)
         ImageDraw.Draw(mask).text((tx, ty), txt, font=f, fill=255)
-        for y in range(iy0, iy1 + 1):
-            for x in range(ix0, ix1 + 1):
+        for y in range(ch):
+            for x in range(cw):
                 if mask.getpixel((x, y)) > 110:
                     grid[y][x] = fg_i
-        pf.write_cell_indices(cells4[ci], pix_buf4, bpp4, mm4, min_x, min_y, grid)
+        pf.write_cell_indices(txt_oams, pix_buf4, bpp4, mm4, min_x, min_y, grid)
     new_4 = bytearray(ents[4][1])
     new_4[po4:po4 + ps4] = pix_buf4
     repl[4] = bytes(new_4)
@@ -597,16 +586,199 @@ def patch_opening():
     pg.save_farc("OPENING.bin", raw, repl)
 
 
+def patch_mn_quiz_telop():
+    """Replace '第'/'問' in MN_QUIZ_TELOP.bin[0] (128x64 4bpp STEX) with 'Q' + blank so '第X問' -> 'Q X'."""
+    raw = (DD / "MN_QUIZ_TELOP.bin").read_bytes()
+    _, ents, _ = parse_farc(raw)
+    w, h, bpp, po, ps, pal, grid = pg.decode_stex(ents[0][1])
+    dark_i = min(range(1, len(pal)), key=lambda i: sum(pal[i]))
+    # Clear '第' at x=78..105, y=0..31 and '問' at x=78..105, y=32..63
+    for y in range(0, 64):
+        for x in range(78, 108):
+            grid[y][x] = 0
+    # Draw crisp serif 'Q' in x=78..104, y=0..31
+    f = ImageFont.truetype(FONT_SERIF, 24)
+    bb = f.getbbox("Q")
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    tx = 78 + (26 - tw) // 2 - bb[0]
+    ty = (30 - th) // 2 - bb[1]
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).text((tx, ty), "Q", font=f, fill=255)
+    for y in range(0, 31):
+        for x in range(78, 106):
+            if mask.getpixel((x, y)) > 110:
+                grid[y][x] = dark_i
+    new_0 = pg.encode_stex(ents[0][1], bpp, po, ps, grid)
+    pg.save_farc("MN_QUIZ_TELOP.bin", raw, {0: new_0})
+
+
+MG_PAUSE_MAP = {
+    0: "Resume Game",     1: "Resume Game",
+    2: "Restart",         3: "Restart",
+    4: "Minigame Select", 5: "Minigame Select",
+    6: "Main Menu",       7: "Main Menu",
+    8: "Play Again",      9: "Play Again",
+    10: "Next Stage",     11: "Next Stage",
+}
+
+
+def patch_mg001():
+    """Translate Soccer minigame pause menu buttons in MG001.bin[31]."""
+    raw = (DD / "MG001.bin").read_bytes()
+    _, ents, _ = parse_farc(raw)
+    new_31, _, _, _, _, _ = pf.patch_ncgr_set(ents, 30, 31, 32, MG_PAUSE_MAP, pad_top=5, pad_bot=5, max_font=13)
+    pg.save_farc("MG001.bin", raw, {31: new_31})
+
+
+def patch_mg002():
+    """Translate Skateboard minigame pause/confirm/best-time UI in MG002.bin."""
+    raw = (DD / "MG002.bin").read_bytes()
+    _, ents, _ = parse_farc(raw)
+    repl = {}
+    # [11,12,13]: Yes / No
+    new_12, _, _, _, _, _ = pf.patch_ncgr_set(ents, 11, 12, 13, {0: "Yes", 1: "Yes", 2: "No", 3: "No"}, pad_top=4, pad_bot=4, max_font=12)
+    repl[12] = new_12
+    # [15,16,17]: 'ゲームを終了しますか？' -> 'Quit the game?' (transparent dark text)
+    mm16, cells16 = parse_ncer(ents[15][1])
+    bpp16, po16, ps16, orig_pix16 = parse_ncgr_raw(ents[16][1])
+    cols16 = parse_nclr(ents[17][1])
+    pix_buf16 = bytearray(orig_pix16)
+    cw, ch, min_x, min_y, grid, pal_num = pf.extract_cell_indices(cells16[0], pix_buf16, bpp16, mm16)
+    sub_cols = cols16[pal_num * 16:pal_num * 16 + 16] if bpp16 == 4 else cols16
+    fg_i = min(range(1, len(sub_cols)), key=lambda i: sum(sub_cols[i]))
+    for y in range(ch):
+        for x in range(cw):
+            grid[y][x] = 0
+    f, bb = pg.fit_font("Quit the game?", max_w=cw - 8, max_sz=13, min_sz=9)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    tx = (cw - tw) // 2 - bb[0]
+    ty = (ch - th) // 2 - bb[1]
+    mask = Image.new("L", (cw, ch), 0)
+    ImageDraw.Draw(mask).text((tx, ty), "Quit the game?", font=f, fill=255)
+    for y in range(ch):
+        for x in range(cw):
+            if mask.getpixel((x, y)) > 110:
+                grid[y][x] = fg_i
+    pf.write_cell_indices(cells16[0], pix_buf16, bpp16, mm16, min_x, min_y, grid)
+    ng16 = bytearray(ents[16][1])
+    ng16[po16:po16 + ps16] = pix_buf16
+    repl[16] = bytes(ng16)
+
+    # [36,37,38]: Pause menu (12 buttons)
+    new_37, _, _, _, _, _ = pf.patch_ncgr_set(ents, 36, 37, 38, MG_PAUSE_MAP, pad_top=5, pad_bot=5, max_font=13)
+    repl[37] = new_37
+    # [40,41,42]: Quit
+    new_41, _, _, _, _, _ = pf.patch_ncgr_set(ents, 40, 41, 42, {0: "Quit", 1: "Quit"}, pad_top=5, pad_bot=5, max_font=13)
+    repl[41] = new_41
+    # [52,53,54]: Stage 1..5 Best Time (outlined dark text with white/cream stroke)
+    mm53, cells53 = parse_ncer(ents[52][1])
+    bpp53, po53, ps53, orig_pix53 = parse_ncgr_raw(ents[53][1])
+    cols53 = parse_nclr(ents[54][1])
+    pix_buf53 = bytearray(orig_pix53)
+    for ci in range(5):
+        cw, ch, min_x, min_y, grid, pal_num = pf.extract_cell_indices(cells53[ci], pix_buf53, bpp53, mm53)
+        sub_cols = cols53[pal_num * 16:pal_num * 16 + 16] if bpp53 == 4 else cols53
+        wht_i = min(range(1, len(sub_cols)), key=lambda i: pg.dist2(sub_cols[i], (248, 248, 248)))
+        blk_i = min(range(1, len(sub_cols)), key=lambda i: sum(sub_cols[i]))
+        for y in range(ch):
+            for x in range(cw):
+                grid[y][x] = 0
+        txt = f"Stage {ci + 1} Best Time"
+        f, bb = pg.fit_font(txt, max_w=cw - 8, max_sz=15, min_sz=10)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        tx = (cw - tw) // 2 - bb[0]
+        ty = (ch - th) // 2 - bb[1]
+        om = Image.new("L", (cw, ch), 0)
+        fm = Image.new("L", (cw, ch), 0)
+        ImageDraw.Draw(om).text((tx, ty), txt, font=f, fill=255, stroke_width=2, stroke_fill=255)
+        ImageDraw.Draw(fm).text((tx, ty), txt, font=f, fill=255)
+        for y in range(ch):
+            for x in range(cw):
+                if fm.getpixel((x, y)) > 115:
+                    grid[y][x] = blk_i
+                elif om.getpixel((x, y)) > 100:
+                    grid[y][x] = wht_i
+        pf.write_cell_indices(cells53[ci], pix_buf53, bpp53, mm53, min_x, min_y, grid)
+    ng53 = bytearray(ents[53][1])
+    ng53[po53:po53 + ps53] = pix_buf53
+    repl[53] = bytes(ng53)
+    pg.save_farc("MG002.bin", raw, repl)
+
+
+def patch_staff_roll():
+    """Replace STAFF_ROLL.bin ending logo [48,49] with English 'Detective Conan: Prelude from the Past' + copyright."""
+    raw = (DD / "STAFF_ROLL.bin").read_bytes()
+    _, ents, _ = parse_farc(raw)
+    bpp, po, ps, _ = parse_ncgr_raw(ents[48][1])
+    assert bpp == 8 and ps == 49152
+    w, h = 256, 192
+    # Compose clean black background with our localized title logo + English copyright
+    art = Image.open(BASE / "translation" / "assets" / "title_en_top.png").convert("RGB").resize((w, h), Image.Resampling.LANCZOS)
+    canvas = Image.new("RGB", (w, h), (0, 0, 0))
+    # Crop logo area (y=18..134) from title_en_top and mask dark-blue starry sky pixels to pure black
+    # Actually better: keep bright logo pixels, or render crisp centered title banner + copyright on black!
+    # Wait: let's render crisp centered Detective Conan / Prelude from the Past + English copyright cleanly!
+    dr = ImageDraw.Draw(canvas)
+    f_sm = ImageFont.truetype(FONT_BOLD, 11)
+    f_big = ImageFont.truetype(FONT_BOLD, 34)
+    f_sub = ImageFont.truetype(FONT_SERIF, 16)
+    f_cp = ImageFont.truetype(FONT_BOLD, 10)
+
+    def centered(text, y, font, fill, stroke=None, sw=2):
+        bb = font.getbbox(text)
+        tw = bb[2] - bb[0]
+        x = (w - tw) // 2 - bb[0]
+        if stroke:
+            dr.text((x, y), text, font=font, fill=fill, stroke_width=sw, stroke_fill=stroke)
+        else:
+            dr.text((x, y), text, font=font, fill=fill)
+
+    centered("DETECTIVE", 30, f_sm, (255, 224, 64), (180, 40, 20), 1)
+    centered("CONAN", 44, f_big, (232, 32, 32), (255, 216, 64), 2)
+    centered("Prelude from the Past", 94, f_sub, (248, 216, 104), (80, 40, 16), 2)
+    centered("© Gosho Aoyama / Shogakukan · YTV · TMS 1996", 150, f_cp, (216, 224, 240))
+    centered("© 2012 NBGI", 166, f_cp, (216, 224, 240))
+
+    q = canvas.quantize(colors=180, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    qpal = q.getpalette()[:180 * 3]
+    qpx = q.tobytes()
+
+    new_nclr = bytearray(ents[49][1])
+    pal_off = 0x28
+    struct.pack_into("<H", new_nclr, pal_off, 0)
+    for i in range(180):
+        r, g, b = qpal[i * 3], qpal[i * 3 + 1], qpal[i * 3 + 2]
+        c555 = ((r >> 3) & 31) | (((g >> 3) & 31) << 5) | (((b >> 3) & 31) << 10)
+        struct.pack_into("<H", new_nclr, pal_off + (i + 1) * 2, c555)
+
+    new_pix = bytearray(ps)
+    for t in range(768):
+        tx, ty = (t % 32) * 8, (t // 32) * 8
+        base = t * 64
+        for ly in range(8):
+            row = (ty + ly) * 256 + tx
+            for lx in range(8):
+                new_pix[base + ly * 8 + lx] = qpx[row + lx] + 1
+    new_ncgr = bytearray(ents[48][1])
+    new_ncgr[po:po + ps] = new_pix
+    canvas.save(PV_DIR / "en_STAFF_ROLL_logo.png")
+    pg.save_farc("STAFF_ROLL.bin", raw, {48: bytes(new_ncgr), 49: bytes(new_nclr)})
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     PV_DIR.mkdir(parents=True, exist_ok=True)
     patch_mn_quiz()
     patch_mn_quiz_answer()
+    patch_mn_quiz_telop()
     patch_mn_puzzle()
     patch_pzl_comm()
     patch_mgsel()
     patch_mgsel_skb()
+    patch_mg001()
+    patch_mg002()
     patch_opening()
+    patch_staff_roll()
 
 
 if __name__ == "__main__":
