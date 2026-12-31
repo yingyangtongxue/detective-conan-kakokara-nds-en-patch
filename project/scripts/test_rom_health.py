@@ -99,14 +99,25 @@ def check_sprites():
         if so < 0:
             errs.append(f"{p.name}: missing STEX")
             continue
-        pix_rel = struct.unpack_from("<I", dec_o, so + 0x10)[0]
-        pix_sz  = struct.unpack_from("<I", dec_o, so + 0x14)[0]
-        pix_off = so + pix_rel
-        # Header before pixels and everything after pixels (including palette) MUST be byte-identical
-        if dec_o[:pix_off] != dec_n[:pix_off]:
-            errs.append(f"{p.name}: bytes before pix_off ({pix_off:#x}) were modified!")
-        if dec_o[pix_off + pix_sz:] != dec_n[pix_off + pix_sz:]:
-            errs.append(f"{p.name}: bytes after pix_end ({pix_off+pix_sz:#x}) were modified (offset bug?)!")
+        # Collect all STEX pixel ranges (full-screen 256x192 sprites have two STEX chunks: 256x128 + 256x64)
+        ranges = []
+        pos = 0
+        while True:
+            so = dec_o.find(b"STEX", pos)
+            if so == -1:
+                break
+            pix_rel = struct.unpack_from("<I", dec_o, so + 0x10)[0]
+            pix_sz  = struct.unpack_from("<I", dec_o, so + 0x14)[0]
+            ranges.append((so + pix_rel, so + pix_rel + pix_sz))
+            pos = so + 4
+        # Every byte outside STEX pixel buffers (headers + palettes) MUST be byte-identical
+        cur = 0
+        for p_start, p_end in ranges:
+            if dec_o[cur:p_start] != dec_n[cur:p_start]:
+                errs.append(f"{p.name}: bytes in header/pal {cur:#x}..{p_start:#x} were modified!")
+            cur = p_end
+        if dec_o[cur:] != dec_n[cur:]:
+            errs.append(f"{p.name}: bytes after pix_end ({cur:#x}) were modified (offset bug?)!")
     return f"sprites: {len(files)} files checked", errs
 
 
