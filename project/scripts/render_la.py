@@ -32,7 +32,7 @@ LOC = {
     '305': '402 Club Room', '306': 'Stair Hall', '307': 'Emergency Stairs',
     '308': 'Rooftop', '309': 'Storeroom', '310': 'Karaoke Izumi 2F',
     '311': 'Karaoke Izumi 2F', '312': 'Karaoke Izumi 3F', '314': '301 Small Room',
-    '315': 'Karaoke Izumi (Out)', '316': "401 Kinutani's Room", '317': 'Karaoke Izumi 3F',
+    '315': 'Karaoke Izumi (Out)', '316': "401 Wataya's Room", '317': 'Karaoke Izumi 3F',
     '318': "201 Kasahara's Room", '400': 'Fortune House (Front)', '401': 'Fortune House (Yard)',
     '402': "Kimiko's Room", '403': "Outside Kimiko's Room", '404': 'Lounge',
     '405': 'On Stage', '406': 'On the Roof', '407': "Kimiko's Room", '408': 'Lobby',
