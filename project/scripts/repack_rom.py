@@ -323,6 +323,7 @@ def main():
     add_patches("movdata", "movdata")
     add_patches("script",  "script")
     add_patches("sprite",  "sprite")
+    add_patches("g2pk",    "g2pk")
     add_patches("data",    "data")
 
     print(f"  {len(patches)} patch files found")
