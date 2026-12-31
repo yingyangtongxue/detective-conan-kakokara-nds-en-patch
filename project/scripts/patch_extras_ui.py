@@ -115,7 +115,7 @@ def patch_mn_puzzle():
         cw, ch, min_x, min_y, grid, pal_num = pf.extract_cell_indices(txt_oams, pix_buf4, bpp4, mm4)
         base_pal = pal_num * 16 if bpp4 == 4 else 0
         sub_cols = cols4[base_pal:base_pal + 16]
-        fg_i = min(range(1, len(sub_cols)), key=lambda i: sum(sub_cols[i]))
+        fg_i = min(range(1, len(sub_cols)), key=lambda i: pg.dist2(sub_cols[i], (248, 248, 248)))
         # Clear overlay to transparent (index 0)
         for y in range(ch):
             for x in range(cw):
