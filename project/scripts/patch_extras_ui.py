@@ -103,7 +103,8 @@ def patch_mn_puzzle():
         0: render_outlined_stex(ents[0][1], ["Puzzle Mode"], fill_rgb=(248, 224, 64), out_rgb=(16, 32, 16), max_sz=18),
         1: render_outlined_stex(ents[1][1], ["Select Puzzle"], fill_rgb=(248, 224, 64), out_rgb=(16, 32, 16), max_sz=16),
     }
-    # [3,4,5]: #0,#1 'Assemble Pieces' (dark brown button with white text!), #2,#3 'Choose a Puzzle'
+    # [3,4,5]: #0,#1 'Assemble Pieces', #2,#3 'Choose a Puzzle'
+    # Cells 0,2 are light beige unselected buttons (dark text); cells 1,3 are dark brown selected buttons (white text).
     mm4, cells4 = parse_ncer(ents[3][1])
     bpp4, po4, ps4, orig_pix4 = parse_ncgr_raw(ents[4][1])
     cols4 = parse_nclr(ents[5][1])
@@ -116,8 +117,17 @@ def patch_mn_puzzle():
         ix0, ix1, iy0, iy1 = bx0 + 8, bx1 - 8, by0 + 5, by1 - 5
         base_pal = pal_num * 16 if bpp4 == 4 else 0
         sub_cols = cols4[base_pal:base_pal + 16]
-        bg_i = Counter(grid[y][x] for y in range(iy0, iy1 + 1) for x in range(ix0, ix1 + 1)).most_common(1)[0][0]
-        wht_i = min(range(1, len(sub_cols)), key=lambda i: pg.dist2(sub_cols[i], (248, 248, 248)))
+        # Sample clean background strips from left/right ends of interior (no JP text there!)
+        edge_px = [grid[y][x] for y in range(iy0 + 2, iy1 - 1)
+                   for x in list(range(ix0, ix0 + 10)) + list(range(ix1 - 10, ix1 + 1)) if grid[y][x] != 0]
+        bg_i = Counter(edge_px).most_common(1)[0][0]
+        bg_lum = sum(sub_cols[bg_i])
+        if bg_lum > 350:
+            # Light beige button -> darkest brown/black text
+            fg_i = min(range(1, len(sub_cols)), key=lambda i: sum(sub_cols[i]))
+        else:
+            # Dark brown button -> bright white text
+            fg_i = min(range(1, len(sub_cols)), key=lambda i: pg.dist2(sub_cols[i], (248, 248, 248)))
         for y in range(iy0, iy1 + 1):
             for x in range(ix0, ix1 + 1):
                 grid[y][x] = bg_i
@@ -130,7 +140,7 @@ def patch_mn_puzzle():
         for y in range(iy0, iy1 + 1):
             for x in range(ix0, ix1 + 1):
                 if mask.getpixel((x, y)) > 110:
-                    grid[y][x] = wht_i
+                    grid[y][x] = fg_i
         pf.write_cell_indices(cells4[ci], pix_buf4, bpp4, mm4, min_x, min_y, grid)
     new_4 = bytearray(ents[4][1])
     new_4[po4:po4 + ps4] = pix_buf4
@@ -312,13 +322,215 @@ def patch_pzl_comm():
     pg.save_farc("PZL_COMM.bin", raw, repl)
 
 
+def _patch_mgsel_bg(ents, ncgr_i: int, nclr_i: int, nscr_i: int,
+                    sub_right: str | None, col_hdr: str | None, row_labels: list[str] | None,
+                    preview_name: str):
+    """
+    Translate 256x192 8bpp MGSEL scoreboard BG (RGCN+RCSN) by deduplicating 8x8 tiles
+    back into the exact original tile budget (100% IN-PLACE, zero tile collision!).
+    """
+    bpp, po, ps, pix = parse_ncgr_raw(ents[ncgr_i][1])
+    assert bpp == 8
+    orig_tiles = ps // 64
+    cols = parse_nclr(ents[nclr_i][1])
+    nscr = ents[nscr_i][1]
+    so = nscr.find(b"NRCS")
+    w = struct.unpack_from("<H", nscr, so + 8)[0]
+    h = struct.unpack_from("<H", nscr, so + 10)[0]
+    map_off = so + 20
+    tw, th = w // 8, h // 8
+
+    # Decode full 256x192 palette-index canvas
+    canvas = [[0] * w for _ in range(h)]
+    for ty in range(th):
+        for tx in range(tw):
+            entry = struct.unpack_from("<H", nscr, map_off + (ty * tw + tx) * 2)[0]
+            tid = entry & 0x3FF
+            hf = (entry >> 10) & 1
+            vf = (entry >> 11) & 1
+            tb = pix[tid * 64:(tid + 1) * 64]
+            for ly in range(8):
+                for lx in range(8):
+                    dx = (7 - lx) if hf else lx
+                    dy = (7 - ly) if vf else ly
+                    canvas[ty * 8 + dy][tx * 8 + dx] = tb[ly * 8 + lx]
+
+    def nearest(rgb):
+        return min(range(1, len(cols)), key=lambda i: pg.dist2(cols[i], rgb))
+
+    c_white  = nearest((248, 248, 248))
+    c_black  = nearest((8, 8, 8))
+    c_blue   = nearest((56, 152, 248))
+    c_yellow = nearest((248, 224, 32))
+    c_orange = nearest((248, 128, 16))
+
+    def draw_outlined(text, x0, y0, box_w, box_h, fill_i, out_i, glow_i, max_sz, align="left"):
+        f, bb = pg.fit_font(text, max_w=box_w, max_sz=max_sz, min_sz=8)
+        tw_p, th_p = bb[2] - bb[0], bb[3] - bb[1]
+        if align == "center":
+            tx = x0 + (box_w - tw_p) // 2 - bb[0]
+        elif align == "right":
+            tx = x0 + box_w - tw_p - bb[0]
+        else:
+            tx = x0 - bb[0]
+        ty = y0 + (box_h - th_p) // 2 - bb[1]
+        gm = Image.new("L", (w, h), 0)
+        om = Image.new("L", (w, h), 0)
+        fm = Image.new("L", (w, h), 0)
+        if glow_i is not None:
+            ImageDraw.Draw(gm).text((tx, ty), text, font=f, fill=255, stroke_width=2, stroke_fill=255)
+        ImageDraw.Draw(om).text((tx, ty), text, font=f, fill=255, stroke_width=1, stroke_fill=255)
+        ImageDraw.Draw(fm).text((tx, ty), text, font=f, fill=255)
+        for yy in range(max(0, y0 - 2), min(h, y0 + box_h + 2)):
+            for xx in range(max(0, x0 - 3), min(w, x0 + box_w + 3)):
+                if fm.getpixel((xx, yy)) > 115:
+                    canvas[yy][xx] = fill_i
+                elif om.getpixel((xx, yy)) > 115:
+                    canvas[yy][xx] = out_i
+                elif glow_i is not None and gm.getpixel((xx, yy)) > 115:
+                    canvas[yy][xx] = glow_i
+
+    # 1. Clear top title bricks (y=0..35, x=0..199) by tiling clean brick patch from x=208..239 (32px wide repeat)
+    for y in range(0, 36):
+        for x in range(0, 204):
+            canvas[y][x] = canvas[y][208 + (x % 32)]
+    draw_outlined("MINIGAME SELECT", 10, 4, 210, 28, c_blue, c_black, c_white, max_sz=21, align="left")
+
+    # 2. Clear dark subtitle band (y=38..62, x=0..255) using clean dark scanline strip from x=240..255 (or x=160..239 on bg0)
+    # Use clean horizontal scanlines from x=0..10 (left margin of dark band)
+    for y in range(38, 63):
+        ref_val = canvas[y][4]
+        for x in range(8, 252):
+            canvas[y][x] = ref_val
+    draw_outlined("SCOREBOARD", 12, 41, 108, 19, c_yellow, c_black, c_white, max_sz=14, align="left")
+    if sub_right:
+        draw_outlined(sub_right, 126, 41, 122, 19, c_orange, c_black, c_white, max_sz=14, align="right")
+
+    # 3. Clear column header on bricks (y=64..86, x=144..255) using clean bricks from x=16..127 (mod 32)
+    if col_hdr:
+        for y in range(64, 86):
+            for x in range(144, 256):
+                canvas[y][x] = canvas[y][16 + (x % 32)]
+        draw_outlined(col_hdr, 148, 67, 98, 17, c_white, c_black, None, max_sz=13, align="right")
+
+    # 4. Clear & draw 5 scoreboard row labels (each row interior is 15px tall inside dark brown bar)
+    if row_labels:
+        # 5 rows start around y=92, 111, 130, 149, 168 (each ~16px tall inside horizontal gold dividers)
+        row_ys = [92, 111, 130, 149, 168]
+        for ry, lbl in zip(row_ys, row_labels):
+            for y in range(ry, ry + 16):
+                ref_val = canvas[y][140]  # clean dark brown interior at x=140
+                for x in range(22, 116):
+                    canvas[y][x] = ref_val
+            draw_outlined(lbl, 26, ry, 88, 16, c_yellow, c_black, None, max_sz=13, align="left")
+
+    # Repack canvas into deduplicated 8x8 tiles (<= orig_tiles)
+    tile_dict = {}
+    tile_list = []
+    new_map = bytearray(tw * th * 2)
+    for ty in range(th):
+        for tx in range(tw):
+            tb = bytes(canvas[ty * 8 + ly][tx * 8 + lx] for ly in range(8) for lx in range(8))
+            tid = tile_dict.get(tb)
+            if tid is None:
+                tid = len(tile_list)
+                tile_dict[tb] = tid
+                tile_list.append(tb)
+            struct.pack_into("<H", new_map, (ty * tw + tx) * 2, tid)
+    assert len(tile_list) <= orig_tiles, f"{preview_name}: tiles {len(tile_list)} > {orig_tiles}"
+
+    new_pix = b"".join(tile_list) + b"\x00" * ((orig_tiles - len(tile_list)) * 64)
+    new_ncgr = bytearray(ents[ncgr_i][1])
+    new_ncgr[po:po + ps] = new_pix
+    new_nscr = bytearray(nscr)
+    new_nscr[map_off:map_off + len(new_map)] = new_map
+
+    # Save preview
+    im = Image.new("RGB", (w, h))
+    ipx = im.load()
+    for y in range(h):
+        for x in range(w):
+            ipx[x, y] = cols[canvas[y][x]]
+    im.save(PV_DIR / preview_name)
+    return bytes(new_ncgr), bytes(new_nscr)
+
+
+def _patch_mgsel_card(ents, ncer_i: int, ncgr_i: int, nclr_i: int, lines: list[str], y_start: int):
+    """Replace bottom JP title on 128x168 minigame card (MGSEL[18]=Soccer, MGSEL[22]=Skateboard)."""
+    mm, cells = parse_ncer(ents[ncer_i][1])
+    bpp, po, ps, orig_pix = parse_ncgr_raw(ents[ncgr_i][1])
+    cols = parse_nclr(ents[nclr_i][1])
+    pix_buf = bytearray(orig_pix)
+    for ci in range(len(cells)):
+        cw, ch, min_x, min_y, grid, pal_num = pf.extract_cell_indices(cells[ci], pix_buf, bpp, mm)
+        sub_cols = cols[pal_num * 16:pal_num * 16 + 16] if bpp == 4 else cols
+        def nearest(rgb):
+            return min(range(1, len(sub_cols)), key=lambda i: pg.dist2(sub_cols[i], rgb))
+        # Sample solid orange card background from top-left interior (x=14, y=14)
+        bg_i = grid[14][14]
+        fill_i = nearest((248, 208, 32))
+        out_i  = nearest((8, 8, 8))
+        wht_i  = nearest((248, 248, 248))
+        # Clear bottom label zone inside card frame (x=10..117, y=y_start..157)
+        for y in range(y_start, 158):
+            for x in range(10, 118):
+                grid[y][x] = bg_i
+        # Draw crisp multi-line or single-line title
+        box_h = 158 - y_start
+        gm = Image.new("L", (cw, ch), 0)
+        om = Image.new("L", (cw, ch), 0)
+        fm = Image.new("L", (cw, ch), 0)
+        if len(lines) == 1:
+            f, bb = pg.fit_font(lines[0], max_w=100, max_sz=24, min_sz=12)
+            tw_p, th_p = bb[2] - bb[0], bb[3] - bb[1]
+            tx = 10 + (108 - tw_p) // 2 - bb[0]
+            ty = y_start + (box_h - th_p) // 2 - bb[1]
+            ImageDraw.Draw(gm).text((tx, ty), lines[0], font=f, fill=255, stroke_width=3, stroke_fill=255)
+            ImageDraw.Draw(om).text((tx, ty), lines[0], font=f, fill=255, stroke_width=2, stroke_fill=255)
+            ImageDraw.Draw(fm).text((tx, ty), lines[0], font=f, fill=255)
+        else:
+            fitted = [pg.fit_font(ln, max_w=100, max_sz=21, min_sz=11) for ln in lines]
+            gap = 4
+            tot_h = sum(bb[3] - bb[1] for (_, bb) in fitted) + gap * (len(lines) - 1)
+            cy = y_start + max(2, (box_h - tot_h) // 2)
+            for ln, (f, bb) in zip(lines, fitted):
+                tw_p, th_p = bb[2] - bb[0], bb[3] - bb[1]
+                tx = 10 + (108 - tw_p) // 2 - bb[0]
+                ty = cy - bb[1]
+                ImageDraw.Draw(gm).text((tx, ty), ln, font=f, fill=255, stroke_width=3, stroke_fill=255)
+                ImageDraw.Draw(om).text((tx, ty), ln, font=f, fill=255, stroke_width=2, stroke_fill=255)
+                ImageDraw.Draw(fm).text((tx, ty), ln, font=f, fill=255)
+                cy += th_p + gap
+        for y in range(y_start, 158):
+            for x in range(10, 118):
+                if fm.getpixel((x, y)) > 115:
+                    grid[y][x] = fill_i
+                elif om.getpixel((x, y)) > 115:
+                    grid[y][x] = out_i
+                elif gm.getpixel((x, y)) > 115:
+                    grid[y][x] = wht_i
+        pf.write_cell_indices(cells[ci], pix_buf, bpp, mm, min_x, min_y, grid)
+    ng = bytearray(ents[ncgr_i][1])
+    ng[po:po + ps] = pix_buf
+    return bytes(ng)
+
+
 def patch_mgsel():
     raw = (DD / "MGSEL.bin").read_bytes()
     _, ents, _ = parse_farc(raw)
     repl = {}
+    # [0..8]: 3 top-screen scoreboard BGs (blank, Soccer, Skateboard)
+    repl[0], repl[2] = _patch_mgsel_bg(ents, 0, 1, 2, None, None, None, "en_MGSEL_bg0.png")
+    repl[3], repl[5] = _patch_mgsel_bg(ents, 3, 4, 5, "SOCCER GAME", "BEST SCORE",
+                                       ["1st", "2nd", "3rd", "4th", "5th"], "en_MGSEL_bg3.png")
+    repl[6], repl[8] = _patch_mgsel_bg(ents, 6, 7, 8, "SKATEBOARD", "BEST TIME",
+                                       ["Stage 1", "Stage 2", "Stage 3", "Stage 4", "Stage 5"], "en_MGSEL_bg6.png")
     # [13,14,15]: COMMON_MAP (no Furigana)
     new_14, _, _, _, _, _ = pf.patch_ncgr_set(ents, 13, 14, 15, pf.COMMON_MAP, pad_top=5, pad_bot=5, max_font=12)
     repl[14] = pf.blank_cells(new_14, ents[13][1], (16, 17))
+    # [17..23]: Bottom-screen game selection cards (SOCCER / SKATEBOARD)
+    repl[18] = _patch_mgsel_card(ents, 17, 18, 19, ["SOCCER"], y_start=124)
+    repl[22] = _patch_mgsel_card(ents, 21, 22, 23, ["SKATE", "BOARD"], y_start=106)
     # [25,26,27]: Start Game (white text on dark/gold button)
     for ncer_i, ncgr_i, nclr_i, cmap in [
         (25, 26, 27, {0: "Start Game", 1: "Start Game"}),

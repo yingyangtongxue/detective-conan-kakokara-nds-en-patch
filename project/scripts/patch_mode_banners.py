@@ -249,6 +249,88 @@ def patch_mode_card(fn: str, lines: tuple) -> Image.Image:
     return img
 
 
+def patch_result_and_kw_ui():
+    """
+    Translate the last 3 remaining ho_ui_*.ospr sprites (100% IN-PLACE):
+      - ho_ui_450_sp.ospr (256x192 dual STEX): Chapter Result screen ('Keywords Found' / 'Puzzle Pieces')
+      - ho_ui_601_sp.ospr (128x16 8bpp): 'Keyword Search'
+      - ho_ui_602_sp.ospr (128x16 8bpp): 'Collection Rate'
+    """
+    # 1. ho_ui_450_sp.ospr
+    raw = (SD / "ho_ui_450_sp.ospr").read_bytes()
+    dec = bytearray(extract_scp.decompress_lz11(raw))
+    img, infos = decode_dual_stex(bytes(dec))
+    px = img.load()
+    f_lbl = ImageFont.truetype(r"C:\Windows\Fonts\arialnb.ttf", 13)
+    for (y0, y1, text) in [(64, 79, "Keywords Found"), (120, 135, "Puzzle Pieces")]:
+        # Fill steel-blue pill interior (x=6..129, y=y0..y1) cleanly
+        for y in range(y0, y1 + 1):
+            t = (y - y0) / max(1, y1 - y0)
+            r = int(128 - 28 * t)
+            g = int(144 - 28 * t)
+            b = int(168 - 24 * t)
+            for x in range(6, 130):
+                px[x, y] = (r, g, b)
+        bb = f_lbl.getbbox(text)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        tx = 6 + (124 - tw) // 2 - bb[0]
+        ty = y0 + (y1 - y0 + 1 - th) // 2 - bb[1]
+        om = Image.new("L", (256, 192), 0)
+        fm = Image.new("L", (256, 192), 0)
+        ImageDraw.Draw(om).text((tx, ty), text, font=f_lbl, fill=255, stroke_width=1, stroke_fill=255)
+        ImageDraw.Draw(fm).text((tx, ty), text, font=f_lbl, fill=255)
+        for y in range(y0, y1 + 1):
+            for x in range(6, 130):
+                if fm.getpixel((x, y)) > 110:
+                    px[x, y] = (248, 248, 248)
+                elif om.getpixel((x, y)) > 90:
+                    px[x, y] = (16, 24, 40)
+    encode_dual_stex(dec, img, infos, dirty_rect=(6, 64, 130, 135))
+    recomp = compress_lz11_fast(bytes(dec))
+    assert extract_scp.decompress_lz11(recomp) == bytes(dec)
+    (OUT / "ho_ui_450_sp.ospr").write_bytes(recomp)
+    print(f"ho_ui_450_sp.ospr: {len(raw)} -> {len(recomp)} bytes ({'IN-PLACE' if len(recomp) <= len(raw) else 'APPEND'})")
+    img.save(PV_DIR / "en_ho_ui_450.png")
+
+    # 2. ho_ui_601_sp.ospr ('Keyword Search') & ho_ui_602_sp.ospr ('Collection Rate')
+    f_bar = ImageFont.truetype(r"C:\Windows\Fonts\arialnb.ttf", 12)
+    for fn, text in [("ho_ui_601_sp.ospr", "Keyword Search"), ("ho_ui_602_sp.ospr", "Collection Rate")]:
+        raw = (SD / fn).read_bytes()
+        dec = bytearray(extract_scp.decompress_lz11(raw))
+        st = dec.find(b"STEX")
+        w, h = struct.unpack_from("<HH", dec, st + 12)
+        po = st + struct.unpack_from("<I", dec, st + 16)[0]
+        ps = struct.unpack_from("<I", dec, st + 20)[0]
+        palo = st + struct.unpack_from("<I", dec, st + 24)[0]
+        pals = struct.unpack_from("<I", dec, st + 28)[0]
+        pal = [((struct.unpack_from("<H", dec, palo + j * 2)[0] & 31) << 3,
+                ((struct.unpack_from("<H", dec, palo + j * 2)[0] >> 5) & 31) << 3,
+                ((struct.unpack_from("<H", dec, palo + j * 2)[0] >> 10) & 31) << 3)
+               for j in range(pals // 2)]
+        buf = bytearray(dec[po:po + ps])
+        # Top dark bar is y=0..12 (bottom green border y=13..15 stays untouched!)
+        bg_i = buf[2 * w + 2]
+        fg_i = max(range(1, len(pal)), key=lambda i: pal[i][1] + pal[i][2])
+        for y in range(0, 13):
+            for x in range(w):
+                buf[y * w + x] = bg_i
+        bb = f_bar.getbbox(text)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        tx = (w - tw) // 2 - bb[0]
+        ty = (13 - th) // 2 - bb[1]
+        mask = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(mask).text((tx, ty), text, font=f_bar, fill=255)
+        for y in range(0, 13):
+            for x in range(w):
+                if mask.getpixel((x, y)) > 110:
+                    buf[y * w + x] = fg_i
+        dec[po:po + ps] = buf
+        recomp = compress_lz11_fast(bytes(dec))
+        assert extract_scp.decompress_lz11(recomp) == bytes(dec)
+        (OUT / fn).write_bytes(recomp)
+        print(f"{fn}: {len(raw)} -> {len(recomp)} bytes ({'IN-PLACE' if len(recomp) <= len(raw) else 'APPEND'})")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     PV_DIR.mkdir(parents=True, exist_ok=True)
@@ -261,6 +343,7 @@ def main():
         sheet.paste(im, ((i % 3) * 256, (i // 3) * 192))
     sheet.save(PV_DIR / "en_mode_banners_851_874.png")
     print("Saved preview:", PV_DIR / "en_mode_banners_851_874.png")
+    patch_result_and_kw_ui()
 
 
 if __name__ == "__main__":

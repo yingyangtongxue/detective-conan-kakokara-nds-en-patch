@@ -299,6 +299,21 @@ TITLE_MENU_MAP = {
     13: ("Conan Quiz",    10, 10),
 }
 
+TITLE_CHAPTER_MAP = {
+    0:  ("Ch. 1 Tower of Vanity",       8, 64),
+    1:  ("Ch. 1 Tower of Vanity",       8, 64),
+    2:  ("Ch. 2 Suspected Detective",   8, 64),
+    3:  ("Ch. 2 Suspected Detective",   8, 64),
+    4:  ("Ch. 3 Vanishing Phantom",     8, 64),
+    5:  ("Ch. 3 Vanishing Phantom",     8, 64),
+    6:  ("Ch. 4 Witch & the Reaper",    8, 64),
+    7:  ("Ch. 4 Witch & the Reaper",    8, 64),
+    8:  ("Ch. 5 The White Tower",       8, 64),
+    9:  ("Ch. 5 The White Tower",       8, 64),
+    10: ("Final Prelude from the Past", 8, 64),
+    11: ("Final Prelude from the Past", 8, 64),
+}
+
 TITLE_FURI_MAP = {
     0: "Furigana ON",
     1: "Furigana ON",
@@ -390,8 +405,10 @@ def main():
     save_preview(cells20, pix20, bpp20, col20, mm20, "en_TITLE_menu.png")
     new_t24, mm24, cells24, bpp24, col24, pix24 = patch_ncgr_set(ent_t, 23, 24, 25, TITLE_FURI_MAP, pad_top=6, pad_bot=6, max_font=13)
     save_preview(cells24, pix24, bpp24, col24, mm24, "en_TITLE_furigana.png")
+    new_t32, mm32, cells32, bpp32, col32, pix32 = patch_ncgr_set(ent_t, 31, 32, 33, TITLE_CHAPTER_MAP, pad_top=4, pad_bot=4, max_font=11)
+    save_preview(cells32, pix32, bpp32, col32, mm32, "en_TITLE_chapters.png")
     new_t44, _, _, _, _, _ = patch_ncgr_set(ent_t, 43, 44, 45, {0: "Recap", 1: "Recap"}, pad_top=5, pad_bot=5, max_font=12)
-    out_t = rebuild_farc(raw_t, {0: new_t0, 1: new_t1, 8: new_t8, 16: new_t16, 20: new_t20, 24: new_t24, 44: new_t44})
+    out_t = rebuild_farc(raw_t, {0: new_t0, 1: new_t1, 8: new_t8, 16: new_t16, 20: new_t20, 24: new_t24, 32: new_t32, 44: new_t44})
     (OUT_DIR / "TITLE.bin").write_bytes(out_t)
     print(f"TITLE.bin: {len(raw_t)} -> {len(out_t)} bytes")
 
