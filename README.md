@@ -3,10 +3,10 @@
 
 > [!NOTE]
 > **Playtest in progress:** All 343 dialogue scripts, 313 keyword cards, 307 bottom-screen
-> G2PK cards, 24 FARC v2 UI/menu archives, 441 OSPR sprites (including the localized
-> title logo, chapter opening cards, Memories gallery, and mode banners), and binary
-> patches are 100% translated into English. The **Prologue** has been fully playtested
-> end-to-end with zero crashes; **Chapters 1–6** are undergoing live playtesting.
+> G2PK cards, 47 FARC v2 UI/menu/minigame/flowchart/opening archives, 441 OSPR sprites,
+> and binary patches are 100% translated into English (`1,421` patched files). The
+> **Prologue** has been fully playtested end-to-end with zero crashes; **Chapters 1–6**
+> and extras are undergoing live playtesting.
 
 ---
 
@@ -42,8 +42,8 @@ respective owners. **You must own a legitimate copy of the original game to use 
 | Category | Progress | Details |
 |---|---|---|
 | **Text & Script Translation** | **100%** | `16,530 / 16,530` unique script blocks (`343` files), `54 / 54` system strings, `313 / 313` keyword cards, `44 / 44` map locations |
-| **UI, Sprites & Binary Patches** | **100%** | `24` FARC v2 archives, `441` OSPR sprites, `307` G2PK cards, `overlay_0019.bin` (skip Furigana), `arm9.bin` (`7 / 7` Finishing Blow `A:` tables) |
-| **Automated Regression Checks** | **100%** | `343 / 343` scripts opcode-intact (`test_opcode_integrity.py`), `8 / 8` ROM health checks passing (`test_rom_health.py`, `1,398` patched files) |
+| **UI, Sprites & Binary Patches** | **100%** | `47` FARC v2 archives, `441` OSPR sprites, `307` G2PK cards, `overlay_0019.bin` (skip Furigana), `arm9.bin` (`7 / 7` Finishing Blow `A:` tables) |
+| **Automated Regression Checks** | **100%** | `343 / 343` scripts opcode-intact (`test_opcode_integrity.py`), `8 / 8` ROM health checks passing (`test_rom_health.py`, `1,421` patched files) |
 | **Live Emulator Playtest** | **~18%** | Title/Logo/Memories/Save Menu + Prologue (`100%`) verified end-to-end; Chapter 1 started; Chapters 2–6 & Quizzes pending |
 
 ### Component Breakdown
@@ -54,7 +54,7 @@ respective owners. **You must own a legitimate copy of the original game to use 
 | Profiles, testimonies & evidence (`kwdata`) | 313 cards / 238 files (`≤ 13×8` box fit) | 100% | Done & Tested |
 | Map location names (`movdata`) | 44 locations | 100% | Done |
 | Dialogue scripts (`SCP`) | 343 files / 16,530 unique blocks | 100% | Translated (Playtest WIP) |
-| UI, menus, title logo, Memories & Finishing Blow (`FARC v2`) | 24 archives (`TITLE` w/ EN logo & no Furigana button, `COMMON`, `LOGO` w/ restored Conan, `MN_*`, `RETRY`, `CUTIN_SP_TAO*`, `MEMORY`, `SEL_CHAR_COMMON` + 12 `SEL_CHAR_*`) | 100% | Done & Tested |
+| UI, menus, flowcharts, minigames, quiz & puzzles (`FARC v2`) | 47 archives (`TITLE`, `COMMON`, `LOGO`, `MEMORY`, `SEL_CHAR_*`, `MN_FLOW_1..6`, `MN_ETC`, `MN_FOUT_SPEAK`, `MN_HWR`, `MN_RESULT`, `MN_TELEPHONE`, `MN_QUIZ*`, `MN_PUZZLE`, `PZL_COMM`, `MGSEL*`, `OPENING`, etc.) | 100% | Done & Tested |
 | Nameplates, banners, chapter titles, mode cards & portraits (`OSPR`) | 441 sprites (`ho_nm_*`, `ho_la_*`, `ho_ui_*`, `ho_bg_851/870..874/890..896`, `ho_{ci,pr,te}_*`) | 100% | Done & Tested |
 | Bottom-screen Talk & Keyword cards (`G2PK`) | 307 archives (`ho_{ci,pr,te,fci,fpr,fte}_*_cl.g2pk`, 100% in-place) | 100% | Done & Tested |
 | Binary patches (`overlay_0019.bin` & `arm9.bin`) | Skip Furigana prompt; 7/7 Finishing Blow `A:` tables | 100% | Done & Tested |
@@ -91,12 +91,14 @@ python project/scripts/insert_strings.py         # rebuild sysmes.dat + 238 kwda
 python project/scripts/insert_movdata.py         # rebuild 44 movdata files
 python project/scripts/patch_farc_ui.py          # patch 10 core FARC v2 archives (incl. EN title logo & restored NOTICE)
 python project/scripts/patch_memory_ui.py        # patch 14 Memories & character-select FARC v2 archives
+python project/scripts/patch_gameplay_ui.py      # patch 16 gameplay UI & flowchart FARC v2 archives
+python project/scripts/patch_extras_ui.py        # patch 7 Quiz, Puzzle, Minigame & Opening FARC v2 archives
 python project/scripts/patch_ui_sprites.py       # patch chapter UI sprites
 python project/scripts/patch_final_chapter.py    # patch Final Chapter sprite
 python project/scripts/render_cards.py           # patch 236 OSPR + 307 G2PK Talk & Keyword cards
 python project/scripts/render_chapter_titles.py  # patch 13 chapter opening cards & headers
 python project/scripts/patch_mode_banners.py     # patch 6 investigation mode & retry banners
-python project/scripts/repack_rom.py             # build project/conan_en.nds (1,398 files + overlay_0019 & arm9)
+python project/scripts/repack_rom.py             # build project/conan_en.nds (1,421 files + overlay_0019 & arm9)
 ```
 
 Verify the build with the regression test suites:
