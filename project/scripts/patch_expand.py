@@ -163,6 +163,28 @@ def build_map(dec, cache):
                 repl[o] = b''
             continue
 
+        # Talk Topic button (OP 242): bottom-screen box fits max 11 chars/line x 2 lines,
+        # no PAGEBREAK, must end with \n.
+        if kind == 'topic':
+            max_w = 11
+            words_t = ' '.join(en.split()).split(' ')
+            lines_t, cur_l = [], ''
+            for w in words_t:
+                if not cur_l:
+                    cur_l = w[:max_w]
+                elif len(cur_l) + 1 + len(w) <= max_w:
+                    cur_l += ' ' + w
+                else:
+                    lines_t.append(cur_l)
+                    cur_l = w[:max_w]
+            if cur_l:
+                lines_t.append(cur_l)
+            topic_txt = '\n'.join(lines_t[:2]) + '\n'
+            repl[base[0][0]] = topic_txt.encode('utf-16-le')
+            for (o, e) in base[1:]:
+                repl[o] = b''
+            continue
+
         # Hard-break any single word longer than WRAP so no line ever overflows the box
         words = []
         for w in en.split():

@@ -83,7 +83,7 @@ def build_blocks(dec):
     cur = []  # list of TXT token tuples (off,end,text)
     cur_kind = 'dialogue'
     GAP = 16  # bytes; larger gap = new display block
-    BREAK_OPS = {0xE8, 77, 78, 133, 134, 136, 137, 251}
+    BREAK_OPS = {0xE8, 77, 78, 133, 134, 136, 137, 242, 251}
 
     def flush():
         nonlocal cur, cur_kind
@@ -109,6 +109,8 @@ def build_blocks(dec):
                     cur_kind = 'question'
                 elif op == 251:
                     cur_kind = 'choice'
+                elif op == 242:
+                    cur_kind = 'topic'
     flush()
     return blocks
 

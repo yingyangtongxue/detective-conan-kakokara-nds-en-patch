@@ -175,6 +175,19 @@ def check_scripts():
                 if len(txt[:-1]) > lim:
                     errs.append(f"{p.name}@{st}: {k} > {lim} chars (RAM overflow!): {txt[:-1]!r}")
                 continue
+            if k == "topic":
+                if patch_expand.PAGEBREAK in val:
+                    errs.append(f"{p.name}@{st}: PAGEBREAK inside OP 242 topic!")
+                    continue
+                try:
+                    txt = val.decode("utf-16-le")
+                except UnicodeDecodeError:
+                    errs.append(f"{p.name}@{st}: invalid UTF-16LE in topic")
+                    continue
+                tlines = txt.rstrip("\n").split("\n")
+                if not txt.endswith("\n") or len(tlines) > 2 or any(len(ln) > 11 for ln in tlines):
+                    errs.append(f"{p.name}@{st}: topic violates <=11ch x <=2L: {txt!r}")
+                continue
             for page in val.split(patch_expand.PAGEBREAK):
                 if not page:
                     continue
@@ -244,6 +257,15 @@ def check_overlay_19():
         w_st0e_state = struct.unpack_from("<I", ov, 0x020CECEC - ram)[0]
         if w_case7 != 0xEA00001C:
             errs.append(f"ov19 case7 guard mismatch: {w_case7:#x}")
+        for va, exp_w in (
+            (0x020D1604, 0xE3500007),
+            (0x020D163C, 0xE3A00006),
+            (0x020D1660, 0xB3A00006),
+            (0x020D1804, 0xE3540007),
+        ):
+            got_w = struct.unpack_from("<I", ov, va - ram)[0]
+            if got_w != exp_w:
+                errs.append(f"ov19 menu-limit patch mismatch at {va:#x}: {got_w:#x} != {exp_w:#x}")
         if w_st0e_1 != 0xE3A00000 or w_st0e_state != 0xE3A01014:
             errs.append(f"ov19 state 0x0e skip-furigana patch mismatch: {w_st0e_1:#x}, {w_st0e_state:#x}")
     # Verify NDS header CRC16 at 0x15E
