@@ -243,6 +243,19 @@ def patch_overlay_19_skip_furigana(rom: bytearray, fat_off: int, append_pos: int
     assert r32(ov_dec, off_case7) == 0xEA000016, f"Unexpected word at 0x020cec40: {r32(ov_dec, off_case7):#x}"
     w32(ov_dec, off_case7, 0xEA00001C)
 
+    # 1b) Exclude hidden Furigana button (index 7) from Main Menu D-pad wrap and touch/confirm
+    #     so cursor wraps cleanly 0..6 and never lands on index 7 (fixes BUG-06 softlock).
+    menu_limit_patches = [
+        (0x020D1604, 0xE3500008, 0xE3500007),  # D-pad Down: cmp r0, #8 -> #7
+        (0x020D163C, 0xE3A00007, 0xE3A00006),  # D-pad Up (from -1): mov r0, #7 -> #6
+        (0x020D1660, 0xB3A00007, 0xB3A00006),  # D-pad Up (wrap <0): movlt r0, #7 -> #6
+        (0x020D1804, 0xE3540008, 0xE3540007),  # Touch/confirm: cmp r4, #8 -> #7
+    ]
+    for va, orig_w, new_w in menu_limit_patches:
+        got_w = r32(ov_dec, va - ram)
+        assert got_w == orig_w, f"Unexpected word at {va:#x}: {got_w:#x} != {orig_w:#x}"
+        w32(ov_dec, va - ram, new_w)
+
     # 2) Patch State 0x0e (0x020cecc4..0x020cecf8) to set Furigana OFF, fade out, jump to state 0x14
     patch_va = 0x020CECC4
     assert r32(ov_dec, patch_va - ram) == 0xE92D4008
