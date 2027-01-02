@@ -26,11 +26,23 @@ respective owners. **You must own a legitimate copy of the original game to use 
 
 ## Screenshots
 
+### Prologue & Dialogue
+
 | Kogoro Mouri introduction | Ran Mouri in conversation |
 |:---:|:---:|
 | ![Kogoro Mouri dialogue](docs/screenshots/0.png) | ![Ran Mouri dialogue](docs/screenshots/1.png) |
 | **Dr. Agasa reacting** | **Conan Edogawa narrating** |
 | ![Dr. Agasa dialogue](docs/screenshots/2.png) | ![Conan Edogawa dialogue](docs/screenshots/3.png) |
+
+### Localized Menus, Cards & Gameplay
+
+| Main Menu & Title Logo | Chapter Select |
+|:---:|:---:|
+| ![Main Menu](docs/screenshots/main_menu_en.png) | ![Chapter Select](docs/screenshots/chapter_select_en.png) |
+| **Investigation & Talk Cards (Ch. 1)** | **Memories & Character Profiles** |
+| ![Chapter 1 Investigation](docs/screenshots/ch1_investigation_en.png) | ![Memories Screen](docs/screenshots/memories_en.png) |
+| **Keyword Confrontation** | **Localized Cut-in Banner** |
+| ![Keyword Confrontation](docs/screenshots/confrontation_en.png) | ![There Is Only One Truth Cut-in](docs/screenshots/cutin_one_truth_en.png) |
 
 ### Gameplay Recording
 
