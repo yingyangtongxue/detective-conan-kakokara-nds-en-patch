@@ -1,6 +1,10 @@
 # Detective Conan: Prelude from the Past — English Fan Translation
 ### 名探偵コナン 過去からの前奏曲 (*Meitantei Conan: Kako Kara no Zensou Kyoku*)
 
+<p align="center">
+  <img src="docs/screenshots/title_logo_en.png" alt="Detective Conan: Prelude from the Past — English Title Logo" width="384">
+</p>
+
 > [!NOTE]
 > **Playtest in progress:** All 343 dialogue scripts, 313 keyword cards, 307 bottom-screen
 > G2PK cards, 51 FARC v2 UI/menu/minigame/flowchart/opening/credits archives, 444 OSPR
@@ -64,9 +68,9 @@ respective owners. **You must own a legitimate copy of the original game to use 
 
 | Section | Translated | Playtested | Notes |
 |---|---|---|---|
-| Title Screen, Logo, Menus, Memories, Minigames, Puzzles & Quiz UI | 100% | **100%** | Boot (`LOGO.bin`), EN title logo, Chapter Select (`TITLE[32]`), Furigana removal, Save slots, Memories, Minigames (`MGSEL`/`MG001`/`MG002`), Puzzles (`MN_PUZZLE`), and Conan Quiz (`MN_QUIZ*`) verified live in BizHawk |
+| Title Screen, Logo, Menus, Memories, Minigames, Puzzles & Quiz UI | 100% | **100%** | Boot (`LOGO.bin`), EN title logo, `Continue`, Chapter Select (`TITLE[32]`), Furigana removal & cursor-wrap fix (`overlay_0019.bin`), Save slots, Memories, Minigames (`MGSEL`/`MG001`/`MG002`), Puzzles (`MN_PUZZLE`), and Conan Quiz (`MN_QUIZ*`) verified live in BizHawk |
 | Prologue (`e0_000_00`) | 100% | **100%** | All Q1/Q2 branches, both confrontations (`307` G2PK cards), Finishing Blow (`CHAIR`), and save transition verified (0 crashes) |
-| Chapter 1 (`e1_*`) | 100% | **~10%** | Door opening title card (`Chapter 1 — Tower of Vanity`), party hall (`e1_002_00`), Talk/Keywd/Pause menus verified; remaining branches in progress |
+| Chapter 1 (`e1_*`) | 100% | **~10%** | Door opening title card (`Chapter 1 — Tower of Vanity`), party hall (`e1_002_00`), `Check` mode, `Talk` topics (`OP 242 ≤ 11×2` + `DONE` stamp), `Keywd` & `Pause` verified; remaining branches in progress |
 | Chapter 2 (`e2_*`) | 100% | **0%** | Pending live playtest |
 | Chapter 3 (`e3_*`) | 100% | **0%** | Pending live playtest |
 | Chapter 4 (`e4_*`) | 100% | **0%** | Pending live playtest |
